@@ -1,0 +1,34 @@
+/* Optional Google Scholar summary in the existing site typefaces. */
+.publication-heading { margin-bottom: 1.125rem; }
+.scholar-summary,.scholar-counts,.scholar-origin {display:flex;align-items:baseline;flex-wrap:wrap;}
+.scholar-summary {justify-content:space-between;column-gap:1.5rem;row-gap:.25rem;margin:0 0 1.25rem;color:var(--muted);font-size:.875rem;}
+.scholar-counts {gap:.125rem 1.3rem;}
+.scholar-counts strong {font-size:1.375rem;color:var(--blue-dark);font-variant-numeric:tabular-nums;margin-left:.2rem;}
+.scholar-origin {gap:.5rem 1rem;font-size:.8125rem;}
+.scholar-origin a {white-space:nowrap;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px;}
+.scholar-origin a:hover {text-decoration-color:currentColor;}
+.resource-links .cited-by {color:var(--muted);gap:.25rem;}
+.resource-links .cited-by b {color:var(--blue);font-weight:700;font-variant-numeric:tabular-nums;}
+.resource-links .cited-by::after {content:none;}
+.resource-links .cited-by::before {content:"";width:1px;height:14px;background:var(--rule);margin-right:.8rem;}
+@media(max-width:1150px) {
+  .publication-copy {grid-template-columns:minmax(0,1fr);}
+  .scholar-summary {row-gap:.5rem;}
+  .resource-links {margin-top:.125rem;}
+}
+@media(max-width:640px) {
+  .scholar-counts {gap:.1rem .9rem;}
+  .resource-links {gap:0 1rem;}
+  .resource-links .cited-by::before {margin-right:.45rem;}
+}
+@media(max-width:410px) {
+  .scholar-counts {gap:.1rem 1.3rem;}
+  .scholar-origin {gap:.25rem .9rem;}
+  .resource-links {gap:0 .875rem;}
+  .resource-links .cited-by::before {content:none;}
+}
+@media(max-width:360px) {
+  .resource-links {gap:0 .6rem;}
+  .resource-links > a,.resource-links > button {font-size:.8125rem;gap:3px;}
+}
+

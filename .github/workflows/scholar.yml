@@ -1,0 +1,64 @@
+name: Refresh Google Scholar citations
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scholar.yml'
+      - '.github/scripts/scholar.py'
+      - 'publications/index.html'
+  workflow_dispatch:
+  schedule:
+    - cron: '23 22 * * *' # 06:23 Hong Kong time
+permissions:
+  contents: write
+concurrency:
+  group: scholar-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'li-ruidong/li-ruidong.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Recover the previous public snapshot, if it exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          remote=$(git ls-remote --heads origin refs/heads/scholar-data)
+          if [[ -n "$remote" ]]; then
+            git fetch --no-tags origin refs/heads/scholar-data:refs/remotes/origin/scholar-data
+            test "$(git ls-tree --name-only origin/scholar-data)" = "scholar.json"
+            git show origin/scholar-data:scholar.json > scholar.json
+          fi
+      - name: Read public profile and validate citation counts
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        id: obtain
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$SERPAPI_KEY" ]]; then
+            echo "::notice::SERPAPI_KEY is not configured. The site will keep the last verified snapshot or link to Google Scholar."
+            echo "No update. Add the SERPAPI_KEY repository secret, then run this workflow again." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 .github/scripts/scholar.py
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Publish only the validated JSON on a separate data branch
+        if: steps.obtain.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob=$(git hash-object -w scholar.json)
+          tree=$(printf '100644 blob %s\tscholar.json\n' "$blob" | git mktree)
+          parents=()
+          if git rev-parse --quiet --verify origin/scholar-data >/dev/null; then
+            if [[ "$(git rev-parse origin/scholar-data^{tree})" = "$tree" ]]; then exit 0; fi
+            parents=(-p origin/scholar-data)
+          fi
+          update=$(git commit-tree "$tree" "${parents[@]}" -m "Refresh public Scholar metrics")
+          git push origin "$update:refs/heads/scholar-data"
+
