@@ -20,7 +20,11 @@
   letter-spacing: -.015em;
 }
 .profile-copy p.profile-field { margin-top: 3px; color: var(--muted); }
-.profile-copy p.profile-affiliation { margin-top: 11px; }
+.profile-copy p.profile-affiliation { margin-top: 11px; text-wrap: balance; }
+@media (min-width:641px) {
+  .profile-affiliation { max-width: 12rem; }
+}
+.school-name { display: inline-block; max-width: 100%; overflow-wrap: normal; }
 .prose p,.news-item p,.page-intro,.research-grid p,.review-item,.publication-abstract p {
   font-size: var(--text-body);
   line-height: 1.625;
@@ -66,7 +70,16 @@
   [data-page="teaching"] .entry-meta { flex-direction: row; }
 }
 @media (max-width:640px) {
-  .profile-copy p.profile-affiliation { margin-top: 7px; }
+  .site-container { padding-inline: clamp(16px, 4.5vw, 20px); }
+  .profile-panel {
+    grid-template-columns: clamp(78px, calc(100vw - 296px), 104px) minmax(0, 1fr);
+    gap: 0 12px;
+    padding-bottom: 20px;
+  }
+  .profile-photo { width: 100%; }
+  .profile-copy p.profile-affiliation { margin-top: 3px; text-wrap: wrap; letter-spacing: -.01em; }
+  .profile-panel .contact-block { margin-top: 5px; }
+  .profile-panel .social-links { margin-top: 10px; gap: 13px; }
   [data-page="teaching"] .section-heading { margin: 24px 0 14px; }
   [data-page="teaching"] .entry-title { font-size: 1.0625rem; }
   .page-section:not(.compact) .publication-title { font-size: 1.125rem; }
@@ -76,10 +89,65 @@
   .news-item p { line-height: 1.62; }
 }
 @media (max-width:370px) {
-  .profile-panel { grid-template-columns: 85px minmax(0,1fr); gap: 0 12px; }
-  .profile-photo { width: 85px; }
-  .profile-copy .profile-role { font-size: 1rem; }
   .publication-heading .page-title { font-size: 1.75rem; }
-  .profile-panel .contact-block a { font-size: .75rem; }
 }
 
+/* On narrow phones the institution and email get the full profile width. */
+@media (max-width: 22.4375em) {
+  .profile-copy { display: contents; }
+  .profile-photo { width: 76px; height: 76px; grid-column: 1; grid-row: 1 / 4; }
+  .profile-copy .profile-role { grid-column: 2; grid-row: 1; }
+  .profile-copy p.profile-field { grid-column: 2; grid-row: 2; font-size: .875rem; margin-top: 1px; }
+  .profile-copy p.profile-affiliation {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    font-size: .875rem;
+    margin-top: 13px;
+    line-height: 1.35;
+  }
+  .profile-panel .social-links { grid-column: 2; grid-row: 3; margin: 8px 0 0; }
+  .profile-panel .contact-block { grid-column: 1 / -1; grid-row: 5; line-height: 1.2; margin-top: 4px; }
+}
+
+/* About */
+[data-page="about"] .page-title { margin-bottom: 1.22rem; }
+[data-page="about"] .prose { max-width: 50.5rem; }
+[data-page="about"] .prose p { font-size: 1rem; line-height: 1.65; text-wrap: pretty; }
+[data-page="about"] .prose p + p { margin-top: .92rem; }
+[data-page="about"] .prose a {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--blue-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(47, 98, 104, .33);
+}
+[data-page="about"] .prose a:hover { color: var(--blue); text-decoration-color: currentColor; }
+[data-page="about"] .prose strong { color: var(--blue-dark); }
+[data-page="about"] .interest-block { margin-top: 1.93rem; }
+.interest-block h2 { display: flex; align-items: center; gap: 16px; margin: 0 0 .85rem; }
+.interest-block h2::after { content: ""; height: 1px; flex: 1; background: var(--rule); }
+.topics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; }
+.topics a {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 39px;
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.topics a span { text-wrap: balance; }
+.topics a:hover { color: var(--blue); text-underline-offset: 4px; }
+.topics svg { color: var(--accent-text); width: 22px; height: 22px; flex: none; }
+[data-page="about"] .site-footer { margin-top: 2.15rem; }
+@media (max-width: 640px) {
+  [data-page="about"] .page-title { margin-bottom: 1.05rem; }
+  [data-page="about"] .prose .school-name { letter-spacing: -.01em; }
+  [data-page="about"] .prose p { line-height: 1.55; }
+  [data-page="about"] .prose p + p { margin-top: .8rem; }
+  [data-page="about"] .interest-block { margin-top: 1.6rem; }
+  .interest-block h2 { margin-bottom: .65rem; gap: 12px; }
+  .topics a { font-size: .97rem; gap: 11px; align-items: baseline; padding: .56rem 0; }
+  .topics svg { width: 20px; height: 20px; align-self: start; margin-top: 1px; }
+}
