@@ -51,6 +51,23 @@ def fetch_page(start):
     with urlopen(request,timeout=40) as response:
         return json.load(response)
 
+def annual_citations(graph):
+    """Read only the author's annual series. An absent count is never a zero."""
+    if not isinstance(graph, list) or not graph:
+        return []
+    years = {}
+    for point in graph:
+        if not isinstance(point, dict):
+            return []
+        label = str(point.get("year", "")).strip()
+        value = str(point.get("citations", "")).strip()
+        if not re.fullmatch(r"[12][0-9]{3}", label) or int(label) in years:
+            return []
+        if not re.fullmatch(r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]{1,12})", value):
+            return []
+        years[int(label)] = int(value.replace(",", ""))
+    return [{"year": y, "citations": years[y]} for y in sorted(years)]
+
 def fetch_all(get_page):
     all_items = []
     meta = {}
@@ -68,6 +85,7 @@ def fetch_all(get_page):
                 raise ValueError("missing profile metrics")
             if meta["citations"] < meta["h_index"] ** 2:
                 raise ValueError("inconsistent profile")
+            meta["yearly"] = annual_citations(result["cited_by"].get("graph"))
         chunk = result["articles"]
         if not isinstance(chunk,list) or not chunk:
             raise ValueError("empty article response")
@@ -94,6 +112,11 @@ def build(source,old,get_page,stamp):
         raise ValueError("unexpected all-zero response")
     if old.get("h_index",0)>0 and meta["h_index"]==0:
         raise ValueError("unexpected h-index reset")
+    if meta["yearly"] and (meta["citations"] == 0 or any(p["citations"] for p in meta["yearly"])):
+        meta["yearly_date"] = stamp
+    else:
+        meta["yearly"] = annual_citations(old.get("yearly"))
+        meta["yearly_date"] = old.get("yearly_date", old.get("date")) if meta["yearly"] else None
     lookup = defaultdict(list)
     by_id = {}
     for item in items:
@@ -142,7 +165,7 @@ def run():
         source = PAGE.read_text("utf-8")
         fresh = build(source,old,fetch_page,datetime.now(timezone(timedelta(hours=8))).date().isoformat())
         save(OUTPUT,fresh)
-        print("Profile checked. Matched records:",len(fresh["papers"]))
+        print("Matched records:", len(fresh["papers"]), "Annual data points:", len(fresh["yearly"]))
         return 0
     except Exception as error:
         # Never log the provider URL or response body: either can contain secrets.
