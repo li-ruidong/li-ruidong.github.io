@@ -3,7 +3,7 @@
   "use strict";
   document.documentElement.classList.add("has-js");
   const footer = document.querySelector("#site-footer");
-  if (footer) footer.textContent = `\u00a9 ${new Date().getFullYear()} Ruidong Li.`;
+  if (footer) footer.textContent = footer.textContent.replace(/\b\d{4}\b/, String(new Date().getFullYear()));
 
   const toggle = document.querySelector(".menu-toggle");
   const primaryNav = document.querySelector(".primary-nav");

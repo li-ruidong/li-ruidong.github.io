@@ -1,0 +1,8 @@
+{
+  "description": "{name}, {role} at {institution}. Research in granular mechanics, in situ testing, AI, high-performance computing, digital twins and robotics.",
+  "paragraphs": [
+    "I am {position} at {institution}{collaboration}. I also earned my {doctorate}.",
+    "I study the **mechanics of granular materials**. I combine in situ X-ray imaging and AI to follow individual particles as they move, rotate, and break under load. I use these observations to build and test GPU-accelerated models of how granular materials deform and fail.",
+    "I also develop **physics-based digital twins** to study how robots interact with these materials. My broader interests include AI for scientific discovery and inverse material design."
+  ]
+}

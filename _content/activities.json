@@ -1,0 +1,82 @@
+{
+  "talks": [
+    {
+      "date": "2026-06",
+      "location": "Denver, USA",
+      "title": "Micromechanical origins of morphology-dependent shear behavior in coral sands: A 3D in situ analysis",
+      "venue": "Engineering Mechanics Institute Conference"
+    },
+    {
+      "date": "2025-12",
+      "location": "Hong Kong",
+      "title": "Enhancement and assessment of large vision models for 3D particle reconstruction from X-ray tomography",
+      "event": "iacmag2025"
+    },
+    {
+      "date": "2025-11",
+      "location": "Hong Kong",
+      "title": "Exploring 3D micromechanical behaviors of coral sands by X-ray tomography",
+      "venue": "Hong Kong Society of Theoretical and Applied Mechanics Annual Meeting"
+    },
+    {
+      "date": "2024-09",
+      "location": "Vienna, Austria",
+      "title": "A pioneering framework for accurate reconstruction of arbitrary granular materials",
+      "venue": "Engineering Mechanics Institute International Conference"
+    },
+    {
+      "date": "2023-03",
+      "location": "Shenzhen, China",
+      "title": "A systematic framework for DEM study of realistic gravel-sand mixture from particle recognition to macro- and micro-mechanical analysis",
+      "venue": "Shenzhen University"
+    }
+  ],
+  "posters": [
+    {
+      "date": "2025-12",
+      "location": "Hong Kong",
+      "title": "Novel Particle Reconstruction and Tracking Algorithms to Reveal 3D Micromechanical Behaviors of Coral Sands",
+      "event": "iacmag2025",
+      "links": {
+        "PDF": "https://www.researchgate.net/profile/Ruidong-Li-5/publication/398869354_Novel_Particle_Reconstruction_and_Tracking_Algorithms_to_Reveal_3D_Micromechanical_Behaviors_of_Coral_Sands/links/6945567ba1fd01798909a90e/Novel-Particle-Reconstruction-and-Tracking-Algorithms-to-Reveal-3D-Micromechanical-Behaviors-of-Coral-Sands.pdf",
+        "ResearchGate": "https://www.researchgate.net/publication/398869354_Novel_Particle_Reconstruction_and_Tracking_Algorithms_to_Reveal_3D_Micromechanical_Behaviors_of_Coral_Sands"
+      }
+    },
+    {
+      "date": "2025-07",
+      "location": "Himeji, Japan",
+      "title": "Accurate 3D Particle Reconstruction Using Large Vision Models",
+      "event": "dem10",
+      "links": {
+        "PDF": "https://www.researchgate.net/profile/Ruidong-Li-5/publication/393510602_Accurate_3D_Particle_Reconstruction_Using_Large_Vision_Models/links/686dd1e692697d42903de5ac/Accurate-3D-Particle-Reconstruction-Using-Large-Vision-Models.pdf",
+        "ResearchGate": "https://www.researchgate.net/publication/393510602_Accurate_3D_Particle_Reconstruction_Using_Large_Vision_Models"
+      }
+    },
+    {
+      "date": "2023-09",
+      "location": "Erlangen, Germany",
+      "title": "Enhanced Hybrid Algorithms for Segmentation and Reconstruction of Granular Materials",
+      "venue": "9th International Conference on Discrete Element Methods",
+      "links": {
+        "PDF": "https://www.researchgate.net/profile/Ruidong-Li-5/publication/387306387_Enhanced_Hybrid_Algorithms_for_Segmentation_and_Reconstruction_of_Granular_Materials/links/6767850ae74ca64e1f252c4c/Enhanced-Hybrid-Algorithms-for-Segmentation-and-Reconstruction-of-Granular-Materials.pdf",
+        "ResearchGate": "https://www.researchgate.net/publication/387306387_Enhanced_Hybrid_Algorithms_for_Segmentation_and_Reconstruction_of_Granular_Materials"
+      }
+    }
+  ],
+  "reviews": [
+    "Applied Mathematics in Science and Engineering",
+    "Catena",
+    "Computational Geosciences",
+    "Computational Particle Mechanics",
+    "Computers and Geotechnics",
+    "Discover Applied Sciences",
+    "Engineering with Computers",
+    "Granular Matter",
+    "International Journal of Coal Science and Technology",
+    "International Journal of Geomechanics",
+    "Proceedings of the Institution of Civil Engineers – Structures and Buildings",
+    "Scientific Reports",
+    "SoftwareX",
+    "Transportation Geotechnics"
+  ]
+}

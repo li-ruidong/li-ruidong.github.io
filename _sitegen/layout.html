@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+$description<title>$title</title>
+$styles
+</head>
+<body data-page="$page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="topbar" id="site-header">
+<div class="nav-inner">
+<a class="brand" href="/">$name</a>
+<button aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle" type="button">
+<span></span><span></span><span></span>
+</button>
+<nav aria-label="Primary navigation" class="primary-nav" id="primary-navigation">$navigation</nav>
+</div>
+</header>
+<div class="site-container">
+<aside aria-label="Profile" class="profile-panel" id="profile-panel">
+<img alt="Portrait of $name" class="profile-photo" src="$portrait"/>
+<div class="profile-copy">
+<p class="profile-role">$role</p>
+<p class="profile-field">$field</p>
+<p class="profile-affiliation">$institution</p>
+</div>
+<div class="contact-block">
+<h2>Contact</h2>
+<a href="mailto:$email">$email</a>
+</div>
+<div aria-label="Academic profiles" class="social-links">
+$links
+</div>
+</aside>
+<main class="content-panel" id="main-content">$main<footer class="site-footer" id="site-footer">&#169; $year $name.</footer>
+</main>
+</div>$extra$scripts
+</body>
+</html>

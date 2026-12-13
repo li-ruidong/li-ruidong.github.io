@@ -1,0 +1,84 @@
+[
+  {
+    "date": "2026-12",
+    "id": "news-polyu-postdoc",
+    "text": "I joined Prof. Zhen-Yu Yin’s group as a **Postdoctoral Fellow** at {schools.polyu}."
+  },
+  {
+    "date": "2026-12",
+    "id": "news-fapesp-fellowship",
+    "text": "I was awarded a **Postdoctoral Fellowship** by Brazil’s São Paulo Research Foundation (FAPESP)."
+  },
+  {
+    "date": "2026-09",
+    "id": "news-mit-offer",
+    "text": "I was delighted to receive an offer for a **Postdoctoral Associate position at MIT**."
+  },
+  {
+    "date": "2026-08",
+    "id": "news-phd-defense",
+    "text": "I successfully **defended my Ph.D. thesis** at {schools.polyu}."
+  },
+  {
+    "date": "2026-08",
+    "id": "news-2026",
+    "paper": "ijmecsci-microtomography-modeling",
+    "topic": "integrating microtomography and modeling for granular mechanics"
+  },
+  {
+    "date": "2026-07",
+    "id": "news-particle-tracking",
+    "paper": "jgge-optimal-transport",
+    "topic": "physics-informed particle tracking and breakage analysis",
+    "note": "Journal issue: July 2026; volume 152, issue 7"
+  },
+  {
+    "date": "2026-03",
+    "id": "news-morphology-lsdem",
+    "paper": "cgj-morphology-lsdem",
+    "topic": "particle morphology and intermediate principal stress ratio in LS-DEM",
+    "note": "Publisher publication date: 12 March 2026"
+  },
+  {
+    "date": "2026-02",
+    "id": "news-iacmag-paper",
+    "doi": "10.1007/978-981-95-5969-5_27",
+    "proceedings": "IACMAG 2025 conference proceedings",
+    "topic": "fast and accurate 3D particle reconstruction with large vision models",
+    "note": "Proceedings publication date: 5 February 2026; conference held in 2025"
+  },
+  {
+    "date": "2026-02",
+    "id": "news-coral-reconstruction",
+    "paper": "cgj-coral-reconstruction",
+    "topic": "3D reconstruction and tracking of coral sand",
+    "note": "Publisher publication date: 3 February 2026"
+  },
+  {
+    "date": "2025-07",
+    "id": "news-2025",
+    "text": "I received the **Best Poster Award** at the *{events.dem10}*.",
+    "note": "Award: July 2025"
+  },
+  {
+    "date": "2025-05",
+    "id": "news-large-vision-models",
+    "paper": "cgj-foundation-models",
+    "topic": "enhancing and assessing large vision models for 3D particle reconstruction",
+    "note": "Publisher publication date: 23 May 2025"
+  },
+  {
+    "date": "2025-01",
+    "id": "news-vision-foundation-model",
+    "paper": "asoc-arbitrary-media",
+    "topic": "3D reconstruction of arbitrary granular media using a vision foundation model",
+    "note": "Journal issue: January 2025; volume 169"
+  },
+  {
+    "date": "2024-12",
+    "id": "news-2024",
+    "paper": "ijnamg-hybrid-algorithms",
+    "topic": "hybrid algorithms for particle segmentation and reconstruction",
+    "note": "Journal issue: 10 December 2024; volume 48, issue 17"
+  }
+]

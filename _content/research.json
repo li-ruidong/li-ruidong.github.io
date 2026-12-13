@@ -1,0 +1,29 @@
+{
+  "intro": "My research lies at the intersection of mechanics, AI, and scientific computing. I seek to understand how complex materials behave across scales and to translate this understanding into predictive models and intelligent systems that interact with the physical world.",
+  "topics": [
+    {
+      "id": "in-situ-muct",
+      "title": "In Situ Testing and Micromechanics",
+      "icon": "experiment",
+      "description": "How do microscopic interactions between individual particles govern the mechanical behavior of granular materials? I investigate this question through in situ mechanical experiments and advanced imaging techniques. By observing the internal evolution of materials under loading, I seek to uncover the micromechanical origins of deformation, strain localization, and failure."
+    },
+    {
+      "id": "ai-reconstruction",
+      "title": "AI for Science and Engineering",
+      "icon": "ai",
+      "description": "My research explores how AI can advance scientific discovery and engineering analysis. I develop and adapt learning algorithms that integrate data with physical knowledge. One example is my work on 3D particle reconstruction and 4D particle tracking, where a particular challenge is identifying and tracing individual particles even after they break into fragments."
+    },
+    {
+      "id": "computational-mechanics",
+      "title": "High-Performance Computational Mechanics",
+      "icon": "simulation",
+      "description": "A central challenge in computational mechanics is resolving fine-scale physical interactions while simulating systems at engineering scales. I develop GPU-accelerated numerical methods and computational frameworks to address this challenge. My work ranges from modeling contact mechanics between irregularly shaped particles to simulating the collective dynamics of millions of particles."
+    },
+    {
+      "id": "physics-ai",
+      "title": "Digital Twins, Robotics and Embodied Intelligence",
+      "icon": "robotics",
+      "description": "I develop physics-based digital twins of granular materials and mechanical systems to study how robots learn through physical interaction. My goal is to help robots anticipate how materials will respond to their actions and adapt their movements as conditions change."
+    }
+  ]
+}

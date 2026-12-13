@@ -1,0 +1,25 @@
+{
+  "copyright_year": 2026,
+  "name": "Ruidong Li",
+  "role": "Postdoctoral Fellow",
+  "field": "Civil Engineering",
+  "institution": "The Hong Kong Polytechnic University",
+  "supervisor": "Zhen-Yu Yin",
+  "supervisor_url": "https://www.polyu.edu.hk/cee/people/academic-staff/prof-zhen-yu-yin/",
+  "email": "rui-dong.li@connect.polyu.hk",
+  "portrait": "/assets/img/profile/ruidong-li.webp",
+  "cv_pdf": "/assets/cv/Ruidong-Li-CV-English.pdf",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/ruidong-li-25b0b628b/",
+    "researchgate": "https://www.researchgate.net/profile/Ruidong-Li-5?ev=hdr_xprf",
+    "google-scholar": "https://scholar.google.com/citations?user=FwgutEcAAAAJ&hl=en",
+    "github": "https://github.com/li-ruidong"
+  },
+  "events": {
+    "dem10": "10th International Conference on Discrete Element Methods (DEM10)",
+    "iacmag2025": "International Conference of the International Association for Computer Methods and Advances in Geomechanics"
+  },
+  "schools": {
+    "polyu": "The Hong Kong Polytechnic University"
+  }
+}

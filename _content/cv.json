@@ -1,0 +1,178 @@
+{
+  "work": [
+    {
+      "start": "2026-12",
+      "end": "Present",
+      "location": "Hong Kong",
+      "use_profile": true
+    },
+    {
+      "start": "2021-11",
+      "end": "2022-08",
+      "location": "Hong Kong",
+      "title": "Research Assistant",
+      "institution": "The Hong Kong Polytechnic University",
+      "note": "Computer-vision methods for intelligent traffic systems.",
+      "supervisor": {
+        "name": "Tony Chengxiang Zhuge",
+        "url": "https://www.polyu.edu.hk/lsgs/people/academic-staff/prof-tony-chengxiang-zhuge/"
+      }
+    }
+  ],
+  "education": [
+    {
+      "id": "phd",
+      "start": "2022-09",
+      "end": "2026-10",
+      "location": "Hong Kong",
+      "title": "Ph.D. in Civil Engineering",
+      "institution": "The Hong Kong Polytechnic University",
+      "supervisor": {
+        "name": "Zhen-Yu Yin",
+        "url": "https://www.polyu.edu.hk/cee/people/academic-staff/prof-zhen-yu-yin/"
+      }
+    },
+    {
+      "start": "2023-05",
+      "end": "2023-11",
+      "location": "Cambridge, UK",
+      "title": "Visiting Ph.D. Researcher",
+      "institution": "University of Cambridge",
+      "supervisor": {
+        "name": "Brian Sheil",
+        "url": "https://physicalai.build/team/brian/"
+      },
+      "membership": {
+        "abbreviation": "MCR",
+        "full_name": "Middle Combination Room",
+        "description": "Social Member, Downing College"
+      }
+    },
+    {
+      "start": "2021-09",
+      "end": "2022-08",
+      "location": "Hong Kong",
+      "title": "M.Sc. in Civil Engineering",
+      "institution": "The Hong Kong Polytechnic University",
+      "note": "Graduated with Distinction"
+    },
+    {
+      "start": "2017-09",
+      "end": "2021-06",
+      "location": "Changsha, China",
+      "title": "B.E. in Civil Engineering",
+      "institution": "Central South University",
+      "note": "Graduated with First-Class Honors"
+    }
+  ],
+  "awards": [
+    {
+      "date": "2026-12",
+      "title": "Postdoctoral Fellowship",
+      "issuer": "São Paulo Research Foundation (FAPESP), Brazil"
+    },
+    {
+      "date": "2025-07",
+      "title": "Best Poster Award",
+      "event": "dem10"
+    },
+    {
+      "date": "2022-08",
+      "title": "Best M.Sc. Dissertation Award",
+      "issuer": "The Hong Kong Polytechnic University"
+    },
+    {
+      "date": "2022-04",
+      "title": "Ph.D. Scholarship",
+      "issuer": "The Hong Kong Polytechnic University"
+    },
+    {
+      "date": "2021-05",
+      "title": "Outstanding Graduate",
+      "issuer": "Hunan Province"
+    },
+    {
+      "date": "2021-05",
+      "title": "Outstanding Graduate",
+      "issuer": "Central South University"
+    },
+    {
+      "date": "2020-12",
+      "title": "Outstanding Student",
+      "issuer": "Central South University"
+    },
+    {
+      "date": "2020-12",
+      "title": "China Railway First Class Scholarship",
+      "issuer": "China Railway Group Limited"
+    },
+    {
+      "date": "2020-11",
+      "title": "First Class Scholarship",
+      "issuer": "Central South University"
+    },
+    {
+      "date": "2020-06",
+      "title": "First Prize, 11th National BIM-CIM Competition",
+      "issuer": "China Construction Education Association"
+    },
+    {
+      "date": "2019-12",
+      "title": "National Scholarship",
+      "issuer": "Ministry of Education of the People’s Republic of China"
+    },
+    {
+      "date": "2019-12",
+      "title": "Outstanding Student",
+      "issuer": "Central South University"
+    },
+    {
+      "date": "2019-11",
+      "title": "First Class Scholarship",
+      "issuer": "Central South University"
+    },
+    {
+      "date": "2018",
+      "title": "Outstanding Student",
+      "issuer": "Central South University"
+    },
+    {
+      "date": "2018-11",
+      "title": "First Class Scholarship",
+      "issuer": "Central South University"
+    },
+    {
+      "date": "2017-11",
+      "title": "Outstanding Student",
+      "issuer": "Central South University"
+    },
+    {
+      "date": "2017-11",
+      "title": "Second Class Scholarship",
+      "issuer": "Central South University"
+    }
+  ],
+  "funding": [
+    {
+      "date": "2025",
+      "amount": "CNY 50,000",
+      "title": "Deep learning representation of hot dry rock cracks and analysis of crack propagation mechanism under multi-field coupling conditions",
+      "role": "Co-Investigator",
+      "agency": "State Key Laboratory of Intelligent Construction and Healthy Operation and Maintenance of Deep Underground Engineering of China"
+    },
+    {
+      "date": "2024",
+      "amount": "HK$1.1 million",
+      "title": "Machine Learning-Aided Multiscale Approach for Recycled Solid Waste Mixtures Composed of Easily Crushable Rigid Aggregates and Highly Deformable Soft Aggregates",
+      "role": "Co-Investigator",
+      "agency": "Research Grants Council of Hong Kong"
+    },
+    {
+      "date": "2022",
+      "amount": "HK$911,000",
+      "title": "Deep Learning-based Multiscale Approach for Granular Materials from Particle Recognition to Mechanical Modeling",
+      "role": "Co-Investigator",
+      "agency": "Research Grants Council of Hong Kong"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "institution": "The Hong Kong Polytechnic University",
+  "courses": [
+    {
+      "years": "2023–2024",
+      "title": "Geotechnical Design",
+      "role": "Teaching Assistant",
+      "code": "CSE40403"
+    }
+  ],
+  "supervision": [
+    {
+      "years": "2025–2026",
+      "title": "Undergraduate Final Year Projects",
+      "role": "Co-supervisor",
+      "students": [
+        "Lui Chi Hung",
+        "Wang Chenyi"
+      ]
+    }
+  ]
+}

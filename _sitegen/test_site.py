@@ -1,0 +1,91 @@
+"""Run with python -B -m unittest _sitegen.test_site. All test edits stay in memory."""
+import json
+import runpy
+import unittest
+from copy import deepcopy
+
+from build import ROOT, read_data, render, validate
+from .common import month, url
+
+
+class SiteTests(unittest.TestCase):
+    def setUp(self):
+        self.data = read_data(ROOT / "_content")
+
+    def test_job_change_is_not_retroactive(self):
+        profile = self.data["profile"]
+        education = self.data["cv"]["education"]
+        degree = next(r for r in education if r.get("id") == "phd")
+        profile.update(institution="Example University", role="Assistant Professor",
+                       email="test@example.org", supervisor="", supervisor_url="")
+        pages = render(self.data)
+        self.assertEqual(len(pages), 7)
+        for page in pages.values():
+            self.assertIn("Example University", page)
+            self.assertIn("mailto:test@example.org", page)
+        self.assertIn(degree["institution"], pages["cv/index.html"])
+        if "{doctorate}" in str(self.data["about"]["paragraphs"]):
+            self.assertIn(degree["institution"], pages["index.html"])
+            if degree.get("supervisor"):
+                self.assertIn(degree["supervisor"]["name"], pages["index.html"])
+
+    def test_research_links(self):
+        topic = self.data["research"]["topics"][0]
+        topic["title"] = "Test & verify"
+        pages = render(self.data)
+        validate(pages)
+        self.assertIn("Test &amp; verify", pages["research/index.html"])
+        self.assertIn("Test &amp; verify", pages["index.html"])
+        self.assertIn('/research/#' + topic["id"], pages["index.html"])
+
+    def test_new_paper_and_news(self):
+        papers = self.data["publications"]
+        papers.append(dict(id="test-new-paper", number=max(p["number"] for p in papers)+1,
+                           year=2099, title="A test title", authors=["@self", "A. Example*"],
+                           journal="Example Journal", doi="10.0000/example-test", bibkey="ExampleTest",
+                           abstract="Test <sup>2</sup> & <test>"))
+        self.data["news"].append(dict(id="test-news", date="2099-04", paper="test-new-paper", topic="a test"))
+        pages = render(self.data)
+        validate(pages)
+        self.assertIn('/publications/#test-new-paper', pages["news/index.html"])
+        self.assertIn("Example Journal", pages["news/index.html"])
+        html = pages["publications/index.html"]
+        self.assertIn("Test <sup>2</sup> &amp; &lt;test&gt;", html)
+        bib = json.loads(html.split('id="publication-bibtex">', 1)[1].split("</script>", 1)[0])
+        titles = runpy.run_path(str(ROOT / ".github/scripts/scholar.py"))["titles"](html)
+        self.assertEqual(set(titles), set(bib))
+        self.assertIn("@article{ExampleTest", bib["10.0000/example-test"])
+        papers[-1]["authors"].reverse()
+        with self.assertRaisesRegex(ValueError, "first-author"):
+            render(self.data)
+
+    def test_invalid_inputs(self):
+        for stamp in ("2027-00", "2027-13", "2027.02"):
+            with self.assertRaises(ValueError):
+                month(stamp)
+        with self.assertRaises(ValueError):
+            url("javascript:example")
+        with self.assertRaisesRegex(ValueError, "Missing asset"):
+            validate({"index.html": '<img src="/assets/missing-test-file.png">'})
+        with self.assertRaisesRegex(ValueError, "missing link target"):
+            validate({"index.html": '<a href="/#missing">test</a>'})
+        papers = self.data["publications"]
+        papers.append(deepcopy(papers[0]))
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            render(self.data)
+
+    def test_records(self):
+        awards = self.data["cv"]["awards"]
+        awards.append(dict(date="2099-01", title="Test award", issuer="Example"))
+        self.data["activities"]["reviews"].append("Example test journal")
+        self.data["teaching"]["supervision"].append(dict(
+            years="2099", title="Test project", role="Supervisor", students=["Student A"]))
+        out = render(self.data)
+        self.assertIn("Test award", out["cv/index.html"].split('<details class="more-awards">')[0])
+        if len(awards) > 4:
+            self.assertIn(f"Show {len(awards)-4} earlier", out["cv/index.html"])
+        self.assertIn("Student A", out["teaching/index.html"])
+        self.assertIn("Example test journal", out["activities/index.html"])
+        self.data["activities"]["reviews"].append("Example test journal")
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            render(self.data)
