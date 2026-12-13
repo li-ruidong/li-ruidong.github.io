@@ -1,0 +1,126 @@
+/* Activities uses the shared typography and palette, with the same active rule as Publications. */
+.page-section { container-type: inline-size; }
+.page-section > .page-title { margin-bottom: 1.125rem; }
+.content-section { scroll-margin-top: 9rem; }
+.activity-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(1rem, 4cqw, 2rem);
+  margin-bottom: .25rem;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 8.5rem;
+}
+.activity-tabs button {
+  position: relative;
+  display: inline-flex;
+  gap: .4375rem;
+  align-items: center;
+  min-height: 3rem;
+  margin: 0;
+  padding: .375rem 0 .75rem;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  font-size: .9375rem;
+  line-height: 1.26;
+  cursor: pointer;
+}
+.activity-total { font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.activity-tabs button:hover { color: var(--blue-dark); }
+.activity-tabs button[aria-selected="true"] { color: var(--blue-dark); font-weight: 700; }
+.activity-tabs button[aria-selected="true"] .activity-total { color: var(--accent-text); }
+.activity-tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+}
+.has-activity-tabs .content-section { margin-top: 0; }
+.has-activity-tabs .section-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+  scroll-margin-top: 9rem;
+}
+[role="tabpanel"]:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.entry-list { gap: 0; }
+.activity-entry {
+  grid-template-columns: 8.4375rem minmax(0,1fr);
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+}
+.activity-entry + .activity-entry { border-top: 1px solid var(--rule); }
+.activity-entry .entry-meta { gap: .3125rem; line-height: 1.45; }
+.activity-entry .entry-date { color: var(--accent-text); font-weight: 700; font-size: .9375rem; line-height: 1.4; }
+.activity-entry .entry-title { font-size: 1.125rem; line-height: 1.32; letter-spacing: -.018em; text-wrap: pretty; }
+.activity-entry .entry-note { margin-top: .4375rem; font-size: .9375rem; line-height: 1.48; text-wrap: pretty; }
+.resource-links { column-gap: 1.25rem; margin-top: .4375rem; }
+.resource-links a { gap: 4px; min-height: 30px; align-items: center; }
+.resource-links a::after { content: "↗"; font-size: .85em; }
+.resource-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.review-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 0 2.375rem;
+  list-style: none;
+  counter-reset: journal;
+  margin: .625rem 0 0;
+  padding: 0;
+}
+.review-item {
+  counter-increment: journal;
+  border-bottom: 1px solid var(--rule);
+  padding: .875rem 0 .875rem 1.9rem;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.review-item::before {
+  content: counter(journal, decimal-leading-zero);
+  content: counter(journal, decimal-leading-zero) / "";
+  position: absolute;
+  left: 0;
+  top: 1rem;
+  color: var(--accent-text);
+  font-size: .8125rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 560px) {
+  .activity-tabs { justify-content: space-between; gap: .875rem; }
+  .activity-tabs button { font-size: .875rem; gap: .25rem; }
+  .activity-entry { grid-template-columns: minmax(0,1fr); gap: .375rem; }
+  .activity-entry .entry-meta { flex-direction: row; gap: .625rem; flex-wrap: wrap; align-items: baseline; }
+  .entry-location { display: inline-flex; align-items: center; gap: .625rem; }
+  .entry-location::before { content: ""; width: 1px; height: .75rem; background: var(--rule); }
+  .resource-links a { min-height: 44px; }
+  .review-list { grid-template-columns: minmax(0,1fr); }
+  .review-item { padding-block: .625rem; }
+  .review-item::before { top: .75rem; }
+}
+@container (max-width: 400px) {
+  .activity-tabs { gap: .625rem; }
+  .activity-tabs button { font-size: .8125rem; }
+  .activity-total { font-size: .75rem; }
+  .activity-long-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .activity-entry .entry-note { font-size: var(--text-meta); }
+}
+@media print {
+  .activity-tabs { display: none; }
+  .has-activity-tabs .content-section[hidden] { display: block !important; }
+  .has-activity-tabs .section-heading {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    margin-top: 1rem;
+  }
+  .activity-entry, .review-item { break-inside: avoid; }
+}
