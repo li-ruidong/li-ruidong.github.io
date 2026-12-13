@@ -6,6 +6,40 @@
 <title>Research | Ruidong Li</title>
 <link href="/assets/css/academic-site.d64e1ec32e.css" rel="stylesheet"/>
 <link href="/assets/css/academic-layout.css?v=a0fc743560" rel="stylesheet"/>
+<style>
+/* Text-only research overview. Keep the shared header and profile unchanged. */
+.page-section > .page-title { margin-bottom: 1.125rem; }
+.page-intro { max-width: none; margin: 0; font-size: 1.0625rem; }
+.research-list { margin-top: 2rem; gap: 1.875rem; }
+.research-project { scroll-margin-top: .5rem; }
+.research-project h2 {
+  display: flex;
+  gap: .875rem;
+  align-items: baseline;
+  font-size: 1.6875rem;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  margin-bottom: .625rem;
+}
+.research-project h2::after { content: ""; flex: 1 0 0; height: 1px; background: var(--rule); align-self: center; }
+.research-project .topic-number { color: var(--accent-text); font-size: 1.25rem; font-variant-numeric: lining-nums tabular-nums; }
+.research-project .topic-title { text-wrap: balance; }
+.research-project p { margin: 0; font-size: var(--text-body); line-height: 1.625; }
+.page-intro, .research-project p { text-wrap: pretty; }
+.site-footer { margin-top: 2.25rem; }
+@media (max-width: 900px) {
+  .research-project h2 { font-size: 1.5rem; gap: .625rem; }
+  .research-list { gap: 1.625rem; }
+}
+@media (max-width: 640px) {
+  .page-intro { font-size: 1rem; }
+  .research-list { margin-top: 1.625rem; }
+  .research-project h2 { font-size: 1.4375rem; }
+  .research-project h2::after { display: none; }
+  .research-project .topic-number { font-size: 1.0625rem; }
+  .research-project p { font-size: .9375rem; line-height: 1.56; }
+}
+</style>
 </head>
 <body data-page="research">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -46,12 +80,24 @@
 <main class="content-panel" id="main-content">
 <section aria-labelledby="research-title" class="page-section">
 <h1 class="page-title" id="research-title">Research <span aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect height="16" rx="2" width="16" x="4" y="4"></rect><rect height="6" width="6" x="9" y="9"></rect><line x1="9" x2="9" y1="1" y2="4"></line><line x1="15" x2="15" y1="1" y2="4"></line><line x1="9" x2="9" y1="20" y2="23"></line><line x1="15" x2="15" y1="20" y2="23"></line><line x1="20" x2="23" y1="9" y2="9"></line><line x1="20" x2="23" y1="14" y2="14"></line><line x1="1" x2="4" y1="9" y2="9"></line><line x1="1" x2="4" y1="14" y2="14"></line></svg></span></h1>
-<p class="page-intro">My research integrates three-dimensional experiments, computational mechanics, and artificial intelligence to observe, explain, predict, and design the behavior of complex particulate systems.</p>
+<p class="page-intro">My research lies at the intersection of mechanics, AI, and scientific computing. I seek to understand how complex materials behave across scales and to translate this understanding into predictive models and intelligent systems that interact with the physical world.</p>
 <div class="research-list">
-<article class="research-project" id="in-situ-muct"><h2>In Situ &#956;CT Characterization of Granular Materials</h2><div class="research-grid"><div><p>In situ mechanical testing and X-ray microtomography are combined to observe particle rearrangement, rotation, breakage, and pore evolution inside complex granular geomaterials.</p><ul><li>Nondestructive three-dimensional observation</li><li>Particle- and pore-scale evolution under loading</li></ul></div><img alt="In situ &#956;CT characterization research" loading="lazy" src="/assets/img/research/2026_cgj1.png"/></div></article>
-<article class="research-project" id="ai-reconstruction"><h2>AI-Based 3D Reconstruction and Tracking</h2><div class="research-grid"><div><p>Vision foundation models and physics-informed algorithms are developed for robust particle segmentation, reconstruction, tracking, and breakage analysis.</p><ul><li>Large vision models for noisy &#956;CT images</li><li>Physics-informed spatiotemporal tracking</li></ul></div><img alt="AI-based 3D reconstruction research" loading="lazy" src="/assets/img/research/2025_cgj1.png"/></div></article>
-<article class="research-project" id="computational-mechanics"><h2>High-Fidelity Computational Granular Mechanics</h2><div class="research-grid"><div><p>Realistic particle geometries are transferred from imaging into DEM and LS-DEM models to connect particle morphology with multiscale mechanical behavior.</p><ul><li>&#956;CT-informed DEM and level-set DEM</li><li>GPU-accelerated simulation and digital specimens</li></ul></div><img alt="High-fidelity computational granular mechanics research" loading="lazy" src="/assets/img/research/2026_cgj2.png"/></div></article>
-<article class="research-project" id="physics-ai"><h2>Physics AI and Digital Twins</h2><div class="research-grid"><div><p>Physics-aware learning and high-fidelity simulation are integrated to create predictive and design-oriented digital twins for granular and architected materials.</p><ul><li>Data-updated prediction of complex particulate systems</li><li>Material design and future robotic applications</li></ul></div><img alt="Physics AI and digital twins research" loading="lazy" src="/assets/img/research/2026_jgge1.png"/></div></article>
+<article class="research-project" id="in-situ-muct">
+  <h2><span class="topic-number" aria-hidden="true">01</span> <span class="topic-title">In Situ Testing and Micromechanics</span></h2>
+  <p>How do microscopic interactions between individual particles govern the mechanical behavior of granular materials? I investigate this question through in situ mechanical experiments and advanced imaging techniques. By observing the internal evolution of materials under loading, I seek to uncover the micromechanical origins of deformation, strain localization, and failure.</p>
+</article>
+<article class="research-project" id="ai-reconstruction">
+  <h2><span class="topic-number" aria-hidden="true">02</span> <span class="topic-title">AI for Science and Engineering</span></h2>
+  <p>My research explores how AI can advance scientific discovery and engineering analysis. I develop and adapt learning algorithms that integrate data with physical knowledge. One example is my work on 3D particle reconstruction and 4D particle tracking, where a particular challenge is identifying and tracing individual particles even after they break into fragments.</p>
+</article>
+<article class="research-project" id="computational-mechanics">
+  <h2><span class="topic-number" aria-hidden="true">03</span> <span class="topic-title">High-Performance Computational Mechanics</span></h2>
+  <p>A central challenge in computational mechanics is resolving fine-scale physical interactions while simulating systems at engineering scales. I develop GPU-accelerated numerical methods and computational frameworks to address this challenge. My work ranges from modeling contact mechanics between irregularly shaped particles to simulating the collective dynamics of millions of particles.</p>
+</article>
+<article class="research-project" id="physics-ai">
+  <h2><span class="topic-number" aria-hidden="true">04</span> <span class="topic-title">Digital Twins, Robotics and Embodied Intelligence</span></h2>
+  <p>I am interested in how machines can understand and interact with the physical world through simulation. Using NVIDIA Warp, I develop physics-based digital twins of granular materials and mechanical systems. My broader goal is to enable robots to anticipate material behavior, learn from physical interactions, and adapt their actions in complex and changing environments.</p>
+</article>
 </div>
 </section>
 <footer class="site-footer" id="site-footer">&#169; 2026 Ruidong Li.</footer>
