@@ -119,7 +119,7 @@ def _funding(row):
     return _entry(_date(row["date"]), row["title"], body, row["amount"])
 
 
-def cv(data, profile, teaching):
+def cv(data, profile):
     result = _header("CV") + (
         f'<a download="" href="{url(profile["cv_pdf"])}" class="cv-link" aria-label="Download CV (PDF)">'
         'Download CV <span>PDF</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" '
@@ -141,12 +141,6 @@ def cv(data, profile, teaching):
                 result += (_funding(row) if key == "funding" else _history(row, profile)) + "\n"
             result += '</div>\n'
         result += '</section>' + ('' if key == 'funding' else '\n')
-    if teaching["supervision"]:
-        result += (
-            '\n<section aria-labelledby="cv-section-5" class="content-section" data-section="supervision">'
-            '<h2 class="section-heading" id="cv-section-5">Student Supervision</h2>\n'
-            + "".join(_class_record(row) for row in teaching["supervision"]) + '</section>'
-        )
     return result + '</section>\n'
 
 

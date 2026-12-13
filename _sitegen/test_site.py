@@ -59,17 +59,16 @@ class SiteTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "first-author"):
             render(self.data)
 
-    def test_shared_supervision_and_conference_names(self):
+    def test_teaching_only_supervision_and_conference_names(self):
         self.data["teaching"]["supervision"].append(dict(
             years="2099", title="Ph.D. Research", role="Co-supervisor",
             students=["Test Student"], supervisor="Example Person"))
         event = "Example Academic Conference"
         self.data["profile"]["events"]["dem10"] = event
         pages = render(self.data)
-        for page in ("teaching", "cv"):
-            html = pages[page + "/index.html"]
-            self.assertIn("Test Student", html)
-            self.assertIn("Prof. Example Person", html)
+        for text in ("Student Supervision", "Test Student", "Prof. Example Person"):
+            self.assertIn(text, pages["teaching/index.html"])
+            self.assertNotIn(text, pages["cv/index.html"])
         for page in ("news", "cv", "activities"):
             self.assertNotIn("<em>" + event + "</em>", pages[page + "/index.html"])
         self.assertNotIn('class="publication-number">J', pages["publications/index.html"])

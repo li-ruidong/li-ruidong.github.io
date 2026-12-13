@@ -52,7 +52,7 @@ After GitHub Pages deploys the commit, open the [live site](https://li-ruidong.c
 | [news.json](_content/news.json) | Milestones and selected first-author papers | News |
 | [cv.json](_content/cv.json) | Employment, education, awards and funding | Web CV and the doctorate sentence on About |
 | [activities.json](_content/activities.json) | Talks, posters and journals reviewed for | Activities |
-| [teaching.json](_content/teaching.json) | Courses, projects and students | Teaching, CV |
+| [teaching.json](_content/teaching.json) | Courses, projects and students | Teaching |
 
 The root `index.html` and the six section-level `index.html` files are generated. The next build can overwrite direct edits. **Keep existing IDs stable** when renaming entries so bookmarks and links continue to work.
 
@@ -147,7 +147,7 @@ Keep the editable CV and private PDF outside the repository. The public copy sho
 - **CV.** The `work`, `education` and `funding` arrays display in file order. Awards appear newest first, with the latest four visible and the rest expandable. A sample entry is `{"date":"2027-03","title":"Example Award","issuer":"Example Society"}`.
 - **Research.** The `topics` array controls numbering and order. Each `title` also appears on About. Use `description` for the research text and an `icon` key from [_sitegen/icons.json](_sitegen/icons.json). To add an image or transparent GIF, put it in [assets/img/research/](assets/img/research/) and add `"image": "/assets/img/research/example.gif", "alt": "Description of the experiment"` to the topic. Omit both fields for a text-only entry.
 - **Activities.** For `talks` and `posters`, enter `date`, `location`, `title` and either `venue` or `event`. The optional `links` object can hold PDF and ResearchGate URLs. In `reviews`, list journal names only. The generator sorts them alphabetically and rejects duplicates.
-- **Teaching.** Each entry under `courses` uses `years`, `title`, `role` and `code`. Both the Teaching page and the web CV use the same `supervision` list. Each entry contains years, a student category as the title, a role and a students array. Names appear below the category on both pages. For joint supervision, the optional supervisor field holds the lead supervisor's name without a title. List current projects first. Update the downloadable CV separately.
+- **Teaching.** Each entry under `courses` uses `years`, `title`, `role` and `code`. The `supervision` list appears only on the Teaching page. Each entry contains years, a student category as the title, a role and a students array. Names appear below the category. For joint supervision, the optional supervisor field holds the lead supervisor's name without a title. List current projects first. Update the downloadable CV separately.
 
 ## 7. Check citations and troubleshoot
 

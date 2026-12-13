@@ -114,7 +114,7 @@ def render(data):
     main = {
         "about": section("about", pages.about, data["about"], profile, data["research"], icons, data["cv"]["education"]),
         "news": section("news", pages.news, data["news"], profile, data["publications"], icons),
-        "cv": section("cv", records.cv, data["cv"], profile, data["teaching"]),
+        "cv": section("cv", records.cv, data["cv"], profile),
         "research": section("research", pages.research, data["research"], icons),
         "activities": section("activities", records.activities, data["activities"], profile),
         "publications": publications,
