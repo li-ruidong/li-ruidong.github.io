@@ -17,12 +17,12 @@ _ICONS = {
 }
 
 
-def _header(title):
+def _header(title, label=None):
     section = title.lower() + "-title"
     top = '<div class="cv-top">\n' if title == "CV" else ""
     return (
         f'\n<section aria-labelledby="{section}" class="page-section">\n{top}'
-        f'<h1 class="page-title" id="{section}">{title} <span aria-hidden="true">'
+        f'<h1 class="page-title" id="{section}">{esc(label or title)} <span aria-hidden="true">'
         '<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '
         f'viewBox="0 0 24 24">{_ICONS[title]}</svg></span></h1>\n'
     )
@@ -95,7 +95,7 @@ def _awards(rows, profile):
     entries = []
     # Within a year the year-only entry precedes dated awards, as in the original CV.
     for row in sorted(rows, key=lambda r: (str(r["date"])[:4], str(r["date"])[5:] or "99"), reverse=True):
-        body = f'<p class="entry-note"><em>{_event(row, profile, "issuer")}</em></p>'
+        body = f'<p class="entry-note">{_event(row, profile, "issuer")}</p>'
         entries.append(_entry(_date(row["date"]), row["title"], body))
     visible, earlier = entries[:4], entries[4:]
     block = '<div class="entry-list">\n' + "\n".join(visible) + '\n</div>\n'
@@ -119,7 +119,7 @@ def _funding(row):
     return _entry(_date(row["date"]), row["title"], body, row["amount"])
 
 
-def cv(data, profile):
+def cv(data, profile, teaching):
     result = _header("CV") + (
         f'<a download="" href="{url(profile["cv_pdf"])}" class="cv-link" aria-label="Download CV (PDF)">'
         'Download CV <span>PDF</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" '
@@ -128,7 +128,7 @@ def cv(data, profile):
     )
     # Preserve existing fragment links even though work now precedes education.
     for number, key, heading in ((2, "work", "Work Experience"), (1, "education", "Education"),
-                                 (3, "awards", "Honors & Awards"), (4, "funding", "Research Funding")):
+                                 (3, "awards", "Awards & Honors"), (4, "funding", "Grants & Funding")):
         result += (
             f'<section aria-labelledby="cv-section-{number}" class="content-section" data-section="{key}">'
             f'<h2 class="section-heading" id="cv-section-{number}">{esc(heading)}</h2>\n'
@@ -141,11 +141,17 @@ def cv(data, profile):
                 result += (_funding(row) if key == "funding" else _history(row, profile)) + "\n"
             result += '</div>\n'
         result += '</section>' + ('' if key == 'funding' else '\n')
+    if teaching["supervision"]:
+        result += (
+            '\n<section aria-labelledby="cv-section-5" class="content-section" data-section="supervision">'
+            '<h2 class="section-heading" id="cv-section-5">Student Supervision</h2>\n'
+            + "".join(_class_record(row) for row in teaching["supervision"]) + '</section>'
+        )
     return result + '</section>\n'
 
 
 def _presentation(row, profile):
-    body = f'<p class="entry-note"><em>{_event(row, profile, "venue")}</em></p>'
+    body = f'<p class="entry-note">{_event(row, profile, "venue")}</p>'
     if row.get("links"):
         links = [_external(label, link) for label, link in row["links"].items()]
         body += '<div class="resource-links">' + "\n".join(links) + '</div>'
@@ -183,29 +189,32 @@ def activities(data, profile):
 
 def _class_record(row):
     code = f' <span class="course-code">{esc(row["code"])}</span>' if row.get("code") else ""
-    result = (
-        '<article class="entry-item">\n'
+    role = esc(row["role"])
+    kind = ""
+    if row.get("students"):
+        require(isinstance(row["students"], list), "students must be an array of names")
+        kind = " supervision-entry"
+        code = f'<span class="supervision-role">{role}</span>'
+        names = "".join(f'<li>{esc(name)}</li>' for name in row["students"])
+        body = f'<ul class="student-names">{names}</ul>'
+        if row.get("supervisor"):
+            name = esc(row["supervisor"].removeprefix("Prof. "))
+            body += f'<p class="entry-note">Supervisor: Prof. {name}</p>'
+    else:
+        body = f'<p class="duty">{role}</p>'
+    return (
+        f'<article class="entry-item{kind}">\n'
         f'  <div class="entry-meta"><span class="entry-date">{esc(row["years"])}</span>{code}</div>\n'
         '  <div class="entry-body">\n'
         f'    <h3 class="entry-title">{esc(row["title"])}</h3>\n'
-        f'    <p class="duty">{esc(row["role"])}</p>\n'
+        f'    {body}\n'
         '  </div>\n</article>\n'
     )
-    if row.get("students"):
-        require(isinstance(row["students"], list), "students must be an array of names")
-        names = "".join(f'<li>{esc(name)}</li>' for name in row["students"])
-        result += (
-            '<div class="mentored">\n'
-            '  <p class="students-label">Students</p>\n'
-            f'  <ul class="student-names" aria-label="Students">{names}</ul>\n'
-            '</div>\n'
-        )
-    return result
 
 
 def teaching(data, profile):
-    result = _header("Teaching") + f'<p class="page-intro">{esc(data["institution"])}</p>\n'
-    for number, key, heading in ((1, "courses", "Courses"), (2, "supervision", "Student Supervision")):
+    result = _header("Teaching", "Teaching & Supervision") + f'<p class="page-intro">{esc(data["institution"])}</p>\n'
+    for number, key, heading in ((2, "supervision", "Student Supervision"), (1, "courses", "Courses")):
         result += (
             f'<section aria-labelledby="teaching-section-{number}" class="content-section">\n'
             f'<h2 class="section-heading" id="teaching-section-{number}">{heading}</h2>\n'

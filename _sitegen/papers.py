@@ -23,7 +23,7 @@ def _validate(papers, profile):
             if key in paper:
                 require(isinstance(paper[key], str) and paper[key].strip(), f"{pid}: invalid {key}")
         year, number = paper.get("year"), paper.get("number")
-        require(type(number) is int and number > 0, f"{pid}: expected a positive J number")
+        require(type(number) is int and number > 0, f"{pid}: expected a positive publication number")
         require(type(year) is int and 1000 <= year <= 2999, f"{pid}: invalid year")
         require(re.fullmatch(r"10\.\d{4,9}/[-._;()/:A-Za-z0-9]+", paper["doi"]),
                 f"{pid}: expected a DOI without the https://doi.org/ prefix")
@@ -124,15 +124,16 @@ def _article(paper, authors):
         source += ", " + esc(paper["pages"])
     pdf = highlight = ""
     if "pdf" in paper:
-        title = f' title="{esc(paper["pdf_title"])}"' if "pdf_title" in paper else ""
+        title = (f' title="{esc(paper["pdf_title"])}" aria-label="PDF: {esc(paper["pdf_title"])}"'
+                 if "pdf_title" in paper else "")
         rel = ' rel="noreferrer"' if paper["pdf"].startswith("https://") else ""
         pdf = f'<a href="{url(paper["pdf"])}"{rel} target="_blank"{title}>PDF</a>\n'
     if "highlight" in paper:
-        highlight = ('<p class="publication-highlight"><span aria-hidden="true">&#9733;</span>'
+        highlight = ('<p class="publication-highlight"><span aria-hidden="true">&#9734;</span> '
                      + esc(paper["highlight"]) + "</p>\n")
     stop = '<span class="citation-stop">.</span>'
     return f'''<article class="publication-row" id="{pid}">
-<div class="publication-number">J{paper["number"]}.</div>
+<div class="publication-number">{paper["number"]}.</div>
 <div class="publication-copy">
 <p class="publication-citation">
   <span class="publication-authors">{authors}{stop}</span>

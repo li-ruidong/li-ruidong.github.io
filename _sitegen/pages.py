@@ -67,7 +67,7 @@ def about(data, profile, research_data, icons, education):
             heading("about", icons), '<div class="prose">']
     require(isinstance(data["paragraphs"], list) and data["paragraphs"], "Missing About paragraphs")
     rows.extend(f'<p>{rich(p, profile, education=education)}</p>' for p in data["paragraphs"])
-    rows += ['</div>', '<section class="interest-block">', '<h2>Research interests</h2>',
+    rows += ['</div>', '<section class="interest-block">', '<h2>Research Interests</h2>',
              '<ul class="topics">']
     for item in research_data["topics"]:
         icon = icons[item["icon"]]

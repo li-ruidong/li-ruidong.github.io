@@ -57,7 +57,7 @@
   {
     "date": "2025-07",
     "id": "news-2025",
-    "text": "I received the **Best Poster Award** at the *{events.dem10}*.",
+    "text": "I received the **Best Poster Award** at the {events.dem10}.",
     "note": "Award: July 2025"
   },
   {

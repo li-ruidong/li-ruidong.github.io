@@ -6,7 +6,7 @@ body[data-page] .content-section .section-heading::after {
  content:""; height:1px; background:var(--rule); flex:1; }
 body[data-page] .content-section + .content-section { margin-top:2.15rem; }
 body[data-page] .entry-list { gap:1.25rem; }
-body[data-page] .entry-item, .mentored {
+body[data-page] .entry-item {
  display:grid; grid-template-columns:var(--when) minmax(0,1fr); column-gap:var(--gutter);align-items:baseline;
 }
 body[data-page] .entry-meta { flex-flow:column nowrap; gap:4px; align-items:flex-start; }
@@ -40,7 +40,11 @@ body[data-page] [data-section=funding] .entry-note span+span { margin-inline:4px
 .more-awards[open] summary {margin-bottom:11px;}
 .more-awards summary:hover { color:var(--accent-text); }
 /* Teaching */
-body[data-page=teaching] .page-title {margin-bottom:7px;}
+body[data-page=teaching] .page-title {margin-bottom:7px; text-wrap:balance;}
+@container (max-width:445px) {
+ body[data-page=teaching] .page-title {font-size:clamp(1.5rem,7.65cqw,2.125rem);gap:7px;}
+ body[data-page=teaching] .page-title > span {flex:0 0 21px;width:21px;height:21px;}
+}
 body[data-page=teaching] .page-intro {color:var(--muted); margin-bottom:2.1rem;}
 body[data-page=teaching] .section-heading {margin-bottom:1.45rem;}
 body[data-page=teaching] .content-section + .content-section {margin-top:2.65rem;}
@@ -48,11 +52,12 @@ body[data-page=teaching] .entry-title {font-size:1.25rem; line-height:1.35;}
 body[data-page=teaching] .entry-meta {gap:7px;}
 .course-code {letter-spacing:.045em;font-size:.875rem;}
 .duty {font-size:1rem; color:var(--ink); margin:5px 0 0; line-height:1.45;}
-.mentored {margin-top:1.35rem; padding-top:1.1rem; border-top:1px solid var(--rule);}
-.mentored .students-label {margin:0;font-size:.9375rem;color:var(--muted);}
-.mentored .student-names {margin:0;line-height:1.45;}
-.mentored .student-names li {white-space:nowrap;}
-.mentored .student-names li+li {padding-left:20px;margin-left:20px;}
+.supervision-role {color:var(--muted);font-size:.9375rem;}
+body[data-page] .supervision-entry .entry-title {text-wrap:balance;}
+.supervision-entry + .supervision-entry {margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--rule);}
+.supervision-entry .student-names {margin:.35rem 0 0;line-height:1.45;row-gap:.25rem;}
+.supervision-entry .student-names li {white-space:nowrap;}
+.supervision-entry .student-names li+li {padding-left:1rem;margin-left:1rem;}
 /* News */
 body[data-page=news] .page-title {margin-bottom:1.15rem;}
 .feed-filter[hidden] { display:none; }
@@ -77,15 +82,14 @@ body[data-page=news] .news-item p::before {top:calc(.8125rem - 3px);}
 body[data-page=news] .news-item p {line-height:1.625; font-size:1rem;}
 body[data-page=news] .news-list {margin-top:.55rem;}
 @container (max-width:550px) {
- body[data-page] .entry-item,.mentored {grid-template-columns:minmax(0,1fr);row-gap:5px;}
+ body[data-page] .entry-item {grid-template-columns:minmax(0,1fr);row-gap:5px;}
  body[data-page] .entry-meta,body[data-page=teaching] .entry-meta {flex-flow:row wrap;align-items:baseline;gap:1px .875rem;}
  body[data-page] .entry-title {font-size:1.0625rem;}
  body[data-page] .entry-date {font-size:.875rem;}
  body[data-page] .content-section .section-heading,body[data-page=teaching] .content-section .section-heading {margin-bottom:1rem;}
  body[data-page] .content-section + .content-section,body[data-page=teaching] .content-section + .content-section {margin-top:1.8rem;}
  body[data-page=teaching] .entry-title {font-size:1.125rem;}
- .mentored {margin-top:1rem; padding-top:.8rem;}
- .mentored .student-names li+li {padding-left:12px;margin-left:12px;}
+ .supervision-entry .student-names li+li {padding-left:.75rem;margin-left:.75rem;}
  .more-awards summary {margin-left:0;}
  .feed-filter {gap:clamp(10px,4cqw,20px); margin-bottom:1.35rem;}
  .feed-filter button {font-size:clamp(13px,4cqw,16px);gap:.3em;}
@@ -96,5 +100,4 @@ body[data-page=news] .news-list {margin-top:.55rem;}
 @container (max-width:320px) {
  .feed-filter {gap:0;justify-content:space-between;}
  .feed-filter button {font-size:12.5px;}
- .mentored .student-names li+li {padding-left:9px;margin-left:9px;}
 }

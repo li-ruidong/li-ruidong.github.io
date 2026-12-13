@@ -153,7 +153,7 @@
 .publication-year { order: -1; margin: 0; font-size: 1.6875rem; line-height: 1.25; color: var(--blue); }
 .paper-kind { font-size: .75rem; color: var(--muted); letter-spacing: .09em; text-transform: uppercase; }
 .publication-entries { gap: 0; }
-.publication-row { grid-template-columns: 2.625rem minmax(0, 1fr); padding: 1.45rem 0 1.2rem; scroll-margin-top: 0; }
+.publication-row { grid-template-columns: 2.125rem minmax(0, 1fr); padding: 1.45rem 0 1.2rem; scroll-margin-top: 0; }
 .publication-row:not([hidden]) ~ .publication-row { border-top: 1px solid var(--rule); }
 .publication-number { text-align: left; padding-top: .16rem; font-size: 1rem; }
 .publication-row:target .publication-number { box-shadow: inset 2px 0 var(--accent); padding-left: .375rem; }
@@ -189,7 +189,8 @@
 .publication-source { min-width: 0; color: var(--muted); font-size: .9375rem; font-variant-numeric: tabular-nums; line-height: 1.5; }
 .publication-venue { font-size: 1rem; color: var(--role-ink); font-weight: 700; }
 .citation-stop { display: none; }
-.publication-highlight { font-size: .9375rem; }
+.publication-highlight { font-size: .9375rem; color: var(--honor); }
+.publication-highlight span { margin-right: 0; font-family: "Segoe UI Symbol", sans-serif; font-size: 1.14em; line-height: 1; }
 .resource-links { align-items: center; gap: 0 1.25rem; margin: 0; }
 .resource-links > a, .resource-links > button {
   align-items: center;
@@ -243,7 +244,7 @@
   .news-item p { font-size: 1rem; }
   .news-date { font-size: .875rem; }
   .news-year .section-heading, .publication-year { font-size: 1.5rem; }
-  .publication-row { grid-template-columns: 2rem minmax(0, 1fr); padding: 1.125rem 0 .875rem; }
+  .publication-row { grid-template-columns: 1.75rem minmax(0, 1fr); padding: 1.125rem 0 .875rem; }
   .publication-row:target .publication-number { box-shadow: none; padding-left: 0; }
   .publication-number { font-size: .875rem; }
   .publication-title { font-size: 1.1875rem; line-height: 1.3; }

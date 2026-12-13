@@ -175,7 +175,7 @@
   .resource-links > a,.resource-links > button,.by-citations .publication-row:not([data-citations]) .resource-links::after {font-size:.8125rem;}
 }
 @media(max-width:355px) {
-  .resource-links {margin-left:-2.5rem;justify-content:space-between;}
+  .resource-links {margin-left:calc(-1.75rem - var(--space-8));justify-content:space-between;}
   .tools .lookup {gap:.4rem;}
   .tools .lookup .magnifier {display:none;}
   .tools .lookup input::placeholder {color:var(--muted);}

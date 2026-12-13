@@ -52,7 +52,7 @@ After GitHub Pages deploys the commit, open the [live site](https://li-ruidong.c
 | [news.json](_content/news.json) | Milestones and selected first-author papers | News |
 | [cv.json](_content/cv.json) | Employment, education, awards and funding | Web CV and the doctorate sentence on About |
 | [activities.json](_content/activities.json) | Talks, posters and journals reviewed for | Activities |
-| [teaching.json](_content/teaching.json) | Courses, projects and students | Teaching |
+| [teaching.json](_content/teaching.json) | Courses, projects and students | Teaching, CV |
 
 The root `index.html` and the six section-level `index.html` files are generated. The next build can overwrite direct edits. **Keep existing IDs stable** when renaming entries so bookmarks and links continue to work.
 
@@ -80,8 +80,8 @@ Add one object to the array in `publications.json`. Replace the sample values wi
 }
 ```
 
-- **Identity and order.** Use a unique `id` beginning with a letter or digit. Letters, digits, hyphens and underscores are allowed. The example links to `/publications/#example-particle-tracking`. Assign the next unused `number` and leave earlier numbers unchanged. The site shows `20` as J20 and sorts by year, then J number, both descending.
-- **Year and source.** Use the journal issue year. J19 appears under 2027 even though its PDF filename begins with 2026. Supply the bare DOI without the URL prefix. Enter the volume, issue, page range or article number as strings. Omit unavailable optional fields. An issue requires a volume.
+- **Identity and order.** Use a unique `id` beginning with a letter or digit. Letters, digits, hyphens and underscores are allowed. The example links to `/publications/#example-particle-tracking`. Assign the next unused `number` and leave earlier numbers unchanged. The site displays a number followed by a period and sorts by year, then by publication number, both descending.
+- **Year and source.** Use the journal issue year. Paper 19 appears under 2027 even though its PDF filename begins with 2026. Supply the bare DOI without the URL prefix. Enter the volume, issue, page range or article number as strings. Omit unavailable optional fields. An issue requires a volume.
 - **Authors.** Preserve the published order. Use `@self` exactly once for Ruidong Li, whose name appears in bold with an underline. Append `*` to each corresponding author, including `@self*` when applicable. The first entry determines first authorship.
 - **Full text.** Put a shareable PDF in [assets/pdf/](assets/pdf/). Use the year, journal abbreviation and sequence number, such as `2027_cg1.pdf` or `2027_cg2.pdf`. Check that the name is unused. An official HTTPS full-text URL also works. If no PDF is available, omit both `pdf` and `pdf_title`.
 - **Abstract.** Paste the original English abstract into `abstract`. Readers can expand it on the page. Paired `<sub>`, `<sup>` and `<i>` tags support scientific notation. Omit other webpage markup.
@@ -101,7 +101,7 @@ Use `**text**` for emphasis in the highlight color and `*text*` for italics. Thi
 {
   "id": "news-2025",
   "date": "2025-07",
-  "text": "I received the **Best Poster Award** at the *{events.dem10}*.",
+  "text": "I received the **Best Poster Award** at the {events.dem10}.",
   "note": "Award: July 2025"
 }
 ```
@@ -147,7 +147,7 @@ Keep the editable CV and private PDF outside the repository. The public copy sho
 - **CV.** The `work`, `education` and `funding` arrays display in file order. Awards appear newest first, with the latest four visible and the rest expandable. A sample entry is `{"date":"2027-03","title":"Example Award","issuer":"Example Society"}`.
 - **Research.** The `topics` array controls numbering and order. Each `title` also appears on About. Use `description` for the research text and an `icon` key from [_sitegen/icons.json](_sitegen/icons.json). To add an image or transparent GIF, put it in [assets/img/research/](assets/img/research/) and add `"image": "/assets/img/research/example.gif", "alt": "Description of the experiment"` to the topic. Omit both fields for a text-only entry.
 - **Activities.** For `talks` and `posters`, enter `date`, `location`, `title` and either `venue` or `event`. The optional `links` object can hold PDF and ResearchGate URLs. In `reviews`, list journal names only. The generator sorts them alphabetically and rejects duplicates.
-- **Teaching.** Each entry under `courses` uses `years`, `title`, `role` and `code`. List projects under `supervision` and student names in the `students` array.
+- **Teaching.** Each entry under `courses` uses `years`, `title`, `role` and `code`. Both the Teaching page and the web CV use the same `supervision` list. Each entry contains years, a student category as the title, a role and a students array. Names appear below the category on both pages. For joint supervision, the optional supervisor field holds the lead supervisor's name without a title. List current projects first. Update the downloadable CV separately.
 
 ## 7. Check citations and troubleshoot
 
@@ -157,7 +157,7 @@ The [Scholar workflow](.github/workflows/scholar.yml) is scheduled for 06:23 Hon
 |---|---|
 | JSON error with a line and column | Check quotes, commas and brackets on that line and the preceding line. Escape a literal double quote as `\"`. |
 | `Missing asset` or `Check asset letter case` | Check the directory, filename, extension and exact capitalization. |
-| `duplicate` or `unknown publication` | Check article IDs, J numbers, DOIs, BibTeX keys, news references and repeated journal names. |
+| `duplicate` or `unknown publication` | Check article IDs, publication numbers, DOIs, BibTeX keys, news references and repeated journal names. |
 | `first-author` | Confirm the published author order. For a co-authored paper where Ruidong Li is not first, keep the paper and remove the linked news entry. |
 | `Outdated HTML` | Build again, review the diff and include all affected HTML files in the commit. |
 | The live site still shows old content | Check the commit on `main` and the Pages deployment. Refresh with `Ctrl+F5`. For citation updates, check GitHub Actions separately. |

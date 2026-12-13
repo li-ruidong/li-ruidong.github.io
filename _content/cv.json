@@ -12,7 +12,7 @@
       "location": "Hong Kong",
       "title": "Research Assistant",
       "institution": "The Hong Kong Polytechnic University",
-      "note": "Computer-vision methods for intelligent traffic systems.",
+      "note": "Developed computer vision methods for intelligent traffic systems.",
       "supervisor": {
         "name": "Tony Chengxiang Zhuge",
         "url": "https://www.polyu.edu.hk/lsgs/people/academic-staff/prof-tony-chengxiang-zhuge/"
@@ -62,14 +62,14 @@
       "location": "Changsha, China",
       "title": "B.E. in Civil Engineering",
       "institution": "Central South University",
-      "note": "Graduated with First-Class Honors"
+      "note": "Equivalent to first-class honors"
     }
   ],
   "awards": [
     {
       "date": "2026-12",
-      "title": "Postdoctoral Fellowship",
-      "issuer": "São Paulo Research Foundation (FAPESP), Brazil"
+      "title": "FAPESP Postdoctoral Fellowship",
+      "issuer": "São Paulo Research Foundation, Brazil"
     },
     {
       "date": "2025-07",

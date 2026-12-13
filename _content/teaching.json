@@ -10,8 +10,17 @@
   ],
   "supervision": [
     {
+      "years": "Oct 2026 – Present",
+      "title": "Ph.D. Student",
+      "role": "Co-supervisor",
+      "students": [
+        "Qian Liao"
+      ],
+      "supervisor": "Zhen-Yu Yin"
+    },
+    {
       "years": "2025–2026",
-      "title": "Undergraduate Final Year Projects",
+      "title": "Undergraduate Students (Final Year Projects)",
       "role": "Co-supervisor",
       "students": [
         "Lui Chi Hung",
