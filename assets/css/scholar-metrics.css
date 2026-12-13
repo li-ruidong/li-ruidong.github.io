@@ -1,4 +1,4 @@
-/* Optional Google Scholar summary in the existing site typefaces. */
+/* Google Scholar profile, publication order and bibliography controls. */
 .publication-heading { margin-bottom: 1.125rem; }
 .scholar-summary,.scholar-counts,.scholar-origin {display:flex;align-items:baseline;flex-wrap:wrap;}
 .scholar-summary {justify-content:space-between;column-gap:1.5rem;row-gap:.25rem;margin:0 0 1.25rem;color:var(--muted);font-size:.875rem;}
@@ -30,5 +30,162 @@
 @media(max-width:360px) {
   .resource-links {gap:0 .6rem;}
   .resource-links > a,.resource-links > button {font-size:.8125rem;gap:3px;}
+}
+
+/* A compact, collapsible line chart. HTML labels keep the same font at every width. */
+.scholar-summary { margin-bottom: 1rem; row-gap: .4rem; }
+.scholar-origin { display: block; white-space: nowrap; }
+.trend-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
+  min-height: 32px;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  color: var(--blue);
+  cursor: pointer;
+}
+.trend-toggle:hover { color: var(--blue-dark); }
+.trend-toggle svg { flex: 0 0 auto; }
+.trend-toggle .down { transition: transform 140ms ease; }
+.trend-toggle[aria-expanded="true"] .down { transform: rotate(225deg); margin-top: 3px; }
+.scholar-trend {
+  color: var(--blue);
+  margin: .125rem 0 .5rem;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  font-variant-numeric: tabular-nums;
+}
+.trend-area { padding: 22px 42px 30px; }
+.trend-plot {
+  position: relative;
+  height: clamp(92px, 8vw, 118px);
+  padding: 0;
+  background: repeating-linear-gradient(to top,var(--rule) 0,var(--rule) 1px,transparent 1px,transparent 33.33333%);
+}
+.trend-plot > svg, .trend-labels { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trend-labels { list-style: none; margin: 0; padding: 0; font-size: .875rem; }
+.trend-labels li { position: absolute; height: 100%; top: 0; }
+.trend-mark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.trend-mark b,.trend-year { white-space: nowrap; position: absolute; left: 50%; transform: translateX(-50%); }
+.trend-mark b { color: var(--blue-dark); bottom: .7rem; line-height: 1.2; }
+.trend-year { color: var(--muted); top: calc(100% + .45rem); font-size: .8125rem; }
+.current-year .trend-mark { background: var(--accent-text); box-shadow: 0 0 0 1px var(--accent-text); }
+.current-year .trend-year, .current-year b { color: var(--accent-text); }
+.scholar-trend figcaption { color: var(--muted); margin: .25rem 0; font-size: .8125rem; }
+
+/* The citation view has a single list and shows the publication year inline. */
+.inline-year { display: none; }
+.by-citations .inline-year { display: inline; font-variant-numeric: tabular-nums; }
+.by-citations .content-section { margin-top: .25rem; }
+.by-citations .publication-row:not([data-citations]) .resource-links::after {
+  content: "Cited by —";
+  color: var(--muted);
+  align-self: center;
+  font-size: var(--text-meta);
+  white-space: nowrap;
+}
+.by-citations .author-key::after { content: "     —  Citation count unavailable"; white-space: pre-wrap; }
+.chooseyear select { width: auto; }
+.tools .ordering { padding-left: .875rem; }
+.tools .ordering::before { content:""; width:1px; height:1rem; background:var(--rule); position:absolute; left:0; }
+.tools { gap: .875rem; }
+.tools .lookup input { width: 7.375rem; }
+.tools .lookup { gap: .625rem; }
+.tools .lookup::before { margin-right: .25rem; }
+.authors-filter { gap: clamp(1rem, 1.8vw, 1.65rem); }
+.resource-links { gap: 0 1.05rem; }
+.resource-links .copy-bibtex { min-width: 3.2rem; justify-content: center; }
+.resource-links .cited-by { font-variant-numeric: tabular-nums; }
+.bibtex-live { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap; }
+#bibtex-dialog {
+  width: min(39rem, 92vw);
+  padding: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+#bibtex-dialog::backdrop { background: rgba(41,50,56,.35); }
+#bibtex-dialog h2 { color: var(--blue); font: 600 1.5rem/1.25 var(--font-heading); margin:0; }
+#bibtex-dialog p { margin: .65rem 0; font-size:.9375rem; }
+#bibtex-dialog textarea { width: 100%; height: min(44vh,17rem); resize:vertical; font: .875rem/1.5 monospace; padding:.875rem; color:var(--ink); border:1px solid var(--rule); background:var(--surface); }
+#bibtex-dialog form { display: flex; align-items:center; justify-content:space-between; gap:1rem; }
+#bibtex-dialog button { border:none; background:transparent; color:var(--blue); min-height:36px; cursor:pointer; }
+@media(max-width:1060px) {
+  .tools { gap:.75rem; }
+  .authors-filter { gap: .9rem; }
+  .tools .ordering { padding-left:.75rem; }
+  .tools .lookup input { width: 6.875rem; }
+}
+@media(max-width: 995px) {
+  .pub-filters { flex-direction: column; align-items:stretch; gap: 0; }
+  .tools { order:-1; width:100%; padding-bottom:0; gap:1rem; }
+  .tools .lookup { min-width:0; flex:1; }
+  .tools .lookup input { width:100%; min-width:0; }
+  .authors-filter { gap: 1.625rem; }
+  .scholar-summary { row-gap: .25rem; }
+}
+@media(max-width:640px) {
+  .tools { gap:.8rem; }
+  .trend-toggle { min-height: 40px; }
+  .scholar-counts { gap: .2rem 1rem; }
+  .scholar-trend { margin-bottom:0; }
+  .trend-area { padding-inline: 32px 36px; }
+  .scholar-summary { margin-bottom: .65rem; }
+}
+@media(max-width: 510px) {
+  .publication-heading { margin-bottom: .75rem; }
+  .scholar-counts { width:100%; justify-content:space-between; gap: .125rem .5rem; }
+  .scholar-counts strong { font-size:1.25rem; margin-left:0; }
+  .trend-toggle { gap: .3rem; }
+  .trend-toggle svg { display: none; }
+  .tools .chooseyear select { padding-right: 1.05rem; font-size: .875rem; min-height: 44px; }
+  .tools .lookup input { font-size: .875rem; }
+  .tools .lookup { gap:.45rem; }
+  .authors-filter { gap:.25rem; }
+  .resource-links { gap: 0 .85rem; }
+  .resource-links .cited-by::before { content: none; }
+}
+@media(max-width:435px) {
+  .resource-links { gap:0 .7rem; }
+  .resource-links .copy-bibtex { min-width: 2.8rem; }
+  .resource-links > a,.resource-links > button { gap:3px; }
+  .tools { gap:.6rem; }
+  .tools .ordering { padding-left:.65rem; }
+  .tools .lookup::before {margin-right:0;}
+}
+@media(max-width:385px) {
+  .trend-toggle {font-size:.8125rem;}
+  .scholar-counts {font-size:.8125rem;}
+  .scholar-counts strong {font-size:1.125rem;}
+  .resource-links {gap:0 .55rem;}
+  .resource-links > a,.resource-links > button,.by-citations .publication-row:not([data-citations]) .resource-links::after {font-size:.8125rem;}
+}
+@media(max-width:355px) {
+  .resource-links {margin-left:-2.5rem;justify-content:space-between;}
+  .tools .lookup {gap:.4rem;}
+  .tools .lookup .magnifier {display:none;}
+  .tools .lookup input::placeholder {color:var(--muted);}
+  .tools .lookup input {font-size:.875rem;}
+  .tools .lookup input:focus {font-size:1rem;}
+  .trend-area {padding-inline:22px 32px;}
+  .trend-labels,.trend-year {font-size:.75rem;}
+  .scholar-origin {font-size:.75rem;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .trend-toggle .down {transition:none;}
 }
 

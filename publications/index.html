@@ -7,7 +7,7 @@
 <link href="/assets/css/academic-site.d64e1ec32e.css" rel="stylesheet"/>
 <link href="/assets/css/news-publications.css?v=0bd79b4884" rel="stylesheet"/>
 <link href="/assets/css/academic-layout.css?v=a0fc743560" rel="stylesheet"/>
-<link href="/assets/css/scholar-metrics.css?v=ebb88e6555" rel="stylesheet"/>
+<link href="/assets/css/scholar-metrics.css?v=3d32360831" rel="stylesheet"/>
 </head>
 <body data-page="publications">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -62,13 +62,14 @@
   </div>
   <div class="tools">
     <label class="chooseyear"><select id="pub-year" aria-label="Publication year"><option value="">All years</option></select><span class="down" aria-hidden="true"></span></label>
+    <label class="chooseyear ordering"><select id="pub-sort" aria-label="Sort papers"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="most" data-metric disabled>Most cited</option><option value="least" data-metric disabled>Least cited</option></select><span class="down" aria-hidden="true"></span></label>
     <label class="lookup"><span aria-hidden="true" class="magnifier"></span><input aria-label="Search papers by title, author, journal or DOI" id="query" type="search" autocomplete="off" placeholder="Search papers"/></label>
   </div>
 </div>
 <div id="filter-note" hidden><span id="filter-status" role="status" aria-live="polite"></span><button type="button" id="resetfilters">Clear filters</button></div>
 <section aria-labelledby="publications-section-1" class="content-section"><h2 class="section-heading" id="publications-section-1">Papers by year</h2>
 <div class="publication-list">
-<section aria-labelledby="journal-year-2026" class="publication-year-group"><div class="year-line"><h3 class="publication-year" id="journal-year-2026">2026</h3></div><div class="publication-entries">
+<section aria-labelledby="journal-year-2027" class="publication-year-group"><div class="year-line"><h3 class="publication-year" id="journal-year-2027">2027</h3></div><div class="publication-entries">
 <article class="publication-row" id="compgeo-pipeline-frost-heave">
 <div class="publication-number">J19.</div>
 <div class="publication-copy">
@@ -80,6 +81,8 @@
 <a href="https://doi.org/10.1016/j.compgeo.2026.108563" rel="noreferrer" target="_blank">DOI</a></div><details class="publication-abstract" id="compgeo-pipeline-frost-heave-abstract"><summary class="abstract-fallback">Abstract</summary><p>Low-temperature gas pipelines embedded in frost-susceptible soils can induce severe frost heave and large ground deformation, increasing risks of pipeline uplift and ground-surface heave. Conventional finite element analyses of multi-field coupling often struggle to capture frost-heave-induced large deformation under open-system conditions. To address this limitation, this study develops a thermo-mechanically coupled material point method (MPM) framework with a three-dimensional frost-heave formulation for low-temperature pipeline analysis. For the temperature field, phase-change latent heat is treated using the equivalent specific heat method, and freezing soil-column benchmarks agree well with finite element method (FEM) results, demonstrating stable prediction of nonlinear temperature evolution. In the mechanical analysis, frost-heave strain increments are evaluated using a modified three-dimensional Takashi’s equation and introduced as thermal strain. The coupled framework is further verified through a laboratory pipeline frost-heave test in a saturated open system. The test shows pronounced localized frost heave around the pipeline and the formation of a frost bulb, with ice lenses aligned with the heat-flow direction, dense near the pipe and gradually sparser outward. Simulations capture the morphology and extent of the frost bulb, as well as the spatial distribution and time-dependent evolution of ground-surface uplift. Comparative simulations under different pipeline displacement constraints reveal that pipeline movement mode strongly controls the direction and degree of deformation transfer, producing pronounced differences in plastic-zone geometry and extent. Overall, the proposed thermo-mechanically coupled MPM framework provides an effective numerical approach for analyzing frost-heave-induced large deformation, critical zones of influence, and associated risks in low-temperature pipeline systems.</p></details>
 </div>
 </article>
+</div></section>
+<section aria-labelledby="journal-year-2026" class="publication-year-group"><div class="year-line"><h3 class="publication-year" id="journal-year-2026">2026</h3></div><div class="publication-entries">
 <article class="publication-row" id="cgj-coral-shear-path">
 <div class="publication-number">J18.</div>
 <div class="publication-copy">
@@ -233,9 +236,38 @@
 <footer class="site-footer" id="site-footer">&#169; 2026 Ruidong Li.</footer>
 </main>
 </div>
+<span class="bibtex-live" id="bibtex-feedback" role="status" aria-live="polite"></span>
+<dialog id="bibtex-dialog" aria-labelledby="bibtex-heading">
+  <form method="dialog"><h2 id="bibtex-heading">BibTeX</h2><button type="submit">Close</button></form>
+  <p id="bibtex-help">Select and copy this entry to your reference manager.</p>
+  <textarea readonly aria-label="BibTeX entry" aria-describedby="bibtex-help" spellcheck="false"></textarea>
+</dialog>
+<script type="application/json" id="publication-bibtex">
+{
+  "10.1016/j.compgeo.2026.108563": "@article{Yang2027Thermomechanical,\n  author = {Yang, Ningyu and Zheng, Hao and Li, Ruidong and Wang, Yining},\n  title = \u007b\u007bA thermo-mechanical material point method framework for simulating frost-heave-induced large deformation around low-temperature pipelines\u007d\u007d,\n  journal = {Computers and Geotechnics},\n  year = {2027},\n  volume = {202},\n  pages = {108563},\n  doi = {10.1016/j.compgeo.2026.108563}\n}",
+  "10.1139/cgj-2026-0108": "@article{Zeng2026Coral,\n  author = {Zeng, Kaifeng and Liu, Huabei and Yin, Zhen-Yu and Li, Ruidong},\n  title = \u007b\u007bEffects of shear path and consolidation history on the mechanical and breakage behaviors of coral sand: a comprehensive triaxial test study\u007d\u007d,\n  journal = {Canadian Geotechnical Journal},\n  year = {2026},\n  volume = {63},\n  pages = {1--19},\n  doi = {10.1139/cgj-2026-0108}\n}",
+  "10.1016/j.partic.2026.09.001": "@article{Jiang2026Identification,\n  author = {Jiang, Haoran and Li, Ruidong and Jiang, Xiaoyu and Huang, Quanshui},\n  title = \u007b\u007bIdentification and quantification of orientationally ordered clusters in packings of frictionless elliptical particles\u007d\u007d,\n  journal = {Particuology},\n  year = {2026},\n  volume = {118},\n  pages = {217--229},\n  doi = {10.1016/j.partic.2026.09.001}\n}",
+  "10.1016/j.ijmecsci.2026.112041": "@article{Li2026Microtomography,\n  author = {Li, Ruidong and Yin, Zhen-Yu and Xu, Chengkai and He, Shao-Heng and Yang, Jie},\n  title = \u007b\u007bA framework integrating microtomography and modeling for multiscale granular mechanics\u007d\u007d,\n  journal = {International Journal of Mechanical Sciences},\n  year = {2026},\n  volume = {328},\n  pages = {112041},\n  doi = {10.1016/j.ijmecsci.2026.112041}\n}",
+  "10.1139/cgj-2026-0066": "@article{He2026Triaxial,\n  author = {He, Shao-Heng and Yin, Zhen-Yu and Ding, Zhi and Li, Rui-Dong},\n  title = \u007b\u007bDevelopment of a novel high-pressure triaxial apparatus and investigation of the undrained behavior of sand in ultra-deep sea environment\u007d\u007d,\n  journal = {Canadian Geotechnical Journal},\n  year = {2026},\n  volume = {63},\n  pages = {1--14},\n  doi = {10.1139/cgj-2026-0066}\n}",
+  "10.1007/s11440-026-03015-4": "@article{He2026Drained,\n  author = {He, Shao-Heng and Yin, Zhen-Yu and Ding, Zhi and Li, Rui-Dong and Liao, Dong},\n  title = \u007b\u007bDrained deformation and non-coaxiality of granular materials under pure principal stress rotation: role of particle morphology\u007d\u007d,\n  journal = {Acta Geotechnica},\n  year = {2026},\n  volume = {21},\n  number = {9},\n  pages = {5765--5784},\n  doi = {10.1007/s11440-026-03015-4}\n}",
+  "10.1139/cgj-2025-0949": "@article{Li2026Morphology,\n  author = {Li, Ruidong and Jiang, Haoran and Sheil, Brian and Xu, Chengkai and He, Shao-Heng},\n  title = \u007b\u007bEffects of particle morphology and intermediate principal stress ratio on the multiscale granular behavior: insights from $\\mu$CT-informed LS-DEM modeling\u007d\u007d,\n  journal = {Canadian Geotechnical Journal},\n  year = {2026},\n  volume = {63},\n  pages = {1--27},\n  doi = {10.1139/cgj-2025-0949}\n}",
+  "10.1061/jggefk.gteng-14484": "@article{Li2026Transport,\n  author = {Li, Ruidong and Yin, Zhen-Yu and He, Shao-Heng},\n  title = \u007b\u007bPhysics-Informed Spatiotemporal Optimal Transport for Particle Tracking and Breakage Analysis\u007d\u007d,\n  journal = {Journal of Geotechnical and Geoenvironmental Engineering},\n  year = {2026},\n  volume = {152},\n  number = {7},\n  pages = {04026035},\n  doi = {10.1061/jggefk.gteng-14484}\n}",
+  "10.1139/cgj-2025-0655": "@article{Li2026Reconstruction,\n  author = {Li, Ruidong and Yin, Zhen-Yu and He, Shaoheng and Wu, Mengmeng},\n  title = \u007b\u007bNovel particle reconstruction and tracking algorithms to reveal 3D micromechanical behaviors of coral sands\u007d\u007d,\n  journal = {Canadian Geotechnical Journal},\n  year = {2026},\n  volume = {63},\n  pages = {1--17},\n  doi = {10.1139/cgj-2025-0655}\n}",
+  "10.1061/jggefk.gteng-13008": "@article{He2025SandRubber,\n  author = {He, Shao-Heng and Yin, Zhen-Yu and Ding, Zhi and Li, Rui-Dong},\n  title = \u007b\u007bStrength and Deformation Characteristics of Sand--Rubber Mixtures under Torsional Shear Loadings\u007d\u007d,\n  journal = {Journal of Geotechnical and Geoenvironmental Engineering},\n  year = {2025},\n  volume = {151},\n  number = {11},\n  pages = {04025122},\n  doi = {10.1061/jggefk.gteng-13008}\n}",
+  "10.1016/j.powtec.2025.121452": "@article{Zeng2025Cereals,\n  author = {Zeng, Kaifeng and Yin, Zhen-Yu and Li, Ruidong and Jin, Yin-Fu},\n  title = \u007b\u007bRole of particle morphology in monotonic and cyclic behavior of granular materials: Insights from cereals\u007d\u007d,\n  journal = {Powder Technology},\n  year = {2025},\n  volume = {466},\n  pages = {121452},\n  doi = {10.1016/j.powtec.2025.121452}\n}",
+  "10.1016/j.trgeo.2025.101628": "@article{Jiang2025Abrasion,\n  author = {Jiang, Haoran and Debanath, Opu Chandra and Li, Yang and Li, Ruidong},\n  title = \u007b\u007bA level-set method-based framework for modeling abrasion of railway ballast\u007d\u007d,\n  journal = {Transportation Geotechnics},\n  year = {2025},\n  volume = {54},\n  pages = {101628},\n  doi = {10.1016/j.trgeo.2025.101628}\n}",
+  "10.1007/s11440-025-02640-9": "@article{He2025Modulus,\n  author = {He, Shao-Heng and Yin, Zhen-Yu and Ding, Zhi and Li, Rui-Dong},\n  title = \u007b\u007bNovel observations for the impact of particle morphology on shear modulus of granular materials\u007d\u007d,\n  journal = {Acta Geotechnica},\n  year = {2025},\n  volume = {20},\n  number = {9},\n  pages = {4631--4650},\n  doi = {10.1007/s11440-025-02640-9}\n}",
+  "10.1139/cgj-2024-0736": "@article{Li2025Vision,\n  author = {Li, Ruidong and Yin, Zhen-Yu and He, Shaoheng and Sheil, Brian},\n  title = \u007b\u007bEnhancement and assessment of large vision models for 3D particle reconstruction from X-ray tomography\u007d\u007d,\n  journal = {Canadian Geotechnical Journal},\n  year = {2025},\n  volume = {62},\n  pages = {1--28},\n  doi = {10.1139/cgj-2024-0736}\n}",
+  "10.1016/j.asoc.2024.112599": "@article{Li2025Granular,\n  author = {Li, Ruidong and Yin, Zhen-Yu and He, Shao-Heng},\n  title = \u007b\u007b3D reconstruction of arbitrary granular media utilizing vision foundation model\u007d\u007d,\n  journal = {Applied Soft Computing},\n  year = {2025},\n  volume = {169},\n  pages = {112599},\n  doi = {10.1016/j.asoc.2024.112599}\n}",
+  "10.1139/cgj-2023-0717": "@article{He2025Anisotropy,\n  author = {He, Shao-Heng and Yin, Zhen-Yu and Ding, Zhi and Li, Rui-Dong},\n  title = \u007b\u007bParticle morphology and principal stress direction dependent strength anisotropy through torsional shear testing\u007d\u007d,\n  journal = {Canadian Geotechnical Journal},\n  year = {2025},\n  volume = {62},\n  pages = {1--23},\n  doi = {10.1139/cgj-2023-0717}\n}",
+  "10.1002/nag.3832": "@article{Li2024Segmentation,\n  author = {Li, Ruidong and Zhang, Pin and Yin, Zhen-Yu and Sheil, Brian},\n  title = \u007b\u007bEnhanced Hybrid Algorithms for Segmentation and Reconstruction of Granular Grains From X-Ray Micro Computed-Tomography Images\u007d\u007d,\n  journal = {International Journal for Numerical and Analytical Methods in Geomechanics},\n  year = {2024},\n  volume = {48},\n  number = {17},\n  pages = {4206--4220},\n  doi = {10.1002/nag.3832}\n}",
+  "10.1016/j.trgeo.2021.100693": "@article{Li2022Gravel,\n  author = {Li, Ruidong and Hu, Xiangyu and Chen, Fan and Wang, Xiang and Xiong, Hao and Wu, Hao},\n  title = \u007b\u007bA systematic framework for DEM study of realistic gravel-sand mixture from particle recognition to macro- and micro-mechanical analysis\u007d\u007d,\n  journal = {Transportation Geotechnics},\n  year = {2022},\n  volume = {34},\n  pages = {100693},\n  doi = {10.1016/j.trgeo.2021.100693}\n}",
+  "10.1016/j.compgeo.2021.104259": "@article{Yang2021Fiber,\n  author = {Yang, Ningyu and Chen, Xiaobin and Li, Ruidong and Zhang, Junqi and Hu, Hang and Zhang, Jiasheng},\n  title = \u007b\u007bMesoscale numerical investigation of the effects of fiber stiffness on the shear behavior of fiber-reinforced granular soil\u007d\u007d,\n  journal = {Computers and Geotechnics},\n  year = {2021},\n  volume = {137},\n  pages = {104259},\n  doi = {10.1016/j.compgeo.2021.104259}\n}"
+}
+</script>
 <script defer="" src="/assets/site.js?v=5ae8ded55c"></script>
-<script defer src="/assets/publications.js?v=21a6e23957"></script>
-<script defer src="/assets/scholar-metrics.js?v=84270b23e8"></script>
+<script defer src="/assets/publications.js?v=b82d39d6fa"></script>
+<script defer src="/assets/scholar-metrics.js?v=6ebc96efe8"></script>
 </body>
 </html>
 
