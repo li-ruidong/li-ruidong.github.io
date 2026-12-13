@@ -1,0 +1,100 @@
+/* Shared rhythm for the CV and Teaching. */
+body[data-page] .page-section { container-type:inline-size; --when:10.65rem; --gutter:1.25rem; }
+body[data-page] .content-section .section-heading {
+ display:flex; align-items:center; gap:16px; margin:0 0 18px; }
+body[data-page] .content-section .section-heading::after {
+ content:""; height:1px; background:var(--rule); flex:1; }
+body[data-page] .content-section + .content-section { margin-top:2.15rem; }
+body[data-page] .entry-list { gap:1.25rem; }
+body[data-page] .entry-item, .mentored {
+ display:grid; grid-template-columns:var(--when) minmax(0,1fr); column-gap:var(--gutter);align-items:baseline;
+}
+body[data-page] .entry-meta { flex-flow:column nowrap; gap:4px; align-items:flex-start; }
+body[data-page] .entry-date, body[data-page=news] .news-date {
+ font-weight:700; font-size:.9375rem; color:var(--role-ink); line-height:1.45; }
+body[data-page] .entry-title {
+ font-size:1.125rem; font-weight:700; line-height:1.3; letter-spacing:-.015em; text-wrap:pretty; }
+body[data-page] .entry-role {
+ font-size:1rem; line-height:1.45; color:var(--ink); font-style:normal; margin:3px 0 0; }
+body[data-page] .entry-note { margin:2px 0 0; line-height:1.55; }
+body[data-page] .entry-note a { color:var(--blue); text-decoration-color:var(--rule);text-decoration-line:underline;text-underline-offset:3px; }
+body[data-page] .entry-note a:hover{ text-decoration-color:currentColor; }
+.cv-top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:1.75rem; }
+.cv-top .page-title { margin:0; font-size:var(--text-h1); line-height:1.15; }
+.cv-link { display:inline-flex;align-items:center;gap:7px;font-size:.9375rem;font-weight:700;text-decoration:none;color:var(--blue);padding:6px 0; }
+.cv-link span { font-size:.75rem;letter-spacing:.055em;color:var(--role-ink); }
+.cv-link svg { flex:none; }
+.cv-link:hover { text-decoration:underline; text-underline-offset:4px; }
+body[data-page] [data-section=awards] .entry-list { gap:12px; }
+body[data-page] [data-section=awards] .entry-title { font-size:1rem;font-weight:400;letter-spacing:0;line-height:1.5; }
+body[data-page] [data-section=funding] .entry-title { font-size:1.0625rem; line-height:1.42; }
+body[data-page] [data-section=funding] .entry-note { margin-top:5px;display:block;text-wrap:pretty; }
+body[data-page] [data-section=funding] .entry-note span+span { margin-inline:4px; }
+.more-awards summary {
+ font-size:.9375rem; color:var(--blue); font-weight:700; cursor:pointer; list-style:none; display:flex;
+ align-items:center; width:fit-content; padding:6px 0; margin:9px 0 0 calc(var(--when) + var(--gutter)); }
+.more-awards summary::-webkit-details-marker { display:none; }
+.more-awards:not([open]) summary .open-text,.more-awards[open] summary .closed-text { display:none; }
+.more-awards summary::after {content:""; width:7px;height:7px; border-bottom:1.5px solid; border-right:1.5px solid; transform:translateY(-2px) rotate(45deg); margin-left:11px; }
+.more-awards[open] summary::after { transform:translateY(2px) rotate(225deg); }
+.more-awards[open] summary {margin-bottom:11px;}
+.more-awards summary:hover { color:var(--accent-text); }
+/* Teaching */
+body[data-page=teaching] .page-title {margin-bottom:7px;}
+body[data-page=teaching] .page-intro {color:var(--muted); margin-bottom:2.1rem;}
+body[data-page=teaching] .section-heading {margin-bottom:1.45rem;}
+body[data-page=teaching] .content-section + .content-section {margin-top:2.65rem;}
+body[data-page=teaching] .entry-title {font-size:1.25rem; line-height:1.35;}
+body[data-page=teaching] .entry-meta {gap:7px;}
+.course-code {letter-spacing:.045em;font-size:.875rem;}
+.duty {font-size:1rem; color:var(--ink); margin:5px 0 0; line-height:1.45;}
+.mentored {margin-top:1.35rem; padding-top:1.1rem; border-top:1px solid var(--rule);}
+.mentored .students-label {margin:0;font-size:.9375rem;color:var(--muted);}
+.mentored .student-names {margin:0;line-height:1.45;}
+.mentored .student-names li {white-space:nowrap;}
+.mentored .student-names li+li {padding-left:20px;margin-left:20px;}
+/* News */
+body[data-page=news] .page-title {margin-bottom:1.15rem;}
+.feed-filter[hidden] { display:none; }
+.news-year, .news-item { scroll-margin-top: 76px; }
+.feed-filter {display:flex; gap:clamp(18px,4.25cqw,40px);align-items:center;border-bottom:1px solid var(--rule);margin-bottom:1.7rem;}
+.feed-filter button {
+ appearance:none; cursor:pointer; padding:.6rem 0 .85rem; background:none; border:none;
+ margin:0 0 -1px; font:inherit; font-size:1rem; color:var(--muted); border-bottom:2px solid transparent;
+ display:inline-flex; gap:.46em; align-items:baseline; justify-content:center; white-space:nowrap;
+}
+.feed-filter button[aria-pressed=true] {color:var(--blue-dark); font-weight:700; border-bottom-color:var(--accent);}
+.feed-filter button:focus-visible, .more-awards summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.feed-filter button:hover {color:var(--blue);}
+.feed-filter button span {font-size:.88em; font-variant-numeric:tabular-nums;}
+.feed-filter button[aria-pressed=true] span {color:var(--accent-text);}
+body[data-page=news] .news-item { --date-width:3.4rem; --timeline-gap:1.35rem; --pad:12px; padding:var(--pad) 0; }
+body[data-page=news] .news-year[hidden],body[data-page=news] .news-item[hidden] {display:none;}
+body[data-page=news] .news-item.same-month:not(:target) time {opacity:0;}
+body[data-page=news] .news-item.first-news::before {top:calc(var(--pad) + .8125rem);}
+body[data-page=news] .news-item.last-news::before {bottom:calc(100% - var(--pad) - .8125rem);}
+body[data-page=news] .news-item p::before {top:calc(.8125rem - 3px);}
+body[data-page=news] .news-item p {line-height:1.625; font-size:1rem;}
+body[data-page=news] .news-list {margin-top:.55rem;}
+@container (max-width:550px) {
+ body[data-page] .entry-item,.mentored {grid-template-columns:minmax(0,1fr);row-gap:5px;}
+ body[data-page] .entry-meta,body[data-page=teaching] .entry-meta {flex-flow:row wrap;align-items:baseline;gap:1px .875rem;}
+ body[data-page] .entry-title {font-size:1.0625rem;}
+ body[data-page] .entry-date {font-size:.875rem;}
+ body[data-page] .content-section .section-heading,body[data-page=teaching] .content-section .section-heading {margin-bottom:1rem;}
+ body[data-page] .content-section + .content-section,body[data-page=teaching] .content-section + .content-section {margin-top:1.8rem;}
+ body[data-page=teaching] .entry-title {font-size:1.125rem;}
+ .mentored {margin-top:1rem; padding-top:.8rem;}
+ .mentored .student-names li+li {padding-left:12px;margin-left:12px;}
+ .more-awards summary {margin-left:0;}
+ .feed-filter {gap:clamp(10px,4cqw,20px); margin-bottom:1.35rem;}
+ .feed-filter button {font-size:clamp(13px,4cqw,16px);gap:.3em;}
+ body[data-page=news] .news-item {--date-width:2.65rem;--timeline-gap:.95rem;--pad:10px;grid-template-columns:var(--date-width) minmax(0,1fr);gap:var(--timeline-gap);}
+ body[data-page=news] .news-date {font-size:.875rem;}
+ .cv-link {font-size:.875rem;gap:5px;}
+}
+@container (max-width:320px) {
+ .feed-filter {gap:0;justify-content:space-between;}
+ .feed-filter button {font-size:12.5px;}
+ .mentored .student-names li+li {padding-left:9px;margin-left:9px;}
+}
