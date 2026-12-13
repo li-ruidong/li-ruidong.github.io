@@ -85,5 +85,28 @@
     }
   },
   "profile": "FwgutEcAAAAJ",
-  "source": "Google Scholar"
+  "source": "Google Scholar",
+  "yearly": [
+    {
+      "citations": 12,
+      "year": 2022
+    },
+    {
+      "citations": 17,
+      "year": 2023
+    },
+    {
+      "citations": 23,
+      "year": 2024
+    },
+    {
+      "citations": 117,
+      "year": 2025
+    },
+    {
+      "citations": 167,
+      "year": 2026
+    }
+  ],
+  "yearly_date": "2026-12-13"
 }
