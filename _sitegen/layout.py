@@ -142,7 +142,7 @@ def render(data):
         filename = PATHS[key].lstrip('/') + "index.html"
         result[filename] = template.substitute(
             **common, title=name if key == "about" else f"{title} | {name}",
-            contact_links="<br/>\n".join(contacts) if key != "cv" else contacts[0],
+            contact_links="<br/>\n".join(contacts),
             page=key, description=description, styles=styles(key), navigation=navigation(key, icons),
             main=content, extra=bib if key == "publications" else "\n", scripts=scripts(key, data["about"].get("counter"))
         ) + "\n"
