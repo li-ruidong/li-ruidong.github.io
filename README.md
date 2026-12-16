@@ -127,6 +127,8 @@ The Publications page lists journal articles. For a separate conference announce
 
 ## 5. Update the current position
 
+Set the preferred address in `email` in `profile.json`. The optional `secondary_email` appears on all pages except the web CV. The web CV and the downloadable CV use only the preferred address. Update the Word file and export a new public PDF when that address changes.
+
 For a correction to the current role, edit `profile.json` once. The CV entry with `"use_profile": true` reads the role, institution and supervisor from that file.
 
 **When moving to a new position, save the former position first.**

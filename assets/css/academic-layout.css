@@ -66,6 +66,7 @@
 @media (max-width:900px) {
   .profile-copy .profile-role { font-size: 1rem; }
   .profile-copy { font-size: .875rem; }
+  .profile-panel .contact-block a { font-size: .8125rem; letter-spacing: -.015em; }
   [data-page="teaching"] .entry-item { grid-template-columns: minmax(0,1fr); gap: 5px; }
   [data-page="teaching"] .entry-meta { flex-direction: row; }
 }

@@ -27,6 +27,23 @@ class SiteTests(unittest.TestCase):
         self.data["about"].pop("counter")
         self.assertNotIn("data-counter=", "".join(render(self.data).values()))
 
+    def test_contact_emails(self):
+        profile = self.data["profile"]
+        profile.update(email="main@example.org", secondary_email="also@example.org")
+        for path, page in render(self.data).items():
+            self.assertEqual(page.count('href="mailto:main@example.org"'), 1)
+            if path != "cv/index.html":
+                self.assertEqual(page.count('href="mailto:also@example.org"'), 1)
+                self.assertLess(page.index('mailto:main@'), page.index('mailto:also@'))
+            else:
+                self.assertNotIn('also@example.org', page)
+        del profile["secondary_email"]
+        self.assertNotIn('also@example.org', render(self.data)["index.html"])
+        for invalid in ("not an email", "MAIN@example.org"):
+            profile["secondary_email"] = invalid
+            with self.assertRaises(ValueError):
+                render(self.data)
+
     def test_job_change_is_not_retroactive(self):
         profile = self.data["profile"]
         education = self.data["cv"]["education"]

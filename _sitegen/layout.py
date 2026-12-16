@@ -95,7 +95,14 @@ def render(data):
         require(isinstance(profile[field], str) and profile[field].strip(), f"profile.json: {field} is empty")
     require(isinstance(profile["supervisor"], str), "supervisor must be a name or an empty string")
     require(not profile["supervisor"].startswith("Prof."), "Write the name without Prof. in supervisor")
-    require(re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", profile["email"]), "Invalid profile email")
+    secondary = profile.get("secondary_email", "")
+    require(isinstance(secondary, str), "Invalid secondary email")
+    addresses = [profile["email"]] + ([secondary] if secondary else [])
+    for address in addresses:
+        require(re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", address), "Invalid profile email")
+    require(secondary.casefold() != profile["email"].casefold(), "Duplicate profile email")
+    contacts = [f'<a href="mailto:{esc(address)}" title="{label}">{esc(address)}</a>'
+                for address, label in zip(addresses, ("Preferred email", "Alternative email"))]
     template = Template((TEMPLATES / "layout.html").read_text(encoding="utf-8"))
     icons = json.loads((TEMPLATES / "icons.json").read_text(encoding="utf-8"))
     name = esc(profile["name"])
@@ -105,7 +112,7 @@ def render(data):
         if link:
             links.append(f'<a aria-label="{name} on {title}" class="{key}" href="{url(link)}" '
                          f'rel="noreferrer" target="_blank" title="{title}">{icons[key]}</a>')
-    common = {field: esc(profile[field]) for field in ("name", "role", "field", "institution", "email")}
+    common = {field: esc(profile[field]) for field in ("name", "role", "field", "institution")}
     common.update(portrait=url(profile["portrait"]), links="\n".join(links), year=profile["copyright_year"])
     require(re.fullmatch(r"[12]\d{3}", str(common["year"])), "Invalid copyright_year")
 
@@ -135,6 +142,7 @@ def render(data):
         filename = PATHS[key].lstrip('/') + "index.html"
         result[filename] = template.substitute(
             **common, title=name if key == "about" else f"{title} | {name}",
+            contact_links="<br/>\n".join(contacts) if key != "cv" else contacts[0],
             page=key, description=description, styles=styles(key), navigation=navigation(key, icons),
             main=content, extra=bib if key == "publications" else "\n", scripts=scripts(key, data["about"].get("counter"))
         ) + "\n"
