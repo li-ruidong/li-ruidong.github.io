@@ -1,0 +1,27 @@
+<section id="visitor-map" class="interest-block visitor-map" aria-labelledby="visitor-title" hidden>
+  <div class="visitor-heading">
+    <h2 id="visitor-title">Visitor Map</h2>
+    <label class="visitor-window">
+      <select aria-label="Page view period">
+        <option value="total">All time</option>
+        <option value="recent">Last 30 days</option>
+      </select>
+    </label>
+  </div>
+  <div class="visitor-body">
+    <div class="visitor-stats">
+      <div class="visitor-tallies" aria-live="polite" aria-atomic="true">
+        <div><div class="visitor-value" data-views></div><div class="visitor-label" data-views-label>Page views</div></div>
+        <div><div class="visitor-value" data-regions></div><div class="visitor-label" data-regions-label>Countries &amp; regions</div></div>
+      </div>
+      <div class="visitor-selection">
+        <div class="visitor-picker">
+          <span aria-hidden="true" data-active-name></span>
+          <select aria-label="Country or region"></select>
+        </div>
+        <div class="visitor-detail" data-active-views></div>
+      </div>
+    </div>
+    <div class="visitor-atlas"></div>
+  </div>
+</section>

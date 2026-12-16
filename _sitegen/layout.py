@@ -53,6 +53,8 @@ def styles(page):
         names.append('scholar-metrics')
     if page == 'activities':
         names.append('activities')
+    if page == 'about':
+        names.append('visitor-map')
     links = []
     for name in names:
         href = asset(f"css/{name}.css")
@@ -65,8 +67,13 @@ def styles(page):
     return "\n".join(links)
 
 
-def scripts(page):
+def scripts(page, counter):
     links = [f'<script defer="" src="{asset("site.js")}"></script>']
+    if counter:
+        require(re.fullmatch(r"https://[a-z0-9-]+[.][a-z0-9-]+[.]workers[.]dev", counter),
+                "Invalid visitor counter URL")
+        world = f' data-world="{asset("visitor-world.json")}"' if page == "about" else ""
+        links.append(f'<script defer src="{asset("visitor-map.js")}" data-counter="{counter}"{world}></script>')
     extras = {"news": ["news"], "activities": ["activities"],
               "publications": ["publications", "scholar-metrics"]}
     for name in extras.get(page, []):
@@ -131,6 +138,6 @@ def render(data):
         result[filename] = template.substitute(
             **common, title=name if key == "about" else f"{title} | {name}",
             page=key, description=description, styles=styles(key), navigation=navigation(key, icons),
-            main=content, extra=bib if key == "publications" else "\n", scripts=scripts(key)
+            main=content, extra=bib if key == "publications" else "\n", scripts=scripts(key, data["about"].get("counter"))
         ) + "\n"
     return result

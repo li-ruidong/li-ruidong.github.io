@@ -12,6 +12,20 @@ class SiteTests(unittest.TestCase):
     def setUp(self):
         self.data = read_data(ROOT / "_content")
 
+    def test_sitewide_counter_about_only_map(self):
+        self.data["about"]["counter"] = "https://test.example.workers.dev"
+        pages = render(self.data)
+        validate(pages)
+        for key, page in pages.items():
+            self.assertEqual(page.count('data-counter='), 1)
+            self.assertEqual('id="visitor-map"' in page, key == "index.html")
+            self.assertEqual('data-world=' in page, key == "index.html")
+        about = pages["index.html"]
+        self.assertLess(about.index("Research Interests"), about.index('id="visitor-map"'))
+        self.assertLess(about.index('id="visitor-map"'), about.index('<footer'))
+        self.data["about"].pop("counter")
+        self.assertNotIn("data-counter=", "".join(render(self.data).values()))
+
     def test_job_change_is_not_retroactive(self):
         profile = self.data["profile"]
         education = self.data["cv"]["education"]

@@ -1,0 +1,69 @@
+/* About uses the same heading, type and colors as Research Interests. */
+.visitor-map { container-type: inline-size; }
+.visitor-heading { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+.visitor-heading h2 { flex: 1; margin: 0; }
+.visitor-window, .visitor-picker {
+  display: inline-flex; position: relative; align-items: center; gap: 8px;
+  max-width: 100%; font-size: 14px; line-height: 1.3; color: var(--blue-dark);
+}
+.visitor-window::after, .visitor-picker::after {
+  content: ""; width: 7px; height: 7px; margin: -3px 3px 0 0;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); pointer-events: none; flex-shrink: 0;
+}
+.visitor-window::after { position: absolute; right: 0; }
+.visitor-window select {
+  font: inherit; color: inherit; text-align: right; text-align-last: right; background: transparent;
+  appearance: none; cursor: pointer; border: none; border-radius: 0; padding: 7px 20px 7px 0;
+}
+.visitor-map select option { color: var(--ink); background: var(--paper); }
+.visitor-window:focus-within, .visitor-picker:focus-within { outline: 2px solid var(--blue); outline-offset: 3px; }
+.visitor-body {
+  display: grid; grid-template-columns: minmax(154px, 24%) minmax(0,1fr);
+  gap: 2.6cqw; align-items: center; min-height: max(240px, 35cqw);
+}
+.visitor-stats, .visitor-tallies { display: grid; gap: 14px; min-width: 0; }
+.visitor-stats { padding: 5px 0; }
+.visitor-value {
+  font: 600 clamp(30px, 5.6cqw, 38px)/1 var(--font-heading); color: var(--blue-dark);
+  font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.025em; overflow-wrap: anywhere;
+}
+.visitor-label { font-size: 14px; color: var(--muted); line-height: 1.35; margin-top: 3px; }
+.visitor-selection { border-top: 1px solid var(--rule); padding-top: 12px; min-width: 0; }
+.visitor-picker { min-height: 27px; color: var(--accent-text); font-size: 15px; font-weight: 700; }
+.visitor-picker select {
+  position: absolute; inset: 50% 0 auto; transform: translateY(-50%);
+  width: 100%; height: max(100%, 42px); opacity: 0; font-size: 16px; cursor: pointer;
+}
+.visitor-picker span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.visitor-detail { font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 3px; }
+.visitor-atlas { min-width: 0; aspect-ratio: 1016/462; }
+.visitor-atlas svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.visitor-atlas [data-geo] { cursor: pointer; touch-action: manipulation; }
+.visitor-atlas .map-spot { fill: var(--blue); }
+.visitor-atlas .map-spot.is-current { fill: var(--accent-text); }
+.visitor-atlas .map-back { fill: var(--paper); }
+.visitor-atlas .map-glow { fill: var(--accent); fill-opacity: .22; }
+.visitor-atlas .map-center { fill: var(--accent-text); }
+.visitor-atlas .map-land-dot { fill: #aec9c1; }
+@container (max-width: 550px) {
+  .visitor-heading { gap: 10px; }
+  .visitor-heading h2 { font-size: 22px; }
+  .visitor-window { font-size: 13px; }
+  .visitor-body { display: flex; flex-direction: column; gap: 10px; min-height: 0; align-items: stretch; }
+  .visitor-stats { display: contents; }
+  .visitor-tallies { grid-template-columns: .85fr 1.15fr; align-items: center; gap: 12px; }
+  .visitor-tallies > div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
+  .visitor-label { font-size: 13px; }
+  .visitor-atlas { margin: 6px auto; width: 100%; max-width: 455px; }
+  .visitor-selection {
+    order: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 4px 8px; padding-top: 10px; min-height: 41px;
+  }
+  .visitor-picker { font-size: 14px; min-height: 29px; }
+  .visitor-detail { font-size: 13px; margin: 0; }
+}
+@media (pointer:coarse) {
+  .visitor-window select { min-height: 44px; }
+  .visitor-picker select { height: max(100%, 44px); }
+}

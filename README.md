@@ -163,6 +163,17 @@ The [Scholar workflow](.github/workflows/scholar.yml) is scheduled for 06:23 Hon
 | The live site still shows old content | Check the commit on `main` and the Pages deployment. Refresh with `Ctrl+F5`. For citation updates, check GitHub Actions separately. |
 | A published change needs to be undone | Revert the relevant commit in GitHub Desktop or run `git revert <commit-hash>`, then push the revert. |
 
+### Visitor map
+
+The map appears on About, immediately after Research Interests. The counter covers all seven pages on the canonical site. A visible page load counts once. Reloading counts again. Switching tabs, selecting a place or changing the reporting period does not add views. A page view does not identify an individual. Private network services and filtering can affect location and totals.
+
+**All time** starts with the first recorded view. **Last 30 days** includes the current Hong Kong calendar day and the preceding 29 days. Unknown locations contribute to page views but not the number of countries and regions. The map uses representative points for regions, not precise visitor locations.
+
+- The Cloudflare Worker stores a date, a two-letter region code and a view count, plus the start date. It folds older counts into regional totals. The application does not store IP addresses, browser identifiers, referring URLs or cookies. The Worker skips common automated clients, Do Not Track and Global Privacy Control signals. The read-only [summary endpoint](https://li-ruidong-visitor-map.li-ruidong.workers.dev/stats) returns aggregates. The map stays hidden when a request is blocked.
+- For routine edits no login is needed. Set `counter` in [about.json](_content/about.json) to the Worker origin or remove it to disable counting and the map. Rebuild the seven pages with `python build.py`. The browser script and styles live in [visitor-map.js](assets/visitor-map.js) and [visitor-map.css](assets/css/visitor-map.css).
+- Worker deployments are separate from GitHub Pages. To update the backend, use the existing Cloudflare account and run `npx wrangler deploy` from [_visitor](_visitor/). Keep the Worker, class, binding and object names unchanged to preserve totals. Do not commit local configuration, authorization tokens or Wrangler state.
+- The dot map uses projected [Natural Earth](https://www.naturalearthdata.com/) boundaries from [world-atlas](https://github.com/topojson/world-atlas) and ISO codes and geographic reference points from [world-countries](https://github.com/mledoze/countries) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The derived [map data](assets/visitor-world.json) is available under the same license.
+
 ### For code maintainers
 
 [build.py](build.py) is the entry point. The shared page structure lives in [_sitegen/layout.html](_sitegen/layout.html), the rendering code in [_sitegen/](_sitegen/) and the styles and browser scripts in [assets/](assets/). Preserve [CNAME](CNAME), existing article IDs, the [citation script](.github/scripts/scholar.py) and the [Scholar workflow](.github/workflows/scholar.yml).
