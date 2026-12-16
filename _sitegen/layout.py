@@ -70,10 +70,8 @@ def styles(page):
 def scripts(page, counter):
     links = [f'<script defer="" src="{asset("site.js")}"></script>']
     if counter:
-        require(re.fullmatch(r"https://[a-z0-9-]+[.][a-z0-9-]+[.]workers[.]dev", counter),
-                "Invalid visitor counter URL")
-        world = f' data-world="{asset("visitor-world.json")}"' if page == "about" else ""
-        links.append(f'<script defer src="{asset("visitor-map.js")}" data-counter="{counter}"{world}></script>')
+        require(counter == "https://stats.li-ruidong.com", "Invalid visitor counter origin")
+        links.append(f'<script defer src="{asset("visitor-map.js")}" data-counter="{counter}"></script>')
     extras = {"news": ["news"], "activities": ["activities"],
               "publications": ["publications", "scholar-metrics"]}
     for name in extras.get(page, []):

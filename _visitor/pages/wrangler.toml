@@ -1,0 +1,9 @@
+name = "li-ruidong-stats"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-01-01"
+send_metrics = false
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "VisitorCounter"
+script_name = "li-ruidong-visitor-map"

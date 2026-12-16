@@ -1,5 +1,5 @@
 {
-  "counter": "https://li-ruidong-visitor-map.li-ruidong.workers.dev",
+  "counter": "https://stats.li-ruidong.com",
   "description": "{name}, {role} at {institution}. Research in granular mechanics, in situ testing, AI, high-performance computing, digital twins and robotics.",
   "paragraphs": [
     "I am {position} at {institution}{collaboration}. I also earned my {doctorate}.",

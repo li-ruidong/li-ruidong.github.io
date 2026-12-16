@@ -1,8 +1,8 @@
 """About, research and news. Keep content references separate from HTML."""
 import re
 from itertools import groupby
-from pathlib import Path
 
+from . import visitor
 from .common import esc, month, require, slug, url
 from .papers import is_first
 
@@ -76,7 +76,7 @@ def about(data, profile, research_data, icons, education):
                     f'<span>{esc(item["title"])}</span></a></li>')
     rows.extend(["</ul>", "</section>"])
     if data.get("counter"):
-        rows.append((Path(__file__).parent / "visitor-map.html").read_text(encoding="utf-8").strip())
+        rows.append(visitor.render())
     return "\n".join(rows) + "\n</section>\n"
 
 

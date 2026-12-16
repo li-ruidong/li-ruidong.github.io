@@ -58,6 +58,9 @@ export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
     const origin = request.headers.get('Origin');
+    if (request.method === 'GET' && path === '/ready') {
+      return new Response(null, {status:204,headers:{...headers,'Cache-Control':'private, max-age=300'}});
+    }
     const write = request.method === 'POST' && (path === '/view' || path === '/view-and-stats');
     const read = request.method === 'GET' && path === '/stats';
     if (!read && !write) return new Response(null,{status:404,headers});
@@ -71,6 +74,8 @@ export default {
     if (!report && !region) return new Response(null,{status:204,headers});
     const counter = env.COUNTER.getByName('li-ruidong.com');
     const stats = await counter.run(region,report);
-    return report ? Response.json(stats,{headers}) : new Response(null,{status:204,headers});
+    if (!report) return new Response(null,{status:204,headers});
+    // The current region is returned only to this requesting browser, never in /stats.
+    return Response.json(region ? {...stats,current:region} : stats,{headers});
   }
 };

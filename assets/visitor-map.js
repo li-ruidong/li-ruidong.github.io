@@ -29,23 +29,29 @@
     const place = q("[data-active-name]");
     const detail = q("[data-active-views]");
     const atlas = q(".visitor-atlas");
-    const svg = vector(atlas, "svg", {viewBox:"0 0 1016 462",role:"img",
-      "aria-label":"Page views by country or region. Larger circles indicate more page views. Locations are approximate."});
-    const land = vector(svg, "g", {transform:"translate(8 9)"});
-    const pattern = vector(vector(svg,"defs"), "pattern", {id:"visitor-grid",patternUnits:"userSpaceOnUse",width:7,height:7});
-    const texture = vector(pattern,"circle",{cx:3.5,cy:3.5,r:2.6,class:"map-land-dot"});
-    vector(land,"path",{d:geo.land,fill:"url(#visitor-grid)","fill-rule":"evenodd"});
-    const markers = vector(land,"g");
-    const focus = vector(land,"g",{"pointer-events":"none",visibility:"hidden"});
+    const svg = q(".visitor-atlas svg");
+    const pattern = q("#visitor-grid");
+    const texture = q(".map-land-dot");
+    const markers = q("[data-markers]");
+    const focus = vector(markers.parentNode,"g",{"pointer-events":"none",visibility:"hidden"});
+    const note = q(".visitor-note");
+    time.disabled = false;
     const glow = vector(focus,"circle",{class:"map-glow"});
     const rim = vector(focus,"circle",{class:"map-back"});
     const dot = vector(focus,"circle",{class:"map-center"});
-    let selected = "", total = 0, scale = 1;
+    let selected = "", current = "", total = 0, scale = 1;
     let byRegion = new Map();
 
     function highlight(code) {
       const row = byRegion.get(code);
-      if (!row) return;
+      if (!row) {
+        place.textContent = "Select region";
+        place.removeAttribute("title");
+        detail.textContent = "";
+        picker.value = "";
+        focus.setAttribute("visibility","hidden");
+        return;
+      }
       const share = 100 * row.count / total;
       place.textContent = row.name;
       place.title = row.name;
@@ -94,7 +100,7 @@
       q("[data-regions-label]").textContent = count === 1 ? "Country or region" : "Countries & regions";
       time.title = key === "recent" ? "Last 30 calendar days, Hong Kong time" : (stats.since ? "Since " + stats.since : "All time");
       const maximum = rows[0]?.count || 1;
-      picker.replaceChildren();
+      picker.replaceChildren(new Option("Select region",""));
       markers.replaceChildren();
       byRegion = new Map();
       for (const row of rows) {
@@ -107,15 +113,15 @@
         row.back = vector(group,"circle",{class:"map-back"});
         row.spot = vector(group,"circle",{class:"map-spot"});
       }
-      if (!byRegion.has(selected)) selected = rows.find(r=>r.point)?.code || rows[0]?.code || "";
-      q(".visitor-selection").hidden = !selected;
+      if (!byRegion.has(selected)) selected = byRegion.has(current) ? current : "";
+      q(".visitor-selection").hidden = !rows.length;
       if (!selected) focus.setAttribute("visibility","hidden");
       root.hidden = false;
       resize();
     }
 
     function select(code) {
-      if (byRegion.has(code)) {selected = code; highlight(code);}
+      if (!code || byRegion.has(code)) {selected = code; highlight(code);}
     }
     picker.addEventListener("change",()=>select(picker.value));
     time.addEventListener("change",render);
@@ -125,36 +131,100 @@
       if (code !== picker.value) highlight(code);
     });
     svg.addEventListener("pointerleave",()=>highlight(selected));
-    svg.addEventListener("click",event=>select(event.target.closest("[data-geo]")?.dataset.geo));
+    svg.addEventListener("click",event=>{
+      const marker = event.target.closest("[data-geo]");
+      if (marker) select(marker.dataset.geo);
+    });
     if ("ResizeObserver" in window) new ResizeObserver(resize).observe(atlas);
     else window.addEventListener("resize",resize);
     render();
-    return next => {stats = next; render();};
+    return next => {
+      if (next.current && next.current !== "XX" && !current) {
+        current = next.current;
+        if (!selected) selected = current;
+      }
+      stats = next;
+      note.textContent = next.asOf ? "As of " + stamp(next.asOf)
+        : current ? "Your network location: " + label(current) : "";
+      render();
+    };
+  }
+
+  const fallbackOrigins = [
+    "https://li-ruidong-stats.pages.dev",
+    "https://li-ruidong-visitor-map.li-ruidong.workers.dev"
+  ];
+  const cacheKey = "visitor-totals-v1";
+  function stamp(value) {
+    return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Hong_Kong",day:"numeric",
+      month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(value))+" HKT";
+  }
+  function valid(data) {
+    return data && Array.isArray(data.regions) && data.regions.every(r =>
+      /^[A-Z]{2}$/.test(r.region) && Number.isSafeInteger(r.total) && Number.isSafeInteger(r.recent)
+      && r.total >= r.recent && r.recent >= 0);
   }
 
   let initialized = false;
   let update, refreshed = 0, busy = false;
-  const options = {credentials:"omit",referrerPolicy:"origin",cache:"no-store"};
+  if (root) {
+    const stored = JSON.parse(document.getElementById("visitor-snapshot").textContent);
+    const points = JSON.parse(document.getElementById("visitor-geometry").textContent);
+    update = setup({points}, stored);
+    try {
+      const local = JSON.parse(localStorage.getItem(cacheKey));
+      if (valid(local) && Date.parse(local.asOf)>Date.parse(stored.asOf)) update(local);
+    } catch { /* The published snapshot remains visible when storage is disabled. */ }
+  }
+
+  const options = {credentials:"omit",referrerPolicy:"origin"};
+  async function request(url,method,timeout) {
+    const controller = new AbortController();
+    const timer = setTimeout(()=>controller.abort(),timeout);
+    try {
+      const res = await fetch(url,{...options,method,signal:controller.signal,keepalive:method==="POST"});
+      if (!res.ok) throw new Error("Counter unavailable");
+      if (res.status===204) return null;
+      const stats = await res.json();
+      if (!valid(stats)) throw new Error("Invalid aggregate");
+      return stats;
+    } finally {clearTimeout(timer);}
+  }
+  async function available(origin,ms) {
+    try {
+      return (await request(origin+"/ready","GET",ms))===null ? origin : null;
+    } catch {return null;}
+  }
   async function load(record) {
     if (busy) return;
     busy = true;
     try {
-      const path = record ? (root ? "/view-and-stats" : "/view") : "/stats";
-      const response = await fetch(endpoint+path,{...options,method:record?"POST":"GET",keepalive:record});
-      if (!root || !response.ok) return;
-      const stats = await response.json();
-      if (!Array.isArray(stats.regions) || !stats.regions.every(r =>
-        /^[A-Z]{2}$/.test(r.region) && Number.isSafeInteger(r.total) && Number.isSafeInteger(r.recent)
-        && r.total >= r.recent && r.recent >= 0)) return;
-      if (update) update(stats);
-      else {
-        const world = await fetch(script.dataset.world,{credentials:"omit"});
-        if (!world.ok) return;
-        update = setup(await world.json(),stats);
+      // Check reachability before writing. Never retry a POST whose outcome is uncertain.
+      let active = await available(endpoint,2400);
+      if (!active) {
+        const choices = await Promise.all(fallbackOrigins.map(url=>available(url,2200)));
+        active = choices.find(Boolean);
       }
+      let stats;
+      if (active && record) {
+        try {stats = await request(active+(root?"/view-and-stats":"/view"),"POST",6500);}
+        catch { /* The server may already have counted the page. Only retry reads. */ }
+      }
+      if (!root) return;
+      if (!stats) {
+        for (const url of new Set([active,endpoint,...fallbackOrigins])) {
+          if (!url) continue;
+          try {stats = await request(url+"/stats","GET",3500); if (stats) break;} catch {continue;}
+        }
+      }
+      if (!stats) return;
+      update(stats);
       refreshed = Date.now();
-    } catch {
-      // A blocked counter must not disrupt the profile or substitute invented numbers.
+      // Cache only a dated public aggregate. Never persist the viewer's region.
+      try {
+        const {since,through,regions} = stats;
+        localStorage.setItem(cacheKey,JSON.stringify({since,through,regions,asOf:new Date().toISOString()}));
+      } catch { /* Browsing without local storage is supported. */ }
     } finally {busy = false;}
   }
   function visible() {

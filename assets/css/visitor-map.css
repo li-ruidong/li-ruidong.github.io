@@ -67,3 +67,15 @@
   .visitor-window select { min-height: 44px; }
   .visitor-picker select { height: max(100%, 44px); }
 }
+
+.visitor-note { font-size: 13px; margin-top: 10px; color: var(--muted); line-height: 1.45; }
+.visitor-note:empty { display: none; }
+.visitor-window select:disabled { opacity: 1; color: var(--muted); }
+.visitor-atlas svg { max-width: 100%; height: auto; }
+@media (max-width: 640px) {
+  .visitor-body { display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-height: 0; }
+  .visitor-atlas { margin: 6px auto; width: 100%; max-width: 455px; }
+  .visitor-stats { display: contents; }
+  .visitor-tallies { grid-template-columns: .85fr 1.15fr; gap: 12px; }
+  .visitor-selection { order: 3; display: flex; flex-wrap: wrap; gap: 5px 8px; justify-content: space-between; align-items: center; }
+}

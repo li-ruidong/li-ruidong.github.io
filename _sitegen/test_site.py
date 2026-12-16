@@ -13,13 +13,14 @@ class SiteTests(unittest.TestCase):
         self.data = read_data(ROOT / "_content")
 
     def test_sitewide_counter_about_only_map(self):
-        self.data["about"]["counter"] = "https://test.example.workers.dev"
+        self.data["about"]["counter"] = "https://stats.li-ruidong.com"
         pages = render(self.data)
         validate(pages)
         for key, page in pages.items():
             self.assertEqual(page.count('data-counter='), 1)
             self.assertEqual('id="visitor-map"' in page, key == "index.html")
-            self.assertEqual('data-world=' in page, key == "index.html")
+            self.assertEqual('id="visitor-snapshot"' in page, key == "index.html")
+            self.assertEqual('id="visitor-geometry"' in page, key == "index.html")
         about = pages["index.html"]
         self.assertLess(about.index("Research Interests"), about.index('id="visitor-map"'))
         self.assertLess(about.index('id="visitor-map"'), about.index('<footer'))

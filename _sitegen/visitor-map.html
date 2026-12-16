@@ -1,8 +1,8 @@
-<section id="visitor-map" class="interest-block visitor-map" aria-labelledby="visitor-title" hidden>
+<section id="visitor-map" class="interest-block visitor-map" aria-labelledby="visitor-title">
   <div class="visitor-heading">
     <h2 id="visitor-title">Visitor Map</h2>
     <label class="visitor-window">
-      <select aria-label="Page view period">
+      <select aria-label="Page view period" disabled>
         <option value="total">All time</option>
         <option value="recent">Last 30 days</option>
       </select>
@@ -11,10 +11,10 @@
   <div class="visitor-body">
     <div class="visitor-stats">
       <div class="visitor-tallies" aria-live="polite" aria-atomic="true">
-        <div><div class="visitor-value" data-views></div><div class="visitor-label" data-views-label>Page views</div></div>
-        <div><div class="visitor-value" data-regions></div><div class="visitor-label" data-regions-label>Countries &amp; regions</div></div>
+        <div><div class="visitor-value" data-views>$total</div><div class="visitor-label" data-views-label>$views_label</div></div>
+        <div><div class="visitor-value" data-regions>$regions</div><div class="visitor-label" data-regions-label>$places_label</div></div>
       </div>
-      <div class="visitor-selection">
+      <div class="visitor-selection" hidden>
         <div class="visitor-picker">
           <span aria-hidden="true" data-active-name></span>
           <select aria-label="Country or region"></select>
@@ -22,6 +22,17 @@
         <div class="visitor-detail" data-active-views></div>
       </div>
     </div>
-    <div class="visitor-atlas"></div>
+    <div class="visitor-atlas">
+      <svg viewBox="0 0 1016 462" role="img" aria-label="Page views by country or region. Larger circles indicate more page views.">
+        <defs><pattern id="visitor-grid" patternUnits="userSpaceOnUse" width="7" height="7"><circle cx="3.5" cy="3.5" r="2.6" class="map-land-dot"/></pattern></defs>
+        <g transform="translate(8 9)">
+          <path d="$land" fill="url(#visitor-grid)" fill-rule="evenodd"/>
+          <g data-markers>$dots</g>
+        </g>
+      </svg>
+    </div>
   </div>
+  <div class="visitor-note" aria-live="polite">As of $stamp</div>
+  <script type="application/json" id="visitor-snapshot">$snapshot</script>
+  <script type="application/json" id="visitor-geometry">$coordinates</script>
 </section>
