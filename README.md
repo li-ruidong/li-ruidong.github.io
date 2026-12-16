@@ -86,8 +86,9 @@ Add one object to the array in `publications.json`. Replace the sample values wi
 - **Full text.** Put a shareable PDF in [assets/pdf/](assets/pdf/). Use the year, journal abbreviation and sequence number, such as `2027_cg1.pdf` or `2027_cg2.pdf`. Check that the name is unused. An official HTTPS full-text URL also works. If no PDF is available, omit both `pdf` and `pdf_title`.
 - **Abstract.** Paste the original English abstract into `abstract`. Readers can expand it on the page. Paired `<sub>`, `<sup>` and `<i>` tags support scientific notation. Omit other webpage markup.
 - **BibTeX.** Choose a unique `bibkey`. The generator uses the article metadata for BibTeX. For a compound surname or a different indexed spelling, use an override such as `"bib_names": {"@self": "Li, Rui-Dong"}`. This changes only the citation export. Use the optional `highlight` field for a short note on the page.
+- **ESI Highly Cited Papers.** Set `"esi_highly_cited": true` on a paper after confirming its ESI designation. This adds the star and includes the paper in the ESI filter. Omit the field to remove that designation. Other journal honors use `highlight` and do not count toward the ESI total. Google Scholar citation counts do not determine ESI status.
 
-The publication list supplies the author filter counts and year options. Add a news entry separately if you want to feature a first-author paper.
+The publication list supplies the filter counts and year options. Add a news entry separately if you want to feature a first-author paper.
 
 ## 4. Add news and reuse conference names
 

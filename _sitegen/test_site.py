@@ -67,6 +67,22 @@ class SiteTests(unittest.TestCase):
         self.assertIn("Test &amp; verify", pages["index.html"])
         self.assertIn('/research/#' + topic["id"], pages["index.html"])
 
+    def test_esi_filter(self):
+        papers = self.data["publications"]
+        for paper in papers:
+            paper.pop("esi_highly_cited", None)
+        papers[0]["highlight"] = "Journal Top 10"
+        papers[1]["esi_highly_cited"] = True
+        page = render(self.data)["publications/index.html"]
+        self.assertIn('data-role="esi"', page)
+        self.assertEqual(page.count('data-esi="true"'), 1)
+        self.assertIn('id="' + papers[1]["id"] + '" data-esi="true"', page)
+        self.assertEqual(page.count("ESI Highly Cited Paper"), 1)
+        self.assertIn("Journal Top 10", page)
+        papers[1]["esi_highly_cited"] = "false"
+        with self.assertRaises(ValueError):
+            render(self.data)
+
     def test_new_paper_and_news(self):
         papers = self.data["publications"]
         papers.append(dict(id="test-new-paper", number=max(p["number"] for p in papers)+1,

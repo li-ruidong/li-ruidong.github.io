@@ -22,6 +22,7 @@ def _validate(papers, profile):
         for key in ("volume", "issue", "pages", "pdf", "pdf_title", "highlight"):
             if key in paper:
                 require(isinstance(paper[key], str) and paper[key].strip(), f"{pid}: invalid {key}")
+        require(isinstance(paper.get("esi_highly_cited", False), bool), f"{pid}: invalid esi_highly_cited")
         year, number = paper.get("year"), paper.get("number")
         require(type(number) is int and number > 0, f"{pid}: expected a positive publication number")
         require(type(year) is int and 1000 <= year <= 2999, f"{pid}: invalid year")
@@ -128,11 +129,16 @@ def _article(paper, authors):
                  if "pdf_title" in paper else "")
         rel = ' rel="noreferrer"' if paper["pdf"].startswith("https://") else ""
         pdf = f'<a href="{url(paper["pdf"])}"{rel} target="_blank"{title}>PDF</a>\n'
-    if "highlight" in paper:
-        highlight = ('<p class="publication-highlight"><span aria-hidden="true">&#9734;</span> '
-                     + esc(paper["highlight"]) + "</p>\n")
+    notes = [paper["highlight"]] if "highlight" in paper else []
+    esi = paper.get("esi_highly_cited", False)
+    if esi:
+        notes.insert(0, "ESI Highly Cited Paper")
+    for note in notes:
+        highlight += ('<p class="publication-highlight"><span aria-hidden="true">&#9734;</span> '
+                      + esc(note) + "</p>\n")
+    flag = ' data-esi="true"' if esi else ""
     stop = '<span class="citation-stop">.</span>'
-    return f'''<article class="publication-row" id="{pid}">
+    return f'''<article class="publication-row" id="{pid}"{flag}>
 <div class="publication-number">{paper["number"]}.</div>
 <div class="publication-copy">
 <p class="publication-citation">
@@ -176,10 +182,10 @@ _HEADER = '''
 </div>
 </div>
 <div class="pub-filters" hidden>
-  <div class="authors-filter" role="group" aria-label="Authorship">
+  <div class="authors-filter" role="group" aria-label="Filter papers">
     <button type="button" data-role="all" aria-pressed="true">All papers <span></span></button>
     <button type="button" data-role="first" aria-pressed="false">First author <span></span></button>
-    <button type="button" data-role="co" aria-pressed="false">Co-author <span></span></button>
+    <button type="button" data-role="esi" aria-pressed="false">ESI Highly Cited <span></span></button>
   </div>
   <div class="tools">
     <label class="chooseyear"><select id="pub-year" aria-label="Publication year"><option value="">All years</option></select><span class="down" aria-hidden="true"></span></label>

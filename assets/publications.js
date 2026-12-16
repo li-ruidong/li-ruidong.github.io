@@ -27,15 +27,19 @@
     const authors = row.querySelector(".publication-authors");
     const me = authors.querySelector(".publication-author-self");
     const first = me && authors.textContent.trimStart().startsWith(me.textContent.trim());
+    const categories = ["all"];
+    if (first) categories.push("first");
+    if (row.dataset.esi === "true") categories.push("esi");
     const doi = row.querySelector('a[href*="doi.org/"]');
     const index = normalize([year, row.querySelector(".publication-number").textContent,
-      row.querySelector(".publication-citation").textContent, doi ? doi.href : ""].join(" "));
+      row.querySelector(".publication-citation").textContent, row.querySelector(".publication-highlight")?.textContent,
+      doi ? doi.href : ""].join(" "));
     const identifier = doi?.href.split("doi.org/")[1]?.toLowerCase();
     const inlineYear = document.createElement("span");
     inlineYear.className = "inline-year";
     inlineYear.textContent = "\u00a0·\u00a0" + year;
     row.querySelector(".publication-source .citation-stop").before(inlineYear);
-    return { row, year, role: first ? "first" : "co", index, identifier, position, home: row.parentElement };
+    return { row, year, categories, index, identifier, position, home: row.parentElement };
   });
   const years = new Set(papers.map(p => p.year));
   Array.from(years).sort().reverse().forEach(year => yearSelect.add(new Option(year, year)));
@@ -127,7 +131,7 @@
     const words = normalize(query.value).split(" ").filter(Boolean);
     let count = 0;
     for (const paper of papers) {
-      const matches = (role === "all" || paper.role === role) &&
+      const matches = paper.categories.includes(role) &&
         (!yearSelect.value || paper.year === yearSelect.value) &&
         words.every(word => paper.index.includes(word));
       paper.row.hidden = !matches;
@@ -150,7 +154,7 @@
 
   roles.forEach(button => {
     const type = button.dataset.role;
-    button.querySelector("span").textContent = papers.filter(p => type === "all" || type === p.role).length;
+    button.querySelector("span").textContent = papers.filter(p => p.categories.includes(type)).length;
     button.addEventListener("click", () => { role = type; filter(); });
   });
   query.addEventListener("input", filter);
