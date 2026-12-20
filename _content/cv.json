@@ -54,7 +54,11 @@
       "location": "Hong Kong",
       "title": "M.Sc. in Civil Engineering",
       "institution": "The Hong Kong Polytechnic University",
-      "note": "Graduated with Distinction"
+      "note": "Graduated with Distinction",
+      "supervisor": {
+        "name": "Zhen-Yu Yin",
+        "url": "https://www.polyu.edu.hk/cee/people/academic-staff/prof-zhen-yu-yin/"
+      }
     },
     {
       "start": "2017-09",
