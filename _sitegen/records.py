@@ -62,7 +62,7 @@ def _entry(date, title, body, detail=None, *, activity=False):
     )
 
 
-def _history(row, profile):
+def _history(row, profile, *, education):
     """Historical entries keep the original institution and supervisor."""
     start, end = row["start"], row["end"]
     date = _date(start) + " – " + ("Present" if end == "Present" else _date(end))
@@ -78,12 +78,16 @@ def _history(row, profile):
         title, institution = row["title"], row["institution"]
         supervisor = row.get("supervisor")
     body = f'<p class="entry-role">{esc(institution)}</p>'
-    if row.get("note"):
-        body += f'<p class="entry-note">{esc(row["note"])}</p>'
+    # Job duties lead into the supervisor. Degree distinctions follow the supervisor.
+    note = f'<p class="entry-note">{esc(row["note"])}</p>' if row.get("note") else ""
+    if not education:
+        body += note
     if supervisor and supervisor["name"]:
         name = "Prof. " + supervisor["name"].removeprefix("Prof. ")
         label = _external(name, supervisor["url"]) if supervisor.get("url") else esc(name)
         body += f'<p class="entry-note">Supervisor: {label}</p>'
+    if education:
+        body += note
     if row.get("membership"):
         m = row["membership"]
         body += (f'<p class="entry-note"><abbr title="{esc(m["full_name"])}">'
@@ -138,7 +142,7 @@ def cv(data, profile):
         else:
             result += '<div class="entry-list">\n'
             for row in data[key]:
-                result += (_funding(row) if key == "funding" else _history(row, profile)) + "\n"
+                result += (_funding(row) if key == "funding" else _history(row, profile, education=key == "education")) + "\n"
             result += '</div>\n'
         result += '</section>' + ('' if key == 'funding' else '\n')
     return result + '</section>\n'

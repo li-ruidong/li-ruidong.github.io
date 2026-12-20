@@ -67,6 +67,32 @@ class SiteTests(unittest.TestCase):
         self.assertIn("Test &amp; verify", pages["index.html"])
         self.assertIn('/research/#' + topic["id"], pages["index.html"])
 
+    def test_degree_supervisor_precedes_distinction(self):
+        rows = self.data["cv"]["education"]
+        master = next(r for r in rows if r["title"].startswith("M.Sc."))
+        page = render(self.data)["cv/index.html"]
+        entry = page.split(master["title"] + "</h3>", 1)[1].split("</article>", 1)[0]
+        self.assertLess(entry.index("Supervisor: "), entry.index(master["note"]))
+        self.assertLess(entry.index("Prof. " + master["supervisor"]["name"]), entry.index(master["note"]))
+
+    def test_publication_order_and_bibtex_year(self):
+        papers = self.data["publications"]
+        newest = max(papers, key=lambda row: row["number"])
+        page = render(self.data)["publications/index.html"]
+        bib = json.loads(page.split('id="publication-bibtex">', 1)[1].split("</script>", 1)[0])
+        order = sorted(papers, key=lambda row: -row["number"])
+        positions = []
+        for row in order:
+            pos = page.index(f'id="{row["id"]}"')
+            positions.append(pos)
+            start = page.rindex('id="journal-year-', 0, pos)
+            self.assertTrue(page.startswith(f'id="journal-year-{row["year"]}"', start))
+            self.assertIn("year = {" + str(row["year"]) + "}", bib[row["doi"].lower()])
+        self.assertEqual(positions, sorted(positions))
+        newest["year"] = order[1]["year"] - 1
+        with self.assertRaisesRegex(ValueError, "Publication order conflict"):
+            render(self.data)
+
     def test_esi_filter(self):
         papers = self.data["publications"]
         for paper in papers:

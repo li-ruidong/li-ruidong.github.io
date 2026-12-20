@@ -1,5 +1,26 @@
 [
   {
+    "id": "cgj-rubber-properties",
+    "number": 20,
+    "year": 2027,
+    "title": "Effects of Rubber Properties on the Mechanical and Breakage Behaviors of Coral Sand-Rubber Mixtures: A Macro-and Micro-Scale Study",
+    "authors": [
+      "Kaifeng Zeng",
+      "Huabei Liu",
+      "Zhen-Yu Yin*",
+      "@self"
+    ],
+    "journal": "Canadian Geotechnical Journal",
+    "doi": "10.1139/cgj-2026-0986",
+    "pdf": "https://cdnsciencepub.com/doi/pdf/10.1139/cgj-2026-0986",
+    "pdf_title": "Publisher PDF (institutional access may be required)",
+    "bibkey": "Zeng2027Rubber",
+    "bib_names": {
+      "@self": "Li, Rui-Dong"
+    },
+    "abstract": "Most existing studies on sand-rubber mixtures have focused on uncrushable sand, while the mechanical and breakage behaviors of crushable coral sand-rubber mixtures remain poorly understood. In this study, a series of consolidated-drained (CD) and -undrained (CU) triaxial tests were conducted for this purpose on coral sand-rubber mixtures with different rubber properties. Additionally, an in-situ CT triaxial test was conducted to investigate the micromechanisms by which rubber affects particle breakage. The results showed that in both CD and CU tests, the deviator stress, shear modulus, effective stress ratio, and effective internal friction angle of the coral sand-rubber mixture decreased with increasing rubber content, size, and irregularity, and with decreasing rubber hardness. Rubber effectively mitigated particle breakage of coral sand by transforming rigid sand-sand point contacts into flexible sand-rubber surface contacts. The mitigation effect increased with increasing rubber content and irregularity, but decreased with increasing rubber size and hardness. Rubber incorporation affects the contraction of coral sand-rubber mixtures through two competing mechanisms: its large deformation increases contraction, while the mitigation of coral sand particle breakage reduces it. As confining pressure increases, particle breakage of coral sand increases, and the dominant mechanism gradually shifts from the former to the latter."
+  },
+  {
     "id": "compgeo-pipeline-frost-heave",
     "number": 19,
     "year": 2027,
@@ -17,27 +38,6 @@
     "pdf": "/assets/pdf/2026_cg1.pdf",
     "bibkey": "Yang2027Thermomechanical",
     "abstract": "Low-temperature gas pipelines embedded in frost-susceptible soils can induce severe frost heave and large ground deformation, increasing risks of pipeline uplift and ground-surface heave. Conventional finite element analyses of multi-field coupling often struggle to capture frost-heave-induced large deformation under open-system conditions. To address this limitation, this study develops a thermo-mechanically coupled material point method (MPM) framework with a three-dimensional frost-heave formulation for low-temperature pipeline analysis. For the temperature field, phase-change latent heat is treated using the equivalent specific heat method, and freezing soil-column benchmarks agree well with finite element method (FEM) results, demonstrating stable prediction of nonlinear temperature evolution. In the mechanical analysis, frost-heave strain increments are evaluated using a modified three-dimensional Takashi’s equation and introduced as thermal strain. The coupled framework is further verified through a laboratory pipeline frost-heave test in a saturated open system. The test shows pronounced localized frost heave around the pipeline and the formation of a frost bulb, with ice lenses aligned with the heat-flow direction, dense near the pipe and gradually sparser outward. Simulations capture the morphology and extent of the frost bulb, as well as the spatial distribution and time-dependent evolution of ground-surface uplift. Comparative simulations under different pipeline displacement constraints reveal that pipeline movement mode strongly controls the direction and degree of deformation transfer, producing pronounced differences in plastic-zone geometry and extent. Overall, the proposed thermo-mechanically coupled MPM framework provides an effective numerical approach for analyzing frost-heave-induced large deformation, critical zones of influence, and associated risks in low-temperature pipeline systems."
-  },
-  {
-    "id": "cgj-rubber-properties",
-    "number": 20,
-    "year": 2026,
-    "title": "Effects of Rubber Properties on the Mechanical and Breakage Behaviors of Coral Sand-Rubber Mixtures: A Macro-and Micro-Scale Study",
-    "authors": [
-      "Kaifeng Zeng",
-      "Huabei Liu",
-      "Zhen-Yu Yin*",
-      "@self"
-    ],
-    "journal": "Canadian Geotechnical Journal",
-    "doi": "10.1139/cgj-2026-0986",
-    "pdf": "https://cdnsciencepub.com/doi/pdf/10.1139/cgj-2026-0986",
-    "pdf_title": "Publisher PDF (institutional access may be required)",
-    "bibkey": "Zeng2026Rubber",
-    "bib_names": {
-      "@self": "Li, Rui-Dong"
-    },
-    "abstract": "Most existing studies on sand-rubber mixtures have focused on uncrushable sand, while the mechanical and breakage behaviors of crushable coral sand-rubber mixtures remain poorly understood. In this study, a series of consolidated-drained (CD) and -undrained (CU) triaxial tests were conducted for this purpose on coral sand-rubber mixtures with different rubber properties. Additionally, an in-situ CT triaxial test was conducted to investigate the micromechanisms by which rubber affects particle breakage. The results showed that in both CD and CU tests, the deviator stress, shear modulus, effective stress ratio, and effective internal friction angle of the coral sand-rubber mixture decreased with increasing rubber content, size, and irregularity, and with decreasing rubber hardness. Rubber effectively mitigated particle breakage of coral sand by transforming rigid sand-sand point contacts into flexible sand-rubber surface contacts. The mitigation effect increased with increasing rubber content and irregularity, but decreased with increasing rubber size and hardness. Rubber incorporation affects the contraction of coral sand-rubber mixtures through two competing mechanisms: its large deformation increases contraction, while the mitigation of coral sand particle breakage reduces it. As confining pressure increases, particle breakage of coral sand increases, and the dominant mechanism gradually shifts from the former to the latter."
   },
   {
     "id": "cgj-coral-shear-path",

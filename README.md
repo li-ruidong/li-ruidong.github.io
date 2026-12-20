@@ -1,10 +1,47 @@
-# Ruidong Li's academic website
+# Website maintenance guide
 
-[Live site](https://li-ruidong.com/) | [Repository](https://github.com/li-ruidong/li-ruidong.github.io) | [Content files](_content/) | [GitHub Actions](https://github.com/li-ruidong/li-ruidong.github.io/actions)
+[Live site](https://li-ruidong.com/) · [Source files](_content/) · [Deployment history](https://github.com/li-ruidong/li-ruidong.github.io/actions)
 
-**Edit the JSON files in `_content/`, add any attachments to `assets/`, then rebuild and publish the site.** A build turns the data into seven static HTML pages. Editing JSON alone on GitHub leaves the live pages unchanged. The Google Scholar workflow updates citation counts separately.
+Use this guide for Ruidong Li’s academic website and the matching public CV. Start from the latest `main`. Check the requested scope before editing. A preview stays local until publication is authorized.
 
-This repository is public. Keep credentials and unpublished personal information out of it. Upload only files you have permission to share.
+[Section rules](#section-rules) · [Release checklist](#release-checklist) · [Build and publish](#1-make-and-publish-an-update) · [Sources](#2-content-map) · [Papers](#3-add-a-journal-article) · [News](#4-add-news-and-reuse-conference-names) · [Positions](#5-update-the-current-position) · [CV and other sections](#6-maintain-the-cv-research-activities-and-teaching) · [Troubleshooting](#7-check-citations-and-troubleshoot)
+
+## Section rules
+
+Keep one published record per item. Look for the existing DOI, event, role or degree before adding a row. Preserve the current typeface, palette, layout, stable links and wording outside the requested change. Write website copy and repository documentation in English.
+
+| Section | Editorial rule | Also check |
+|---|---|---|
+| Shared profile | Use **Ruidong Li**, **Postdoctoral Fellow**, **Civil Engineering** and **The Hong Kong Polytechnic University**. Use **Prof.** in labels. Keep the preferred university address first. | Portrait, role, both contact links on all seven pages, About introduction, current job, public CV header. |
+| About | Keep a short first-person introduction. Reuse the profile, doctorate and research links. Keep the dot map below Research Interests. | Verify the doctorate link and each topic anchor on mobile. |
+| Research | Keep four distinct topics in their approved order. Describe the question and contribution. Keep examples illustrative. | About lists the same topics. Match the Research Interests table in Word when a topic changes. |
+| Publications | Include journal articles only. Sort by year, then number, newest first. Use plain numbers. Keep the original abstract, the author order, correspondence marks and DOI. | Update Word and PDF in the same release. Check filters, search, both sort directions, BibTeX and the first year boundary. |
+| News | Use the month of the event. Only first-author articles qualify for a paper announcement. Use “My paper on …”. | Link to the paper ID. A co-authored paper alone changes neither News nor the first-author count. |
+| Web CV | Keep Work Experience before Education, then Awards & Honors and Grants & Funding. In Education, list the supervisor before graduation honors. | Match dates, roles, supervisors, awards and grant amounts in Word and PDF. Keep student supervision on Teaching. |
+| Activities | Group oral presentations, posters and journal reviewing separately. List journal titles only. | Update Academic Service and the reviewer count in Word for a new journal. |
+| Teaching | Show student groups and names first, then courses. Keep the navigation label Teaching. | Mirror confirmed supervision roles and dates in the public Word and PDF. |
+| Downloadable CV | Maintain the editable Word tables privately. Export the public PDF to the existing path. | Check links, full page layout and public contact details. The HTML build cannot regenerate the PDF. |
+| Visitor map and citations | Preserve the live counters, fallback data and filters during content edits. | Use the [maintenance notes](#7-check-citations-and-troubleshoot) for changes to either service. |
+| Local previews | Keep unreleased software, test downloads, trial records, keys, feedback and administration tools outside the public repository. | A local preview never adds a navigation item or publishes a package. |
+
+## Release checklist
+
+1. **Confirm the facts.** Record which source or author instruction establishes each changed field. Resolve a conflicting year or name before release. Check whether Word, PDF, News and other pages also need changes.
+2. **Edit the source.** Update `_content/` and approved assets. Preserve IDs. For CV changes, use the latest matching public Word copy and export a fresh PDF.
+3. **Run the checks.** The first three commands use Python 3.10+ and the standard library. The last command checks the public CV using `pypdf`. Substitute the actual local Word path. Keep that file outside this public repository.
+
+   ```sh
+   python -B build.py
+   python -B build.py --check
+   python -B -m unittest _sitegen.test_site
+   python -B -m _sitegen.check_cv "../Ruidong-Li-Public-CV.docx"
+   ```
+
+   Install the optional CV reader with `python -m pip install pypdf` in the same environment if needed. The checker compares the public contact address, M.Sc. supervisor placement, paper counts, numbers, year headings, citation years and DOI text in Word and PDF. It also checks PDF DOI targets. Check author and title accuracy against the original article separately.
+
+4. **Inspect the result.** Preview at phone and desktop widths. Check both sides of an inserted row, the first and last item under each affected year and the order of labels. Open the PDF and inspect every page for broken rows, clipped links and stray headings.
+5. **Review the release.** Include source, generated HTML, any affected templates or tests, and the approved PDF together. Keep credentials, drafts, editable CVs and backups out of the commit. Compare the changed paths with the requested scope.
+6. **Verify the live result.** After Pages finishes, open the changed URLs and download the public PDF again. Compare it with the approved export. Check the new paper’s position, year, working links and the M.Sc. entry in each affected format. Keep a local copy of the matching Word file and source revision.
 
 ## 1. Make and publish an update
 
@@ -22,18 +59,19 @@ Start with the latest `main` branch. In a Git checkout, run `git status` and sav
 
 Open [the local preview](http://127.0.0.1:8000/) while the server is running. Stop it with `Ctrl+C` and restart it after editing JSON. If port 8000 is busy, add `--port 8080` and open [port 8080](http://127.0.0.1:8080/). Opening HTML files directly can break paths that start with `/`. The preview requires no API key. Web fonts and citation data may need an internet connection.
 
-A successful check reports `0 changed`. Review the changed files in Git or GitHub Desktop. Commit the edited data, all affected HTML pages and any new or replaced assets together. Replacing a PDF under the same filename may leave the HTML unchanged. Include the PDF in the commit even in that case.
+A successful HTML check reports `0 changed`. Review the changed files in Git or GitHub Desktop. Commit the edited data, all affected HTML pages and any new or replaced assets together. Replacing a PDF under the same filename may leave the HTML unchanged. Include the PDF in the commit even in that case.
 
-For a new paper and its news entry, the PowerShell commands below illustrate the full build and publishing sequence. Substitute the actual PDF filename and omit any unchanged paths.
+For a new first-author paper with an approved news entry, the PowerShell commands below illustrate the full build and publishing sequence. Substitute the actual PDF filename and omit any unchanged paths.
 
 ```powershell
 .\update.cmd
 .\update.cmd --check
 git status --short
 git diff --stat
-git add -- _content/publications.json _content/news.json publications/index.html news/index.html assets/pdf/2027_cg1.pdf
+git add -- _content/publications.json _content/news.json publications/index.html news/index.html
+git add -- assets/pdf/2027_cg1.pdf assets/cv/Ruidong-Li-CV-English.pdf
 git diff --cached --stat
-git commit -m "Add a publication and its news entry"
+git commit -m "Add a first-author paper, news entry and updated CV"
 git push origin main
 ```
 
@@ -56,16 +94,28 @@ After GitHub Pages deploys the commit, open the [live site](https://li-ruidong.c
 
 The root `index.html` and the six section-level `index.html` files are generated. The next build can overwrite direct edits. **Keep existing IDs stable** when renaming entries so bookmarks and links continue to work.
 
-JSON requires straight double quotes around keys and strings. Separate records with commas and omit the comma after the last record. Use `"2027-03"` for a month and `"2027"` where only a year is known. Publication years and J numbers are integers.
+JSON requires straight double quotes around keys and strings. Separate records with commas and omit the comma after the last record. Use `"2027-03"` for a month and `"2027"` where only a year is known. Publication years and article numbers are integers.
 
 ## 3. Add a journal article
 
-Add one object to the array in `publications.json`. Replace the sample values with details from the published paper.
+### Resolve the year before assigning a number
+
+1. Search by bare DOI, then by title. A ResearchGate or repository copy of the same paper belongs to the existing entry. Preserve its ID and number when correcting metadata.
+2. For a new paper, confirm the display year from the journal issue or an explicit author instruction. The early online date, DOI suffix, acceptance date and PDF filename can all differ. If the issue year is still unknown, confirm it with the author before assigning an ambiguous year. Leave unverified volume, issue and pages empty by omitting the fields.
+3. For a new leading entry, use the highest existing number plus one. Place it first in the correct year in the JSON and Word table. Keep the citation year, year heading, BibTeX year and website consistent. Check the year embedded in the BibTeX key as well. Move the entire Word row with its DOI hyperlink. Keep the year heading above the first paper only.
+4. Read the list from top to bottom. A larger number must never appear below a smaller number in the default view. The build rejects that inversion. For a genuine historical addition, agree on placement and numbering first. Never change a publication year to make a number fit.
+5. Update the selected-article and first-author totals in Word. Verify the website’s derived counts and filters. Preserve all existing distinctions and abstracts. A new paper does not by itself establish a citation count, an ESI designation or a news item.
+
+**Reference case.** Paper 20 (rubber properties, DOI `10.1139/cgj-2026-0986`) uses 2027 as confirmed by the author. Paper 19 (pipeline frost heave) also uses 2027. Paper 18 (shear path and consolidation history) starts 2026. The correct sequence across this boundary is **2027 → 20, 19 → 2026 → 18**. Leave the “2026” inside each DOI intact.
+
+### Enter the record
+
+Add one object to the array in `publications.json`. The sample is illustrative. Recalculate the next number each time and replace every example value with verified data.
 
 ```json
 {
   "id": "example-particle-tracking",
-  "number": 20,
+  "number": 21,
   "year": 2027,
   "title": "Example article title",
   "authors": ["@self", "Example Author*", "Second Author"],
@@ -80,11 +130,11 @@ Add one object to the array in `publications.json`. Replace the sample values wi
 }
 ```
 
-- **Identity and order.** Use a unique `id` beginning with a letter or digit. Letters, digits, hyphens and underscores are allowed. The example links to `/publications/#example-particle-tracking`. Assign the next unused `number` and leave earlier numbers unchanged. The site displays a number followed by a period and sorts by year, then by publication number, both descending.
-- **Year and source.** Use the journal issue year. Paper 19 appears under 2027 even though its PDF filename begins with 2026. Supply the bare DOI without the URL prefix. Enter the volume, issue, page range or article number as strings. Omit unavailable optional fields. An issue requires a volume.
-- **Authors.** Preserve the published order. Use `@self` exactly once for Ruidong Li, whose name appears in bold with an underline. Append `*` to each corresponding author, including `@self*` when applicable. The first entry determines first authorship.
-- **Full text.** Put a shareable PDF in [assets/pdf/](assets/pdf/). Use the year, journal abbreviation and sequence number, such as `2027_cg1.pdf` or `2027_cg2.pdf`. Check that the name is unused. An official HTTPS full-text URL also works. If no PDF is available, omit both `pdf` and `pdf_title`.
-- **Abstract.** Paste the original English abstract into `abstract`. Readers can expand it on the page. Paired `<sub>`, `<sup>` and `<i>` tags support scientific notation. Omit other webpage markup.
+- **Identity and order.** Use a unique `id` beginning with a letter or digit. Letters, digits, hyphens and underscores are allowed. The example links to `/publications/#example-particle-tracking`. Assign the next unused `number` and leave earlier numbers unchanged. The site displays a number followed by a period and sorts by year, then by publication number, both descending. The reader can switch to oldest first or sort by citations without renumbering the articles.
+- **Year and source.** Apply the year rule above. Supply the bare DOI without the URL prefix. Enter the volume, issue, page range or article number as strings. Omit unavailable optional fields. An issue requires a volume.
+- **Authors.** Preserve the published order. Verify the title, byline, author affiliations and corresponding author marks from the article or publisher record. Use `@self` exactly once for Ruidong Li, whose name appears in bold with an underline. Append `*` to each corresponding author, including `@self*` when applicable. The first entry determines first authorship.
+- **Full text.** Put a shareable PDF in [assets/pdf/](assets/pdf/). Use the year, journal abbreviation and sequence number, such as `2027_cg1.pdf` or `2027_cg2.pdf`. Check that the name is unused. An official HTTPS full-text URL also works. For restricted publisher links, use `pdf_title` to indicate possible institutional access. If no PDF is available, omit both `pdf` and `pdf_title`.
+- **Abstract.** Paste the original English abstract into `abstract`. If it is missing, obtain the original text before adding the entry. Never substitute a summary. Readers can expand it on the page. Paired `<sub>`, `<sup>` and `<i>` tags support scientific notation. Omit other webpage markup.
 - **BibTeX.** Choose a unique `bibkey`. The generator uses the article metadata for BibTeX. For a compound surname or a different indexed spelling, use an override such as `"bib_names": {"@self": "Li, Rui-Dong"}`. This changes only the citation export. Use the optional `highlight` field for a short note on the page.
 - **ESI Highly Cited Papers.** Set `"esi_highly_cited": true` on a paper after confirming its ESI designation. This adds the star and includes the paper in the ESI filter. Omit the field to remove that designation. Other journal honors use `highlight` and do not count toward the ESI total. Google Scholar citation counts do not determine ESI status.
 
@@ -95,6 +145,8 @@ The publication list supplies the filter counts and year options. Add a news ent
 Add an object to `news.json` with a unique `id`, a `date` and exactly one of `text`, `paper` or `doi`. News appears in reverse chronological order. Entries from the same month keep their order in the file. The site updates the timeline and filter counts automatically. The optional `note` field adds a date tooltip.
 
 ### Milestones
+
+Distinguish an offer, an award and a position actually held. The MIT Postdoctoral Associate offer, the FAPESP fellowship and the Postdoctoral Fellow appointment are three separate records. The defense date and the degree end date are also separate. Keep event names in upright type and use the full conference name without the trailing DEM10 abbreviation.
 
 Use `**text**` for emphasis in the highlight color and `*text*` for italics. This example uses the existing conference and award details. Update that record in place to avoid a duplicate.
 
@@ -111,7 +163,7 @@ Store the full conference name without a parenthetical abbreviation in `profile.
 
 ### First-author journal articles
 
-Set `paper` to the publication ID and write `topic` as a short phrase that follows "My paper on". The site supplies the journal name and article link. Use the announcement month, which can differ from the issue date.
+Set `paper` to the publication ID and write `topic` as a short phrase that follows "My paper on". The site supplies the journal name and article link. Use the announcement month, which can differ from the issue date. Preserve the existing single highlight color.
 
 ```json
 {
@@ -128,7 +180,7 @@ The Publications page lists journal articles. For a separate conference announce
 
 ## 5. Update the current position
 
-Set the preferred address in `email` in `profile.json`. The optional `secondary_email` appears below the preferred address on all seven pages, including the web CV. Use only the preferred address in the downloadable CV. Update the Word file and export a new public PDF when that address changes.
+Use **Postdoctoral** consistently. Distinguish **Postdoctoral Associate** at MIT from **Postdoctoral Fellow** at The Hong Kong Polytechnic University. Set the preferred address in `email` in `profile.json`. The optional `secondary_email` appears below the preferred address on all seven pages, including the web CV. Use only the preferred address in the downloadable CV. Update the Word file and export a new public PDF when that address changes.
 
 For a correction to the current role, edit `profile.json` once. The CV entry with `"use_profile": true` reads the role, institution and supervisor from that file.
 
@@ -141,20 +193,51 @@ For a correction to the current role, edit `profile.json` once. The CV entry wit
 
 The About introduction uses `{position}`, `{institution}`, `{collaboration}` and `{doctorate}`. The doctorate comes from the single `education` entry in `cv.json` with `"id": "phd"`. Its original institution and supervisor remain on record when the current position changes. Check the English article, title and pronouns after a change.
 
-## 6. Maintain the CV, research images, activities and teaching
+## 6. Maintain the CV, research, activities and teaching
 
-**The web CV and downloadable PDF are maintained separately.** Replace [Ruidong-Li-CV-English.pdf](assets/cv/Ruidong-Li-CV-English.pdf) using the same filename and capitalization, or update `cv_pdf` in `profile.json` if the path changes. The build leaves the PDF contents untouched.
+### Web CV and public Word file
 
-Keep the editable CV and private PDF outside the repository. The public copy should show only the university email address and personal website as contact details. Before publishing, check the visible text, links and document properties for private phone numbers and dates of birth. Open the live download after deployment to confirm the replacement.
+The `work`, `education` and `funding` arrays in `cv.json` display in file order. Keep the most recent entry first. Awards sort automatically by date. The current degree and job templates use separate rules for the placement of notes.
 
-- **CV.** The `work`, `education` and `funding` arrays display in file order. Awards appear newest first, with the latest four visible and the rest expandable. A sample entry is `{"date":"2027-03","title":"Example Award","issuer":"Example Society"}`.
-- **Research.** The `topics` array controls numbering and order. Each `title` also appears on About. Use `description` for the research text and an `icon` key from [_sitegen/icons.json](_sitegen/icons.json). To add an image or transparent GIF, put it in [assets/img/research/](assets/img/research/) and add `"image": "/assets/img/research/example.gif", "alt": "Description of the experiment"` to the topic. Omit both fields for a text-only entry.
-- **Activities.** For `talks` and `posters`, enter `date`, `location`, `title` and either `venue` or `event`. The optional `links` object can hold PDF and ResearchGate URLs. In `reviews`, list journal names only. The generator sorts them alphabetically and rejects duplicates.
-- **Teaching.** Each entry under `courses` uses `years`, `title`, `role` and `code`. The `supervision` list appears only on the Teaching page. Each entry contains years, a student category as the title, a role and a students array. Names appear below the category. For joint supervision, the optional supervisor field holds the lead supervisor's name without a title. List current projects first. Update the downloadable CV separately.
+Use the latest public Word file that matches the current download. Make an editable copy before changing it. Work with complete table rows so alignment, column widths, date styles and hyperlinks survive. Keep the established three-page format while it fits. If it stops fitting, review pagination before reducing type size or removing content.
+
+| Item | Order and wording |
+|---|---|
+| Work Experience | Date range and location, role, institution, duties where present, supervisor. Use the real title for each job. An offer stays in News. |
+| Education | Degree and institution, academic details such as the thesis if present, supervisor, then graduation honors or membership. Keep the visiting period as its own entry. |
+| M.Sc. | **M.Sc. in Civil Engineering** at The Hong Kong Polytechnic University, then **Supervisor: Prof. Zhen-Yu Yin.**, then **Graduated with Distinction**. Keep the dissertation award in the final line in Word. |
+| Awards & Honors | Record the actual award date, title and issuing body or event. Keep the FAPESP fellowship as a regular award with no extra emphasis. Check the four visible entries and expanded list. |
+| Grants & Funding | Keep each project’s year, role, funder, currency and amount. Recompute the number of grants and combined totals by currency in the public CV. |
+| Teaching & Supervision | Use the Teaching page as the source for roles and student names. Keep this section in the downloadable CV and off the web CV. |
+| Academic Service | Follow the current Activities list. Update both columns and the count when reviewing a new journal. |
+| Publications | Copy a row from the same year. Bold **Li RD**, retain superscript correspondence marks and italic journal titles. Check DOI text and link separately. Move year dividers with care. Keep the dated metrics line tied to its actual observation date. |
+
+**Public contact policy.** Show only the preferred university email as an email address, the canonical `li-ruidong.com` website and the existing ORCID. Exclude private telephone numbers, date of birth, alternate email, comments, revision history and private document properties. Preserve the shared portrait on the site. Keep the public CV photo-free.
+
+**Export.** Use Word to export [Ruidong-Li-CV-English.pdf](assets/cv/Ruidong-Li-CV-English.pdf). Keep the filename and capitalization consistent with `profile.cv_pdf`. Run the [release checklist](#release-checklist) against both documents. Keep the Word source outside the repository.
+
+### About and Research
+
+Edit the biography and search description in `about.json`. Keep the first-person narrative and profile placeholders. Edit `intro` and `topics` in `research.json`. Each topic’s title and ID also provide the About link. Retain the existing four areas unless the author approves a change.
+
+1. **In Situ Testing and Micromechanics** covers experimental observations and particle-scale mechanisms.
+2. **AI for Science and Engineering** covers method development and applications beyond imaging and tracking. Keep “AI” concise.
+3. **High-Performance Computational Mechanics** covers GPU-accelerated and multiscale simulation.
+4. **Digital Twins, Robotics and Embodied Intelligence** describes the research questions without naming a software platform.
+
+Use “particles” consistently in research prose. Preserve published titles and abstracts verbatim. Keep the Research page text-only with its shared sidebar portrait. If an illustration is approved, put it under `assets/img/research/`, set both `image` and informative `alt`, and check its mobile width. Use icon keys from [_sitegen/icons.json](_sitegen/icons.json).
+
+### Activities
+
+Add talks and posters at the top of their respective arrays in reverse chronological order. The generator preserves the supplied order. Include `date`, `location`, `title` and exactly one of `venue` or `event`. Use `event` for a conference shared with other pages. Add verified PDF or ResearchGate links in `links`. For `reviews`, add each journal title once, without the publisher or journal type. The build alphabetizes and checks duplicates.
+
+### Teaching
+
+Keep `institution` historically accurate. Within `supervision`, put current students first. Use **Ph.D. Student** and **Undergraduate Students (Final Year Projects)** as group headings with `students` underneath. Supply `years`, `title` and the confirmed `role`. Use **Co-supervisor** for formally confirmed joint supervision. Omit the lead supervisor for the current Ph.D. entry. Use `courses` for the course title, code, years and actual teaching role. Update the Word table separately.
 
 ## 7. Check citations and troubleshoot
 
-The [Scholar workflow](.github/workflows/scholar.yml) is scheduled for 06:23 Hong Kong time daily. It also runs when changes to `publications/index.html` reach `main`. It reads the generated page, uses the `SERPAPI_KEY` GitHub Actions secret and writes a public snapshot to the `scholar-data` branch. Keep the key out of local data, scripts and commit history. Citation counts may be unavailable until Google Scholar indexes a new paper and the workflow matches it.
+The [Scholar workflow](.github/workflows/scholar.yml) is scheduled for 06:23 Hong Kong time daily. It also runs when changes to `publications/index.html` reach `main`. It reads the generated page, uses the `SERPAPI_KEY` GitHub Actions secret and writes a public snapshot to the `scholar-data` branch. Keep the key out of local data, scripts and commit history. Citation counts may be unavailable until Google Scholar indexes a new paper and the workflow matches it. Missing counts remain unknown. The profile totals and annual trend cover the full Scholar profile. A filtered list can have a different total. Keep the annual chart expanded by default. Preserve article anchors, the DOI link and the `.publication-title` element used for matching. If the Scholar profile changes, update its ID in `profile.json`, `.github/scripts/scholar.py` and `assets/scholar-metrics.js` together.
 
 | Symptom | What to check |
 |---|---|
@@ -162,6 +245,8 @@ The [Scholar workflow](.github/workflows/scholar.yml) is scheduled for 06:23 Hon
 | `Missing asset` or `Check asset letter case` | Check the directory, filename, extension and exact capitalization. |
 | `duplicate` or `unknown publication` | Check article IDs, publication numbers, DOIs, BibTeX keys, news references and repeated journal names. |
 | `first-author` | Confirm the published author order. For a co-authored paper where Ruidong Li is not first, keep the paper and remove the linked news entry. |
+| `Publication order conflict` | Verify the publication year and both neighboring numbers. Check the first year boundary in the Word file and the PDF. |
+| CV comparison fails | Check that the Word file is the public copy and the PDF was exported after the last edit. Inspect the reported entry in both files. |
 | `Outdated HTML` | Build again, review the diff and include all affected HTML files in the commit. |
 | The live site still shows old content | Check the commit on `main` and the Pages deployment. Refresh with `Ctrl+F5`. For citation updates, check GitHub Actions separately. |
 | A published change needs to be undone | Revert the relevant commit in GitHub Desktop or run `git revert <commit-hash>`, then push the revert. |
@@ -175,7 +260,7 @@ The map appears on About, immediately after Research Interests. The counter cove
 - The Cloudflare Worker stores a date, a two-letter region code and a view count, plus the start date. It folds older counts into regional totals. The application does not store IP addresses, browser identifiers, referring URLs or cookies. The Worker skips common automated clients, Do Not Track and Global Privacy Control signals. The read-only [summary endpoint](https://stats.li-ruidong.com/stats) returns aggregates. The site includes a dated copy of the public totals and map so that a blocked request cannot hide the section. The browser keeps its latest successful aggregate without the viewer’s location. A successful count returns the approximate network region to that browser only. The label is not a claim about the device’s physical location.
 - For routine edits no login is needed. Set `counter` in [about.json](_content/about.json) to the approved public stats origin or remove it to disable counting and the map. Rebuild the seven pages with `python build.py`. The browser script and styles live in [visitor-map.js](assets/visitor-map.js) and [visitor-map.css](assets/css/visitor-map.css).
 - Worker deployments are separate from GitHub Pages. To update the backend, use the existing Cloudflare account and run `npx wrangler deploy` from [_visitor](_visitor/). Keep the Worker, class, binding and object names unchanged to preserve totals. The [Pages entry point](_visitor/pages/) connects stats.li-ruidong.com to the same database through a Durable Object binding. Deploy it with `npx wrangler pages deploy --project-name li-ruidong-stats --branch main` from that directory after changing the HTTP handler. Test the read-only /stats and /ready endpoints. The frontend checks availability before sending a single view request and can switch to either Cloudflare address. Do not commit local configuration, authorization tokens or Wrangler state.
-- At release time, refresh [the fallback snapshot](_content/visitor-snapshot.json) from the public /stats response and set `asOf` to the time of retrieval in ISO 8601 with a timezone. Never use the personalized POST response for this file. Rebuild the site. Live counting does not depend on refreshing this file.
+- When updating the map snapshot, refresh [the fallback snapshot](_content/visitor-snapshot.json) from the public /stats response and set `asOf` to the time of retrieval in ISO 8601 using Hong Kong time (`+08:00`). Never use the personalized POST response for this file. Rebuild the site. Live counting does not depend on refreshing this file.
 - The dot map uses projected [Natural Earth](https://www.naturalearthdata.com/) boundaries from [world-atlas](https://github.com/topojson/world-atlas) and ISO codes and geographic reference points from [world-countries](https://github.com/mledoze/countries) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The derived [map data](assets/visitor-world.json) is available under the same license.
 
 ### For code maintainers

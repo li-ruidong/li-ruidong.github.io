@@ -156,6 +156,12 @@ def render(papers, profile):
     _validate(papers, profile)
     rows, records = [_HEADER], {}
     ordered = sorted(papers, key=lambda p: (p["year"], p["number"]), reverse=True)
+    # Catch an early online date that puts a new number below an older one.
+    for prev, curr in zip(ordered, ordered[1:]):
+        require(prev["number"] > curr["number"],
+                f"Publication order conflict: {curr['number']} ({curr['year']}) would follow "
+                f"{prev['number']} ({prev['year']}). Verify the issue year and numbering "
+                "against the CV before publishing.")
     for year, articles in groupby(ordered, key=lambda p: p["year"]):
         rows.append(f'<section aria-labelledby="journal-year-{year}" class="publication-year-group">'
                     f'<div class="year-line"><h3 class="publication-year" id="journal-year-{year}">'
