@@ -5,13 +5,28 @@ BASE = "/assets/img/research"
 
 
 def animation(kind, name, alt=""):
-    path = f"{BASE}/{kind}/{slug(name)}"
-    if kind == "testing":
-        # Wait for all five pressure columns before showing the first specimen state.
-        return (f'<img src="{path}.webp" data-gif="{path}.gif" alt="{esc(alt)}" '
-                'loading="lazy" decoding="async"/>')
-    return (f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{path}.webp"/>'
-            f'<img src="{path}.gif" alt="{esc(alt)}" loading="lazy" decoding="async"/></picture>')
+    folder = f"{BASE}/{kind}"
+    key = slug(name)
+    still = f"{folder}/{key}.webp"
+    # Pressure columns need a shared start. Keep their static view without scripting.
+    fallback = still if kind == "testing" else f"{folder}/{key}.gif"
+    return (f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{still}"/>'
+            f'<source media="(scripting: none)" srcset="{fallback}"/>'
+            f'<img src="{folder}/first/{key}.webp" data-motion="{folder}/motion/{key}.webp" '
+            f'alt="{esc(alt)}" loading="lazy" decoding="async"/></picture>')
+
+
+def photo(kind, file, alt, widths, sizes, media=""):
+    folder = f"{BASE}/{kind}"
+    stem = file.rsplit(".", 1)[0]
+    sources = ", ".join(f"{folder}/optimized/{stem}-{w}.webp {w}w" for w in widths)
+    image = (f'<img src="{folder}/{file}" alt="{esc(alt)}" '
+             'loading="lazy" decoding="async"/>')
+    if not sources:
+        return image
+    condition = f' media="{media}"' if media else ""
+    return (f'<picture><source type="image/webp"{condition} sizes="{sizes}" srcset="{sources}"/>'
+            f'{image}</picture>')
 
 
 def annotated_image(kind):
@@ -26,8 +41,9 @@ def annotated_image(kind):
         labels = [("Main toolbar", .115, .065), ("Playback controls", .478, .177),
                   ("Display settings", .863, .141), ("Stage monitoring", .103, .869),
                   ("Model view", .461, .79), ("Displacement scale", .658, .809)]
-    parts = [f'<div class="instrument"><img alt="{title}" src="{BASE}/{kind}/{file}" '
-             'loading="lazy" decoding="async"/>',
+    widths = (1296, 2023) if kind == "testing" else (1408, 3840)
+    picture = photo(kind, file, title, widths, "(max-width: 760px) 94vw, 460px")
+    parts = [f'<div class="instrument">{picture}',
              '<svg viewBox="0 0 600 407" xmlns="http://www.w3.org/2000/svg" '
              'text-anchor="middle">']
     if kind == "dem4geo":
@@ -51,9 +67,9 @@ def breakage():
     for mode in ("Chipping", "Splitting", "Fragmentation"):
         parts.append(f'<div><strong>{mode}</strong>')
         for stage in ("Before", "After"):
-            stem = f"{BASE}/tracking/{mode.lower()}-{stage.lower()}"
-            parts += [f'<div><img src="{stem}-slice.png" alt="X-ray slice" loading="lazy"/>',
-                      f'<img src="{stem}-particle.png" alt="Particle reconstruction" loading="lazy"/>',
+            stem = f"{BASE}/tracking/optimized/{mode.lower()}-{stage.lower()}"
+            parts += [f'<div><img src="{stem}-slice.webp" alt="X-ray slice" loading="lazy"/>',
+                      f'<img src="{stem}-particle.webp" alt="Particle reconstruction" loading="lazy"/>',
                       f'{stage}</div>']
         parts.append('</div>')
     parts.append('</div><div class="figure-note">The colours distinguish fragments '
@@ -91,12 +107,15 @@ def gallery(data):
     return "".join(parts)
 
 
-def robotics_scene(item):
-    photo = slug(item["photo"])
+def robotics_scene(item, hero=False):
+    image = slug(item["photo"])
     require(item["alt"].strip() and item["credit"].strip(), "Missing photo alt or credit")
-    return (f'<div class="field-view"><div class="photo">'
-            f'<img src="{BASE}/robotics/{photo}.jpg" alt="{esc(item["alt"])}" '
-            'loading="lazy" decoding="async"/></div>'
+    widths = {"AS15-88-11901": (832, 1280), "PIA17944": (1216, 1920), "legged": (832,)}
+    sizes = "(max-width: 760px) 94vw, 460px" if hero else "(max-width: 760px) 48vw, 230px"
+    # Keep the original full-width hero on high-density displays.
+    media = "(max-resolution: 1.5dppx)" if image == "legged" else ""
+    picture = photo("robotics", f"{image}.jpg", item["alt"], widths.get(image, ()), sizes, media)
+    return (f'<div class="field-view"><div class="photo">{picture}</div>'
             f'<strong>{esc(item["title"])}</strong>'
             f'<div class="task-question">{esc(item["question"])}</div>'
             f'<a href="{url(item["source"])}" title="{esc(item["alt"])}">'
@@ -120,7 +139,7 @@ def figure(data):
         right = gallery(data)
     elif kind == "robotics":
         hero, *examples = data["scenes"]
-        parts.append(robotics_scene(hero))
+        parts.append(robotics_scene(hero, hero=True))
         right = '<div class="tasks">' + "\n".join(map(robotics_scene, examples)) + '</div>'
     else:
         parts += [f'<img class="dem-logo" src="{BASE}/dem4geo/logo.svg" alt="DEM4Geo"/>',

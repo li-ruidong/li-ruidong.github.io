@@ -94,15 +94,23 @@ class SiteTests(unittest.TestCase):
         validate(pages)
         page = pages["research/index.html"]
         self.assertEqual(page.count('<figure class="research-figure '), 4)
-        self.assertEqual(page.count('.gif"'), 38)
-        self.assertEqual(page.count('data-gif="'), 20)
+        clips = re.findall(r'data-motion="([^"]+)"', page)
+        self.assertEqual(len(clips), 38)
+        self.assertEqual(len(set(clips)), 38)
+        self.assertEqual(sum("/testing/" in clip for clip in clips), 20)
+        for clip in clips:
+            self.assertIn(f'src="{clip.replace("/motion/", "/first/")}"', page)
+            original = clip.replace("/motion/", "/").removesuffix(".webp")
+            self.assertTrue((ROOT / (original[1:] + ".gif")).is_file())
+            self.assertIn(f'srcset="{original}.webp"', page)
         self.assertIn('media="(prefers-reduced-motion: reduce)"', page)
         self.assertIn("/assets/specimens.js?", page)
         self.assertNotIn("/assets/specimens.js?", pages["index.html"])
         self.assertNotIn("/assets/tracking.js", page)
         for sample in ("lentils", "fujian-sand", "coral-sand"):
             stem = f"/assets/img/research/tracking/{sample}-aligned"
-            self.assertIn(f'src="{stem}.gif"', page)
+            self.assertIn(f'srcset="{stem}.gif"', page)
+            self.assertIn(f'data-motion="/assets/img/research/tracking/motion/{sample}-aligned.webp"', page)
             self.assertIn(f'srcset="{stem}.webp"', page)
         self.assertNotIn('.pptx', page)
         for item in self.data["research"]["topics"]:

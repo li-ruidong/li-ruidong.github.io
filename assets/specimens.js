@@ -1,38 +1,77 @@
-// Start all pressure columns on the same paint. Static posters also work offline
-// when scripts are disabled or a transfer fails.
+// Let the posters arrive before the larger animations. Pressure columns share a start time.
 (() => {
   const table = document.querySelector(".specimens");
-  if (!table) return;
-  const images = [...table.querySelectorAll("img[data-gif]")];
-  const posters = images.map(img => img.src);
+  const gallery = [...document.querySelectorAll(".example-grid img[data-motion]")];
+  const samples = [...document.querySelectorAll(".specimens img[data-motion]")];
+  const posters = new Map([...samples, ...gallery].map(img => [img, img.src]));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  let active, urls = [];
-  async function update() {
-    active?.abort();
-    active = new AbortController();
-    const {signal} = active;
-    if (reduce.matches) {
-      images.forEach((img, i) => { img.src = posters[i]; });
-      urls.forEach(url => URL.revokeObjectURL(url));
-      urls = [];
+
+  function near(targets, margin, load, dwell = 0) {
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach(load);
       return;
     }
+    // Do not start a whole experiment while scrolling past it to an anchor.
+    const pending = new Map();
+    const observer = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        clearTimeout(pending.get(target));
+        pending.delete(target);
+        if (!isIntersecting) continue;
+        pending.set(target, setTimeout(() => {
+          pending.delete(target);
+          observer.unobserve(target);
+          load(target);
+        }, dwell));
+      }
+    }, {rootMargin: "0px 0px " + margin + "px"});
+    targets.forEach(target => observer.observe(target));
+    return observer;
+  }
+
+  // Safari may otherwise defer the small previews until the reader reaches them.
+  near(document.querySelectorAll('.research-figure img[loading="lazy"]'), 850,
+       img => { img.loading = "eager"; });
+
+  let observer, active;
+  const urls = new Map();
+
+  async function play(images, signal) {
     try {
       const clips = await Promise.all(images.map(async img => {
-        const res = await fetch(img.dataset.gif, {signal});
-        if (!res.ok) throw new Error(res.statusText);
-        return res.blob();
+        const response = await fetch(img.dataset.motion, {signal, priority: "low"});
+        if (!response.ok) throw Error("Animation unavailable");
+        return response.blob();
       }));
       if (signal.aborted) return;
-      urls = clips.map(clip => URL.createObjectURL(clip));
+      // One DOM update for the complete pressure series, independently for other examples.
       images.forEach((img, i) => {
+        const url = URL.createObjectURL(clips[i]);
+        urls.set(img, url);
         img.loading = "eager";
-        img.src = urls[i];
+        img.src = url;
       });
     } catch {
-      // Retain all the posters together instead of playing a partial experiment.
+      // Keep the complete set of posters on a failed transfer or cancellation.
     }
   }
+
+  function update() {
+    observer?.disconnect();
+    active?.abort();
+    urls.forEach((url, img) => {
+      img.src = posters.get(img);
+      URL.revokeObjectURL(url);
+    });
+    urls.clear();
+    if (reduce.matches) return;
+    active = new AbortController();
+    const {signal} = active;
+    observer = near(table ? [table, ...gallery] : gallery, 300, target => {
+      if (!signal.aborted) play(target === table ? samples : [target], signal);
+    }, 180);
+  }
+
   reduce.addEventListener("change", update);
   update();
 })();

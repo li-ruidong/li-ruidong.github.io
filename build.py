@@ -29,7 +29,7 @@ class Document(HTMLParser):
             key = attrs["id"]
             require(key and key not in self.ids, f"{self.path}: duplicate or empty id {key!r}")
             self.ids.add(key)
-        for key in ("src", "href", "data-gif"):
+        for key in ("src", "href", "data-motion"):
             if key in attrs:
                 self.urls.append(attrs[key])
         if tag == "source" and attrs.get("srcset"):

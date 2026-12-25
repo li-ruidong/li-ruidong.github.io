@@ -130,7 +130,8 @@
   line-height: 1.18;
 }
 .example-grid > div { display: grid; grid-template-rows: auto 1fr auto; }
-.example-grid picture { display: block; }
+.example-grid picture, .specimens picture { display: block; }
+.instrument picture, .robotics .photo picture { display: contents; }
 .example-grid img { height: 25cqi; }
 .example-grid strong { align-self: center; margin: 1.55cqi 0 .55cqi; font-size: 2.87cqi; letter-spacing: -.016em; text-wrap: balance; }
 .example-grid small { display: block; text-wrap: balance; color: #405872; font-size: 2.63cqi; letter-spacing: -.01em; }
@@ -161,7 +162,7 @@
 .robotics .task-question { font-size:max(11px,3.14cqi); color:#3b546b; text-wrap:balance; }
 .robotics .field-view a { justify-self:center; margin-top:1.6cqi; font-size:max(10px,2.67cqi); color:var(--blue); }
 /* These native GIFs and reduced-motion posters already include the paper colour. */
-.tracking .example-grid img[src*="-aligned."] {
+.tracking .example-grid img[data-motion*="-aligned."] {
   background-color: var(--paper);
   mix-blend-mode: normal;
 }
