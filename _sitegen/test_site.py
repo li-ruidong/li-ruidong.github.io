@@ -75,9 +75,13 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(page.count('.gif"'), 38)
         self.assertEqual(page.count('data-gif="'), 20)
         self.assertIn('media="(prefers-reduced-motion: reduce)"', page)
-        for script in ("specimens", "tracking"):
-            self.assertIn(f'/assets/{script}.js?', page)
-            self.assertNotIn(f'/assets/{script}.js?', pages["index.html"])
+        self.assertIn("/assets/specimens.js?", page)
+        self.assertNotIn("/assets/specimens.js?", pages["index.html"])
+        self.assertNotIn("/assets/tracking.js", page)
+        for sample in ("lentils", "fujian-sand", "coral-sand"):
+            stem = f"/assets/img/research/tracking/{sample}-aligned"
+            self.assertIn(f'src="{stem}.gif"', page)
+            self.assertIn(f'srcset="{stem}.webp"', page)
         self.assertNotIn('.pptx', page)
         for item in self.data["research"]["topics"]:
             question = item["figure"]["question"].replace("\n", "<br>")
