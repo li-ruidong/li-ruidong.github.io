@@ -59,7 +59,9 @@ Start with the latest `main` branch. In a Git checkout, run `git status` and sav
 | Write changed HTML pages | `.\update.cmd` | `python3 build.py` |
 | Check that HTML matches the data | `.\update.cmd --check` | `python3 build.py --check` |
 
-Open [the local preview](http://127.0.0.1:8000/) while the server is running. Stop it with `Ctrl+C` and restart it after editing JSON. If port 8000 is busy, add `--port 8080` and open [port 8080](http://127.0.0.1:8080/). Opening HTML files directly can break paths that start with `/`. The preview requires no API key. Web fonts and citation data may need an internet connection.
+Open [the local preview](http://127.0.0.1:8000/) while the server is running. Stop it with `Ctrl+C` and restart it after editing JSON. If port 8000 is busy, add `--port 8080` and open [port 8080](http://127.0.0.1:8080/). Opening HTML files directly can break paths that start with `/`. The preview requires no API key. Citation data may need an internet connection.
+
+The site serves [Zilla Slab v12](assets/fonts/zilla-slab/v12/) locally with its [SIL Open Font License](assets/fonts/zilla-slab/v12/OFL.txt). The [layout generator](_sitegen/layout.py) preloads the main stylesheet. It embeds the three Latin WOFF2 faces for the name and headings so the first paint uses the intended fonts. Keep the embedded data identical to the matching font files. Latin Extended loads only when needed. When editing the stylesheet, start from the version in the generator and use the first ten hexadecimal digits of its SHA-256 hash with LF line endings for the new filename.
 
 A successful HTML check reports `0 changed`. Review the changed files in Git. Commit the edited data, all affected HTML pages and any new or replaced assets together. Replacing a PDF under the same filename may leave the HTML unchanged. Include the PDF in the commit even in that case.
 

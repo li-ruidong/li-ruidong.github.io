@@ -43,7 +43,7 @@ def asset(path):
 
 
 def styles(page):
-    names = ['academic-site.d64e1ec32e']
+    names = ['academic-site.078846555c']
     if page in ('news', 'publications'):
         names.append('news-publications')
     names.append('academic-layout')
@@ -60,6 +60,9 @@ def styles(page):
         href = asset(f"css/{name}.css")
         if name.endswith("." + href.split("?v=")[1]):
             href = href.split("?", 1)[0]  # fingerprint already present in the filename
+        if name == names[0]:
+            # The main stylesheet includes the three Latin heading faces.
+            links.append(f'<link rel="preload" href="{href}" as="style"/>')
         links.append(f'<link href="{href}" rel="stylesheet"/>')
     if page == "research":
         css = (TEMPLATES / "research.css").read_text(encoding="utf-8")

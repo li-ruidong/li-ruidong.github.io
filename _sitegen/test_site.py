@@ -1,5 +1,7 @@
 """Run with python -B -m unittest _sitegen.test_site. All test edits stay in memory."""
+import base64
 import json
+import re
 import runpy
 import unittest
 from copy import deepcopy
@@ -26,6 +28,26 @@ class SiteTests(unittest.TestCase):
         self.assertLess(about.index('id="visitor-map"'), about.index('<footer'))
         self.data["about"].pop("counter")
         self.assertNotIn("data-counter=", "".join(render(self.data).values()))
+
+    def test_local_heading_fonts(self):
+        pages = render(self.data)
+        for page in pages.values():
+            head = page.split("</head>", 1)[0]
+            href = re.search(r'<link href="(/assets/css/academic-site\.\w+\.css)" rel="stylesheet"', head)[1]
+            preload = f'<link rel="preload" href="{href}" as="style"/>'
+            self.assertLess(head.index(preload), head.index('rel="stylesheet"'))
+        css = (ROOT / href[1:]).read_text(encoding="utf-8")
+        self.assertNotIn("fonts.googleapis.com", css)
+        self.assertNotIn("fonts.gstatic.com", css)
+        for face in ("700-italic", "600-italic", "600-normal"):
+            folder = ROOT / "assets/fonts/zilla-slab/v12"
+            latin = (folder / f"latin-{face}.woff2").read_bytes()
+            self.assertEqual(latin[:4], b"wOF2")
+            encoded = base64.b64encode(latin).decode("ascii")
+            self.assertIn(f'data:font/woff2;base64,{encoded}"', css)
+            extended = folder / f"latin-ext-{face}.woff2"
+            self.assertIn("/" + extended.relative_to(ROOT).as_posix(), css)
+            self.assertEqual(extended.read_bytes()[:4], b"wOF2")
 
     def test_contact_emails(self):
         profile = self.data["profile"]
