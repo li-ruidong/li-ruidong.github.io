@@ -3,6 +3,8 @@
 .page-intro { max-width: none; margin: 0; font-size: 1.0625rem; }
 .research-list { margin-top: 2.25rem; gap: 2.25rem; }
 .research-project { scroll-margin-top: .5rem; }
+/* Direct links to DEM4Geo should bypass the earlier animation grids. */
+html:has(#computational-mechanics:target) { scroll-behavior: auto; }
 .research-project h2 {
   display: flex;
   gap: .875rem;

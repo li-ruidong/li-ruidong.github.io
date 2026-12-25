@@ -8,11 +8,12 @@ def animation(kind, name, alt=""):
     folder = f"{BASE}/{kind}"
     key = slug(name)
     still = f"{folder}/{key}.webp"
+    motion = "compact" if kind == "dem4geo" else "motion"
     # Pressure columns need a shared start. Keep their static view without scripting.
     fallback = still if kind == "testing" else f"{folder}/{key}.gif"
     return (f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{still}"/>'
             f'<source media="(scripting: none)" srcset="{fallback}"/>'
-            f'<img src="{folder}/first/{key}.webp" data-motion="{folder}/motion/{key}.webp" '
+            f'<img src="{folder}/first/{key}.webp" data-motion="{folder}/{motion}/{key}.webp" '
             f'alt="{esc(alt)}" loading="lazy" decoding="async"/></picture>')
 
 

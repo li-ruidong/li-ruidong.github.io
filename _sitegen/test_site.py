@@ -98,7 +98,12 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(clips), 38)
         self.assertEqual(len(set(clips)), 38)
         self.assertEqual(sum("/testing/" in clip for clip in clips), 20)
+        self.assertEqual(sum("/dem4geo/compact/" in clip for clip in clips), 9)
         for clip in clips:
+            if "/compact/" in clip:
+                self.assertIn("/dem4geo/compact/", clip)
+                clip = clip.replace("/compact/", "/motion/")
+                self.assertTrue((ROOT / clip[1:]).is_file())
             self.assertIn(f'src="{clip.replace("/motion/", "/first/")}"', page)
             original = clip.replace("/motion/", "/").removesuffix(".webp")
             self.assertTrue((ROOT / (original[1:] + ".gif")).is_file())
