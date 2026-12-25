@@ -36,48 +36,19 @@
   margin: 1.125rem 0 0;
   container-type: inline-size;
 }
-.figure-view {
+.research-figure picture, .research-figure img {
   display: block;
-  background: #fff;
-  border: 1px solid var(--rule);
-  cursor: zoom-in;
+  width: 100%;
+  height: auto;
 }
-.figure-view:hover { border-color: var(--blue); }
-.figure-view img { display: block; width: 100%; height: auto; }
-.figure-view .figure-detail { display: none; }
-.research-figure figcaption {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 1.25rem;
-  margin-top: .125rem;
-  color: var(--blue);
-  font-size: var(--text-meta);
-}
-.research-figure figcaption :is(a,button) {
-  display: inline-flex;
-  align-items: center;
-  gap: .25em;
-  min-height: 2.5rem;
-  padding: 0;
-  cursor: pointer;
-  background: transparent;
-  color: inherit;
-  border: 0;
-}
-.research-figure button:hover { text-decoration: underline; text-underline-offset: 3px; }
-.research-figure figcaption span { font-size: 1.05em; }
+.research-figure .figure-detail { display: none; }
 @container (max-width: 44rem) {
-  /* Both panels use one image URL. Crop just inside the centre divider. */
-  .figure-view:has(.figure-detail) img {
+  /* Stack the left and right halves of the same image without the centre divider. */
+  .research-figure img {
     aspect-ratio: 632 / 720;
     object-fit: cover;
     object-position: left;
   }
-  .figure-view:has(.figure-detail) .figure-detail {
-    display: block;
-    object-position: right;
-    border-top: 1px solid var(--rule);
-  }
-  .research-figure figcaption :is(a,button) { min-height: 2.75rem; }
+  .research-figure .figure-detail { display: block; }
+  .figure-detail img { object-position: right; }
 }

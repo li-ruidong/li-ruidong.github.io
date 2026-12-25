@@ -45,50 +45,21 @@
   margin: 1.125rem 0 0;
   container-type: inline-size;
 }
-.figure-view {
+.research-figure picture, .research-figure img {
   display: block;
-  background: #fff;
-  border: 1px solid var(--rule);
-  cursor: zoom-in;
+  width: 100%;
+  height: auto;
 }
-.figure-view:hover { border-color: var(--blue); }
-.figure-view img { display: block; width: 100%; height: auto; }
-.figure-view .figure-detail { display: none; }
-.research-figure figcaption {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 1.25rem;
-  margin-top: .125rem;
-  color: var(--blue);
-  font-size: var(--text-meta);
-}
-.research-figure figcaption :is(a,button) {
-  display: inline-flex;
-  align-items: center;
-  gap: .25em;
-  min-height: 2.5rem;
-  padding: 0;
-  cursor: pointer;
-  background: transparent;
-  color: inherit;
-  border: 0;
-}
-.research-figure button:hover { text-decoration: underline; text-underline-offset: 3px; }
-.research-figure figcaption span { font-size: 1.05em; }
+.research-figure .figure-detail { display: none; }
 @container (max-width: 44rem) {
-  /* Both panels use one image URL. Crop just inside the centre divider. */
-  .figure-view:has(.figure-detail) img {
+  /* Stack the left and right halves of the same image without the centre divider. */
+  .research-figure img {
     aspect-ratio: 632 / 720;
     object-fit: cover;
     object-position: left;
   }
-  .figure-view:has(.figure-detail) .figure-detail {
-    display: block;
-    object-position: right;
-    border-top: 1px solid var(--rule);
-  }
-  .research-figure figcaption :is(a,button) { min-height: 2.75rem; }
+  .research-figure .figure-detail { display: block; }
+  .figure-detail img { object-position: right; }
 }
 </style>
 </head>
@@ -135,46 +106,49 @@
 <p class="page-intro">My research lies at the intersection of mechanics, AI, and scientific computing. I seek to understand how complex materials behave across scales and to translate this understanding into predictive models and intelligent systems that interact with the physical world.</p>
 <div class="research-list">
 <article class="research-project" id="in-situ-muct">
-  <h2><span class="topic-number" aria-hidden="true">01</span> <span class="topic-title" id="in-situ-muct-title">In Situ Testing and Micromechanics</span></h2>
+  <h2><span class="topic-number" aria-hidden="true">01</span> <span class="topic-title">In Situ Testing and Micromechanics</span></h2>
   <p>How do microscopic interactions between individual particles govern the mechanical behavior of granular materials? I investigate this question through in situ mechanical experiments and advanced imaging techniques. By observing the internal evolution of materials under loading, I seek to uncover the micromechanical origins of deformation, strain localization, and failure.</p>
   <figure class="research-figure">
-    <a class="figure-view" href="/assets/img/research/in-situ-testing.webp" target="_blank" rel="noopener" data-still="/assets/img/research/in-situ-testing-still.webp" aria-label="Enlarge figure for In Situ Testing and Micromechanics" aria-describedby="in-situ-muct-alt">
-      <img id="in-situ-muct-alt" src="/assets/img/research/in-situ-testing-still.webp" alt="A miniature triaxial cell in an X-ray scanner and particle reconstructions at five confining pressures. Strain maps show where sand deforms under load." width="1920" height="1080" loading="lazy" decoding="async"/>
-    </a>
-    <figcaption>
-      <button type="button" id="in-situ-muct-toggle" hidden aria-controls="in-situ-muct-alt" aria-labelledby="in-situ-muct-toggle in-situ-muct-title">Show still</button>
-      <a href="/assets/img/research/in-situ-testing.webp" target="_blank" rel="noopener" aria-label="View full size for In Situ Testing and Micromechanics in a new tab">Full size <span aria-hidden="true">↗</span></a>
-    </figcaption>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/in-situ-testing-still.webp"/>
+      <img src="/assets/img/research/in-situ-testing.webp" alt="A miniature triaxial cell in an X-ray scanner and particle reconstructions at five confining pressures. Strain maps show where sand deforms under load." width="1920" height="1080" loading="lazy" decoding="async"/>
+    </picture>
+    <picture class="figure-detail" aria-hidden="true">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/in-situ-testing-still.webp"/>
+      <img src="/assets/img/research/in-situ-testing.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"/>
+    </picture>
   </figure>
 </article>
 <article class="research-project" id="ai-reconstruction">
-  <h2><span class="topic-number" aria-hidden="true">02</span> <span class="topic-title" id="ai-reconstruction-title">AI for Science and Engineering</span></h2>
+  <h2><span class="topic-number" aria-hidden="true">02</span> <span class="topic-title">AI for Science and Engineering</span></h2>
   <p>My research explores how AI can advance scientific discovery and engineering analysis. I develop and adapt learning algorithms that integrate data with physical knowledge. One example is my work on 3D particle reconstruction and 4D particle tracking, where a particular challenge is identifying and tracing individual particles even after they break into fragments.</p>
   <figure class="research-figure">
-    <a class="figure-view" href="/assets/img/research/particle-tracking.webp" target="_blank" rel="noopener" data-still="/assets/img/research/particle-tracking-still.webp" aria-label="Enlarge figure for AI for Science and Engineering" aria-describedby="ai-reconstruction-alt">
-      <img id="ai-reconstruction-alt" src="/assets/img/research/particle-tracking-still.webp" alt="X-ray slices and reconstructions show how particle tracking links fragments to their parent particles after chipping, splitting and fragmentation." width="1920" height="1080" loading="lazy" decoding="async"/>
-    </a>
-    <figcaption>
-      <button type="button" id="ai-reconstruction-toggle" hidden aria-controls="ai-reconstruction-alt" aria-labelledby="ai-reconstruction-toggle ai-reconstruction-title">Show still</button>
-      <a href="/assets/img/research/particle-tracking.webp" target="_blank" rel="noopener" aria-label="View full size for AI for Science and Engineering in a new tab">Full size <span aria-hidden="true">↗</span></a>
-    </figcaption>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/particle-tracking-still.webp"/>
+      <img src="/assets/img/research/particle-tracking.webp" alt="X-ray slices and reconstructions show how particle tracking links fragments to their parent particles after chipping, splitting and fragmentation." width="1920" height="1080" loading="lazy" decoding="async"/>
+    </picture>
+    <picture class="figure-detail" aria-hidden="true">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/particle-tracking-still.webp"/>
+      <img src="/assets/img/research/particle-tracking.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"/>
+    </picture>
   </figure>
 </article>
 <article class="research-project" id="computational-mechanics">
-  <h2><span class="topic-number" aria-hidden="true">03</span> <span class="topic-title" id="computational-mechanics-title">High-Performance Computational Mechanics</span></h2>
+  <h2><span class="topic-number" aria-hidden="true">03</span> <span class="topic-title">High-Performance Computational Mechanics</span></h2>
   <p>A central challenge in computational mechanics is resolving fine-scale physical interactions while simulating systems at engineering scales. I develop GPU-accelerated numerical methods and computational frameworks to address this challenge. My work ranges from modeling contact mechanics between irregularly shaped particles to simulating the collective dynamics of millions of particles.</p>
   <figure class="research-figure">
-    <a class="figure-view" href="/assets/img/research/dem4geo.webp" target="_blank" rel="noopener" data-still="/assets/img/research/dem4geo-still.webp" aria-label="Enlarge figure for High-Performance Computational Mechanics" aria-describedby="computational-mechanics-alt">
-      <img id="computational-mechanics-alt" src="/assets/img/research/dem4geo-still.webp" alt="The DEM4Geo interface and nine particle simulations, including granular flow, triaxial compression, shear and particle breakage." width="1920" height="1080" loading="lazy" decoding="async"/>
-    </a>
-    <figcaption>
-      <button type="button" id="computational-mechanics-toggle" hidden aria-controls="computational-mechanics-alt" aria-labelledby="computational-mechanics-toggle computational-mechanics-title">Show still</button>
-      <a href="/assets/img/research/dem4geo.webp" target="_blank" rel="noopener" aria-label="View full size for High-Performance Computational Mechanics in a new tab">Full size <span aria-hidden="true">↗</span></a>
-    </figcaption>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/dem4geo-still.webp"/>
+      <img src="/assets/img/research/dem4geo.webp" alt="The DEM4Geo interface and nine particle simulations, including granular flow, triaxial compression, shear and particle breakage." width="1920" height="1080" loading="lazy" decoding="async"/>
+    </picture>
+    <picture class="figure-detail" aria-hidden="true">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/dem4geo-still.webp"/>
+      <img src="/assets/img/research/dem4geo.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"/>
+    </picture>
   </figure>
 </article>
 <article class="research-project" id="physics-ai">
-  <h2><span class="topic-number" aria-hidden="true">04</span> <span class="topic-title" id="physics-ai-title">Digital Twins, Robotics and Embodied Intelligence</span></h2>
+  <h2><span class="topic-number" aria-hidden="true">04</span> <span class="topic-title">Digital Twins, Robotics and Embodied Intelligence</span></h2>
   <p>I develop physics-based digital twins of granular materials and mechanical systems to study how robots learn through physical interaction. My goal is to help robots anticipate how materials will respond to their actions and adapt their movements as conditions change.</p>
 </article>
 </div>
@@ -184,7 +158,6 @@
 </div>
 <script defer="" src="/assets/site.js?v=d8cd0c69e4"></script>
 <script defer src="/assets/visitor-map.js?v=f6e9047efd" data-counter="https://stats.li-ruidong.com"></script>
-<script defer src="/assets/research.js?v=8216926747"></script>
 </body>
 </html>
 

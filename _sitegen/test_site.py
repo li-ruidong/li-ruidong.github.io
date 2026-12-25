@@ -67,7 +67,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn("Test &amp; verify", pages["index.html"])
         self.assertIn('/research/#' + topic["id"], pages["index.html"])
 
-    def test_research_figure_and_still(self):
+    def test_research_figure_without_controls(self):
         topic = self.data["research"]["topics"][0]
         topic.update(image="/assets/img/research/in-situ-testing.webp",
                      still="/assets/img/research/in-situ-testing-still.webp",
@@ -76,10 +76,14 @@ class SiteTests(unittest.TestCase):
         validate(pages)
         page = pages["research/index.html"]
         self.assertIn('alt="Pressure &amp; strain"', page)
-        self.assertIn('data-still="' + topic["still"] + '"', page)
-        self.assertIn('href="' + topic["image"] + '"', page)
-        self.assertIn('/assets/research.js?', page)
-        self.assertNotIn('/assets/research.js?', pages["index.html"])
+        self.assertIn('media="(prefers-reduced-motion: reduce)" srcset="' + topic["still"] + '"', page)
+        self.assertIn('src="' + topic["image"] + '"', page)
+        self.assertNotIn('href="' + topic["image"] + '"', page)
+        self.assertNotIn('/assets/research.js', page)
+        figure = page.split('<figure class="research-figure">', 1)[1].split('</figure>', 1)[0]
+        self.assertNotIn("<a ", figure)
+        self.assertNotIn("<button", figure)
+        self.assertNotIn("<figcaption", figure)
         self.assertNotIn('.pptx', page)
         topic["alt"] = ""
         with self.assertRaises(ValueError):
