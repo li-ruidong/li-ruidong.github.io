@@ -96,15 +96,35 @@ def _history(row, profile, *, education):
 
 
 def _awards(rows, profile):
-    entries = []
-    # Within a year the year-only entry precedes dated awards, as in the original CV.
-    for row in sorted(rows, key=lambda r: (str(r["date"])[:4], str(r["date"])[5:] or "99"), reverse=True):
-        body = f'<p class="entry-note">{_event(row, profile, "issuer")}</p>'
-        entries.append(_entry(_date(row["date"]), row["title"], body))
-    visible, earlier = entries[:4], entries[4:]
+    months = {}
+    for row in rows:
+        stamp = row["date"]
+        require(isinstance(stamp, str) and len(stamp) == 7,
+                f"Award date must be YYYY-MM: {row['title']}")
+        months.setdefault(stamp, []).append(
+            f'<article class="award-item"><h3 class="entry-title">{esc(row["title"])}</h3>'
+            f'<p class="entry-note">{_event(row, profile, "issuer")}</p></article>'
+        )
+    visible, earlier = [], []
+    shown = 0
+    for stamp in sorted(months, reverse=True):
+        date = _date(stamp)
+        awards = months[stamp]
+        label = f"award-date-{stamp}"
+        group = (
+            f'<div class="entry-item award-month" role="group" aria-labelledby="{label}">'
+            f'<strong class="entry-date" id="{label}">{date}</strong>'
+            f'<div class="entry-body">{"".join(awards)}</div></div>'
+        )
+        # Keep the month containing the fourth award intact.
+        if shown < 4:
+            visible.append(group)
+            shown += len(awards)
+        else:
+            earlier.append(group)
     block = '<div class="entry-list">\n' + "\n".join(visible) + '\n</div>\n'
     if earlier:
-        count = len(earlier)
+        count = len(rows) - shown
         noun = "award" if count == 1 else "awards"
         block += (
             '<details class="more-awards"><summary>'

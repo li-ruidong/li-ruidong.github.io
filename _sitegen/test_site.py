@@ -159,6 +159,43 @@ class SiteTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             render(self.data)
 
+    def test_award_months_and_fold(self):
+        # Separate rows for the same month can be out of order in the source.
+        self.data["cv"]["awards"] = [
+            dict(date="2021-05", title="Outstanding Graduate", issuer="Hunan Province"),
+            dict(date="2022-04", title="Scholarship", issuer="University"),
+            dict(date="2018-11", title="First Class", issuer="University"),
+            dict(date="2022-08", title="Dissertation", issuer="University"),
+            dict(date="2021-05", title="Outstanding Graduate", issuer="Central South University"),
+            dict(date="2018-12", title="Outstanding Student", issuer="University"),
+            dict(date="2018-11", title="Second award", issuer="University"),
+            dict(date="2025-07", title="Poster", event="dem10"),
+        ]
+        page = render(self.data)["cv/index.html"]
+        section = page.split('data-section="awards">', 1)[1].split("</section>", 1)[0]
+        shown, hidden = section.split('<details class="more-awards">')
+        self.assertEqual(shown.count('class="award-item"'), 5)
+        self.assertEqual(shown.count('datetime="2021-05"'), 1)
+        self.assertEqual(shown.count("Outstanding Graduate"), 2)
+        self.assertLess(shown.index("Hunan Province"), shown.index("Central South University"))
+        self.assertLess(shown.index("Jul 2025"), shown.index("Aug 2022"))
+        self.assertIn(self.data["profile"]["events"]["dem10"], shown)
+        self.assertIn("Show 3 earlier awards", hidden)
+        self.assertLess(hidden.index("Dec 2018"), hidden.index("Nov 2018"))
+        self.assertEqual(hidden.count('datetime="2018-11"'), 1)
+        self.assertEqual(hidden.count('class="award-item"'), 3)
+
+    def test_awards_require_month_and_keep_groups_together(self):
+        rows = [dict(date="2024-12", title=f"Award {n}", issuer="University") for n in range(5)]
+        self.data["cv"]["awards"] = rows
+        self.assertNotIn('<details class="more-awards">', render(self.data)["cv/index.html"])
+        rows.append(dict(date="2024-10", title="Earlier", issuer="University"))
+        self.assertIn("Show 1 earlier award</span>", render(self.data)["cv/index.html"])
+        for stamp in ("2018", "2018-00", "2018-13", "2018.12", 2018):
+            rows[0]["date"] = stamp
+            with self.assertRaises(ValueError):
+                render(self.data)
+
     def test_records(self):
         awards = self.data["cv"]["awards"]
         awards.append(dict(date="2099-01", title="Test award", issuer="Example"))
@@ -167,8 +204,7 @@ class SiteTests(unittest.TestCase):
             years="2099", title="Test project", role="Supervisor", students=["Student A"]))
         out = render(self.data)
         self.assertIn("Test award", out["cv/index.html"].split('<details class="more-awards">')[0])
-        if len(awards) > 4:
-            self.assertIn(f"Show {len(awards)-4} earlier", out["cv/index.html"])
+        self.assertEqual(out["cv/index.html"].count('class="award-item"'), len(awards))
         self.assertIn("Student A", out["teaching/index.html"])
         self.assertIn("Example test journal", out["activities/index.html"])
         self.data["activities"]["reviews"].append("Example test journal")
