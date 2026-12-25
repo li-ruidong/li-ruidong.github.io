@@ -45,6 +45,8 @@ Keep one published record per item. Look for the existing DOI, event, role or de
 
 ## 1. Make and publish an update
 
+Use the GitHub connection or authenticated Git in the background. Publish each approved update in one commit. Keep the user's desktop and browser free. If publishing access is unavailable, retain the verified changes together and report what remains pending.
+
 Start with the latest `main` branch. In a Git checkout, run `git status` and save any outstanding work before running `git pull --ff-only` on `main`. If you downloaded a ZIP, extract the entire archive first.
 
 1. Find the relevant file in the [content map](#2-content-map). Copy a similar entry and edit its values in a UTF-8 text editor.
@@ -59,7 +61,7 @@ Start with the latest `main` branch. In a Git checkout, run `git status` and sav
 
 Open [the local preview](http://127.0.0.1:8000/) while the server is running. Stop it with `Ctrl+C` and restart it after editing JSON. If port 8000 is busy, add `--port 8080` and open [port 8080](http://127.0.0.1:8080/). Opening HTML files directly can break paths that start with `/`. The preview requires no API key. Web fonts and citation data may need an internet connection.
 
-A successful HTML check reports `0 changed`. Review the changed files in Git or GitHub Desktop. Commit the edited data, all affected HTML pages and any new or replaced assets together. Replacing a PDF under the same filename may leave the HTML unchanged. Include the PDF in the commit even in that case.
+A successful HTML check reports `0 changed`. Review the changed files in Git. Commit the edited data, all affected HTML pages and any new or replaced assets together. Replacing a PDF under the same filename may leave the HTML unchanged. Include the PDF in the commit even in that case.
 
 For a new first-author paper with an approved news entry, the PowerShell commands below illustrate the full build and publishing sequence. Substitute the actual PDF filename and omit any unchanged paths.
 
@@ -75,7 +77,7 @@ git commit -m "Add a first-author paper, news entry and updated CV"
 git push origin main
 ```
 
-If you work from a ZIP, use **Add file > Upload files** in the GitHub repository. Preserve each path relative to the repository root. Check the staged file paths so the outer ZIP folder does not become an extra directory.
+When working from a ZIP, compare the extracted files with the latest `main`. Apply only the approved changes at their original paths. Before publishing, check the branch head again. If it has advanced, reconcile the changes and repeat the checks. Keep the branch history intact.
 
 After GitHub Pages deploys the commit, open the [live site](https://li-ruidong.com/). Check desktop and mobile layouts, follow the affected links and open any new downloads.
 
@@ -206,7 +208,7 @@ Use the latest public Word file that matches the current download. Make an edita
 | Work Experience | Date range and location, role, institution, duties where present, supervisor. Use the real title for each job. An offer stays in News. |
 | Education | Degree and institution, academic details such as the thesis if present, supervisor, then graduation honors or membership. Keep the visiting period as its own entry. |
 | M.Sc. | **M.Sc. in Civil Engineering** at The Hong Kong Polytechnic University, then **Supervisor: Prof. Zhen-Yu Yin.**, then **Graduated with Distinction**. Keep the dissertation award in the final line in Word. |
-| Awards & Honors | Record the actual award date, title and issuing body or event. Keep the FAPESP fellowship as a regular award with no extra emphasis. Check the four visible entries and expanded list. |
+| Awards & Honors | [Group awards by month](#awards--honors). Keep the FAPESP fellowship as a regular award with no extra emphasis. Check the visible and expanded lists. |
 | Grants & Funding | Keep each project’s year, role, funder, currency and amount. Recompute the number of grants and combined totals by currency in the public CV. |
 | Teaching & Supervision | Use the Teaching page as the source for roles and student names. Keep this section in the downloadable CV and off the web CV. |
 | Academic Service | Follow the current Activities list. Update both columns and the count when reviewing a new journal. |
@@ -215,6 +217,16 @@ Use the latest public Word file that matches the current download. Make an edita
 **Public contact policy.** Show only the preferred university email as an email address, the canonical `li-ruidong.com` website and the existing ORCID. Exclude private telephone numbers, date of birth, alternate email, comments, revision history and private document properties. Preserve the shared portrait on the site. Keep the public CV photo-free.
 
 **Export.** Use Word to export [Ruidong-Li-CV-English.pdf](assets/cv/Ruidong-Li-CV-English.pdf). Keep the filename and capitalization consistent with `profile.cv_pdf`. Run the [release checklist](#release-checklist) against both documents. Keep the Word source outside the repository.
+
+### Awards & Honors
+
+Edit the `awards` array in [cv.json](_content/cv.json). Keep one record per award. Each record needs a confirmed month in `YYYY-MM`, a title and either an `issuer` or an `event` key from [profile.json](_content/profile.json). Confirm an unknown month with the author. Year-only dates remain valid in other sections such as funding.
+
+- **Date and order.** Use `2018-12` for Outstanding Student at Central South University and `2018-11` for its First Class Scholarship. The site sorts months newest first. Awards in the same month keep their order in the file.
+- **Grouping.** Display the month once. Keep every title and issuer on its own pair of lines, even when two titles match. The two Outstanding Graduate awards in May 2021 have different issuers. Preserve both records.
+- **Layout.** Keep the date on the left on desktop and above the group on phones. Use a small gap within a month, more space and a thin rule between months. Keep the existing typeface and colors. Scope styling to the CV in [academic-records.css](assets/css/academic-records.css).
+- **Expansion.** Show the latest four awards, including any others in the fourth award’s month. Never split a month at the fold. The link counts hidden awards, not months. Omit the link when all awards are visible.
+- **Verification.** Rebuild and run the [release checks](#release-checklist). Expand and collapse the list on desktop and mobile. Verify the month order, issuers and hidden count. A change to the shared stylesheet also refreshes the stylesheet version in News and Teaching. Preserve the compact year ranges in the downloadable CV when only a web month changes.
 
 ### About and Research
 
