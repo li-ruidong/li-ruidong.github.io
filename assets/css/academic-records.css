@@ -25,7 +25,11 @@ body[data-page] .entry-note a:hover{ text-decoration-color:currentColor; }
 .cv-link span { font-size:.75rem;letter-spacing:.055em;color:var(--role-ink); }
 .cv-link svg { flex:none; }
 .cv-link:hover { text-decoration:underline; text-underline-offset:4px; }
-body[data-page] [data-section=awards] .entry-list { gap:12px; }
+body[data-page=cv] [data-section=awards] .entry-list { gap:9px; }
+body[data-page=cv] .award-month + .award-month { border-top:1px solid var(--rule); padding-top:9px; }
+body[data-page=cv] .award-month .entry-date { font-variant-numeric:tabular-nums; }
+body[data-page=cv] .award-item + .award-item { margin-top:10px; }
+body[data-page=cv] .award-item .entry-note { margin-top:1px; font-size:.875rem; line-height:1.48; }
 body[data-page] [data-section=awards] .entry-title { font-size:1rem;font-weight:400;letter-spacing:0;line-height:1.5; }
 body[data-page] [data-section=funding] .entry-title { font-size:1.0625rem; line-height:1.42; }
 body[data-page] [data-section=funding] .entry-note { margin-top:5px;display:block;text-wrap:pretty; }
