@@ -2,7 +2,7 @@
 import re
 from itertools import groupby
 
-from . import visitor
+from . import figures, visitor
 from .common import esc, month, require, slug, url
 from .papers import is_first
 
@@ -92,22 +92,11 @@ def research(data, icons):
                  f'  <h2><span class="topic-number" aria-hidden="true">{index:02d}</span> '
                  f'<span class="topic-title">{esc(item["title"])}</span></h2>',
                  f'  <p>{esc(item["description"])}</p>']
-        if item.get("image"):
+        if "figure" in item:
+            rows.append(figures.figure(item["figure"]))
+        elif item.get("image"):
             require(item.get("alt", "").strip(), f'{key}: an image needs alt text')
-            if item.get("still"):
-                image, still = url(item["image"]), url(item["still"])
-                rows.append('  <figure class="research-figure">')
-                for panel, alt in (("", esc(item["alt"])), (' class="figure-detail" aria-hidden="true"', "")):
-                    rows += [
-                        f'    <picture{panel}>',
-                        f'      <source media="(prefers-reduced-motion: reduce)" srcset="{still}"/>',
-                        f'      <img src="{image}" alt="{alt}" width="1920" height="1080"'
-                        ' loading="lazy" decoding="async"/>',
-                        '    </picture>',
-                    ]
-                rows.append('  </figure>')
-            else:
-                rows.append(f'  <img src="{url(item["image"])}" alt="{esc(item["alt"])}" loading="lazy"/>')
+            rows.append(f'  <img src="{url(item["image"])}" alt="{esc(item["alt"])}" loading="lazy"/>')
         rows.append('</article>')
     return "\n".join(rows) + "\n</div>\n</section>\n"
 

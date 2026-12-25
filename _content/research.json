@@ -6,33 +6,214 @@
       "title": "In Situ Testing and Micromechanics",
       "icon": "experiment",
       "description": "How do microscopic interactions between individual particles govern the mechanical behavior of granular materials? I investigate this question through in situ mechanical experiments and advanced imaging techniques. By observing the internal evolution of materials under loading, I seek to uncover the micromechanical origins of deformation, strain localization, and failure.",
-      "image": "/assets/img/research/in-situ-testing.webp",
-      "still": "/assets/img/research/in-situ-testing-still.webp",
-      "alt": "A miniature triaxial cell in an X-ray scanner and particle reconstructions at five confining pressures. Strain maps show where sand deforms under load."
+      "figure": {
+        "kind": "testing",
+        "question": "Where does failure start in granular materials?",
+        "summary": "A stress–strain curve can hide the first signs of local failure. We combine triaxial loading with in situ X-ray microtomography to track individual particles in coral sand, silica sand and sand–rubber mixtures. We map particle rotation and breakage against local strain to reveal where shear bands form.",
+        "pressures": [
+          100,
+          200,
+          400,
+          600,
+          800
+        ],
+        "rows": [
+          [
+            "slice",
+            "Vertical X-ray slice"
+          ],
+          [
+            "assembly",
+            "Particle assembly"
+          ],
+          [
+            "deviatoric",
+            "Deviatoric strain increment",
+            [
+              "0",
+              "0.2"
+            ]
+          ],
+          [
+            "volumetric",
+            "Volumetric strain increment",
+            [
+              "−0.3",
+              "0",
+              "0.3"
+            ]
+          ]
+        ]
+      }
     },
     {
       "id": "ai-reconstruction",
       "title": "AI for Science and Engineering",
       "icon": "ai",
       "description": "My research explores how AI can advance scientific discovery and engineering analysis. I develop and adapt learning algorithms that integrate data with physical knowledge. One example is my work on 3D particle reconstruction and 4D particle tracking, where a particular challenge is identifying and tracing individual particles even after they break into fragments.",
-      "image": "/assets/img/research/particle-tracking.webp",
-      "still": "/assets/img/research/particle-tracking-still.webp",
-      "alt": "X-ray slices and reconstructions show how particle tracking links fragments to their parent particles after chipping, splitting and fragmentation."
+      "figure": {
+        "kind": "tracking",
+        "question": "How can we track particles as they move and break?",
+        "summary": "One-to-one matching fails when a particle splits. We use large vision models (LVMs) to reconstruct particles from X-ray scans. Our physics-informed spatiotemporal optimal transport algorithm (PSOT-Track) combines particle shape and mass conservation to match one parent particle to multiple fragments.",
+        "examples": [
+          [
+            "segmentation",
+            "Image segmentation",
+            "One mask per particle"
+          ],
+          [
+            "slice-matching",
+            "Cross-slice matching",
+            "Adjacent particle outlines"
+          ],
+          [
+            "fusion",
+            "Multi-axis fusion",
+            "Reconstructed particles"
+          ],
+          [
+            "particle-graphs",
+            "Particle graphs",
+            "Neighbouring particles"
+          ],
+          [
+            "optimal-transport",
+            "Optimal transport",
+            "Particle matching"
+          ],
+          [
+            "synchronisation",
+            "Synchronisation",
+            "Links across scans"
+          ],
+          [
+            "lentils",
+            "Lentils",
+            "9,248 particles"
+          ],
+          [
+            "fujian-sand",
+            "Fujian sand",
+            "4,765 particles"
+          ],
+          [
+            "coral-sand",
+            "Coral sand",
+            "1,727 particles"
+          ]
+        ]
+      }
     },
     {
       "id": "computational-mechanics",
       "title": "High-Performance Computational Mechanics",
       "icon": "simulation",
       "description": "A central challenge in computational mechanics is resolving fine-scale physical interactions while simulating systems at engineering scales. I develop GPU-accelerated numerical methods and computational frameworks to address this challenge. My work ranges from modeling contact mechanics between irregularly shaped particles to simulating the collective dynamics of millions of particles.",
-      "image": "/assets/img/research/dem4geo.webp",
-      "still": "/assets/img/research/dem4geo-still.webp",
-      "alt": "The DEM4Geo interface and nine particle simulations, including granular flow, triaxial compression, shear and particle breakage."
+      "figure": {
+        "kind": "dem4geo",
+        "question": "How can we simulate more particles in less time?",
+        "summary": "To speed up simulations with the discrete element method (DEM), we built DEM4Geo on NVIDIA Warp. A graphics processing unit (GPU) detects particle contacts and computes forces in parallel. Our goal is to build a multiscale, multiphysics framework for coupled simulations with tens of millions of particles.",
+        "examples": [
+          [
+            "drum",
+            "Rotating drum",
+            "Particle circulation"
+          ],
+          [
+            "collapse",
+            "Column collapse",
+            "Runout after release"
+          ],
+          [
+            "silo",
+            "Silo discharge",
+            "Mass flow at the outlet"
+          ],
+          [
+            "simple-shear",
+            "Simple shear",
+            "Shear from sliding rings"
+          ],
+          [
+            "direct-shear",
+            "Direct shear",
+            "Slip along a fixed plane"
+          ],
+          [
+            "true-triaxial",
+            "True triaxial loading",
+            "Three-axis stress control"
+          ],
+          [
+            "triaxial",
+            "Triaxial compression",
+            "Membrane confinement"
+          ],
+          [
+            "torsion",
+            "Hollow cylinder torsion",
+            "Axial load and torque"
+          ],
+          [
+            "breakage",
+            "Particle breakage",
+            "Repeated particle splitting"
+          ]
+        ]
+      }
     },
     {
       "id": "physics-ai",
       "title": "Digital Twins, Robotics and Embodied Intelligence",
       "icon": "robotics",
-      "description": "I develop physics-based digital twins of granular materials and mechanical systems to study how robots learn through physical interaction. My goal is to help robots anticipate how materials will respond to their actions and adapt their movements as conditions change."
+      "description": "I develop physics-based digital twins of granular materials and mechanical systems to study how robots learn through physical interaction. My goal is to help robots anticipate how materials will respond to their actions and adapt their movements as conditions change.",
+      "figure": {
+        "kind": "robotics",
+        "question": "How can robots learn\nfrom physical contact?",
+        "summary": "A foothold can give way. A firm grip can damage a fragile object. We build physics-based digital twins to predict how objects and materials respond to a robot’s actions. Our goal is to combine these predictions with visual and force feedback so robots can adapt to unfamiliar tasks.",
+        "scenes": [
+          {
+            "photo": "legged",
+            "alt": "A four-legged robot moving through a rocky underground passage",
+            "title": "Legged locomotion",
+            "question": "Which foothold can support the next step?",
+            "source": "https://www.jpl.nasa.gov/news/nasa-robots-compete-in-darpas-subterranean-challenge-final/",
+            "credit": "NeBula-Spot · NASA/JPL-Caltech"
+          },
+          {
+            "photo": "gripper",
+            "alt": "Robonaut 2 holding a dumbbell",
+            "title": "Dexterous grasping",
+            "question": "What grip force prevents slip without crushing an object?",
+            "source": "https://www.nasa.gov/stem-content/i-want-to-hold-your-hand/",
+            "credit": "Robonaut 2 · NASA"
+          },
+          {
+            "photo": "excavator",
+            "alt": "Excavation drums being tested in simulated lunar soil on Earth",
+            "title": "Excavation and handling",
+            "question": "How much soil can a bucket move before it stalls?",
+            "source": "https://www.nasa.gov/blogs/kennedy/2020/04/16/final-call-for-nasas-rassor-bucket-drum-challenge/",
+            "credit": "NASA/Kim Shiflett"
+          },
+          {
+            "photo": "AS15-88-11901",
+            "alt": "The Apollo 15 Lunar Roving Vehicle on lunar regolith",
+            "title": "Lunar mobility",
+            "question": "How far will a wheel sink into loose regolith?",
+            "source": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=11901&mission=AS15&roll=88",
+            "credit": "NASA · AS15-88-11901"
+          },
+          {
+            "photo": "PIA17944",
+            "alt": "Curiosity’s tracks across a Martian dune at Dingo Gap",
+            "title": "Route planning on Mars",
+            "question": "Which route is least likely to cause wheel slip?",
+            "source": "https://science.nasa.gov/photojournal/curiositys-color-view-of-martian-dune-after-crossing-it/",
+            "credit": "NASA/JPL-Caltech/MSSS"
+          }
+        ]
+      }
     }
   ]
 }

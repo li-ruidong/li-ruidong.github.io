@@ -68,23 +68,43 @@ class SiteTests(unittest.TestCase):
         self.assertIn('/research/#' + topic["id"], pages["index.html"])
 
     def test_research_figure_without_controls(self):
-        topic = self.data["research"]["topics"][0]
-        topic.update(image="/assets/img/research/in-situ-testing.webp",
-                     still="/assets/img/research/in-situ-testing-still.webp",
-                     alt="Pressure & strain")
         pages = render(self.data)
         validate(pages)
         page = pages["research/index.html"]
-        self.assertIn('alt="Pressure &amp; strain"', page)
-        self.assertIn('media="(prefers-reduced-motion: reduce)" srcset="' + topic["still"] + '"', page)
-        self.assertIn('src="' + topic["image"] + '"', page)
-        self.assertNotIn('href="' + topic["image"] + '"', page)
-        self.assertNotIn('/assets/research.js', page)
-        figure = page.split('<figure class="research-figure">', 1)[1].split('</figure>', 1)[0]
-        self.assertNotIn("<a ", figure)
-        self.assertNotIn("<button", figure)
-        self.assertNotIn("<figcaption", figure)
+        self.assertEqual(page.count('<figure class="research-figure '), 4)
+        self.assertEqual(page.count('.gif"'), 38)
+        self.assertEqual(page.count('data-gif="'), 20)
+        self.assertIn('media="(prefers-reduced-motion: reduce)"', page)
+        for script in ("specimens", "tracking"):
+            self.assertIn(f'/assets/{script}.js?', page)
+            self.assertNotIn(f'/assets/{script}.js?', pages["index.html"])
         self.assertNotIn('.pptx', page)
+        for item in self.data["research"]["topics"]:
+            question = item["figure"]["question"].replace("\n", "<br>")
+            self.assertIn('<h3>' + question + '</h3>', page)
+        for panel in page.split('<figure class="research-figure ')[1:]:
+            figure = panel.split('</figure>', 1)[0]
+            self.assertNotIn("<button", figure)
+            if not figure.startswith('robotics"'):
+                self.assertNotIn("<a ", figure)
+
+    def test_robotics_photographs_keep_their_credits(self):
+        scenes = self.data["research"]["topics"][3]["figure"]["scenes"]
+        self.assertEqual(len(scenes), 5)
+        page = render(self.data)["research/index.html"]
+        for scene in scenes:
+            self.assertIn('/robotics/' + scene["photo"] + '.jpg', page)
+            self.assertIn('href="' + scene["source"].replace("&", "&amp;") + '"', page)
+            self.assertIn('>' + scene["credit"] + '</a>', page)
+        scenes[0]["credit"] = ""
+        with self.assertRaises(ValueError):
+            render(self.data)
+
+    def test_research_plain_illustration(self):
+        topic = self.data["research"]["topics"][0]
+        topic.pop("figure")
+        topic.update(image="/assets/img/research/testing/scanner.jpeg", alt="Pressure & strain")
+        self.assertIn('alt="Pressure &amp; strain"', render(self.data)["research/index.html"])
         topic["alt"] = ""
         with self.assertRaises(ValueError):
             render(self.data)
