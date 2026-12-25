@@ -90,11 +90,30 @@ def research(data, icons):
         require(item["title"].strip() and item["description"].strip(), f"{key}: missing content")
         rows += [f'<article class="research-project" id="{key}">',
                  f'  <h2><span class="topic-number" aria-hidden="true">{index:02d}</span> '
-                 f'<span class="topic-title">{esc(item["title"])}</span></h2>',
+                 f'<span class="topic-title" id="{key}-title">{esc(item["title"])}</span></h2>',
                  f'  <p>{esc(item["description"])}</p>']
         if item.get("image"):
             require(item.get("alt", "").strip(), f'{key}: an image needs alt text')
-            rows.append(f'  <img src="{url(item["image"])}" alt="{esc(item["alt"])}" loading="lazy"/>')
+            if item.get("still"):
+                image, still = url(item["image"]), url(item["still"])
+                title = esc(item["title"])
+                rows += [
+                    '  <figure class="research-figure">',
+                    f'    <a class="figure-view" href="{image}" target="_blank" rel="noopener"'
+                    f' data-still="{still}" aria-label="Enlarge figure for {title}" aria-describedby="{key}-alt">',
+                    f'      <img id="{key}-alt" src="{still}" alt="{esc(item["alt"])}"'
+                    ' width="1920" height="1080" loading="lazy" decoding="async"/>',
+                    '    </a>',
+                    '    <figcaption>',
+                    f'      <button type="button" id="{key}-toggle" hidden aria-controls="{key}-alt"'
+                    f' aria-labelledby="{key}-toggle {key}-title">Show still</button>',
+                    f'      <a href="{image}" target="_blank" rel="noopener"'
+                    f' aria-label="View full size for {title} in a new tab">Full size <span aria-hidden="true">↗</span></a>',
+                    '    </figcaption>',
+                    '  </figure>',
+                ]
+            else:
+                rows.append(f'  <img src="{url(item["image"])}" alt="{esc(item["alt"])}" loading="lazy"/>')
         rows.append('</article>')
     return "\n".join(rows) + "\n</div>\n</section>\n"
 

@@ -72,7 +72,7 @@ def scripts(page, counter):
     if counter:
         require(counter == "https://stats.li-ruidong.com", "Invalid visitor counter origin")
         links.append(f'<script defer src="{asset("visitor-map.js")}" data-counter="{counter}"></script>')
-    extras = {"news": ["news"], "activities": ["activities"],
+    extras = {"news": ["news"], "activities": ["activities"], "research": ["research"],
               "publications": ["publications", "scholar-metrics"]}
     for name in extras.get(page, []):
         links.append(f'<script defer src="{asset(name + ".js")}"></script>')

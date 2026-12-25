@@ -67,6 +67,24 @@ class SiteTests(unittest.TestCase):
         self.assertIn("Test &amp; verify", pages["index.html"])
         self.assertIn('/research/#' + topic["id"], pages["index.html"])
 
+    def test_research_figure_and_still(self):
+        topic = self.data["research"]["topics"][0]
+        topic.update(image="/assets/img/research/in-situ-testing.webp",
+                     still="/assets/img/research/in-situ-testing-still.webp",
+                     alt="Pressure & strain")
+        pages = render(self.data)
+        validate(pages)
+        page = pages["research/index.html"]
+        self.assertIn('alt="Pressure &amp; strain"', page)
+        self.assertIn('data-still="' + topic["still"] + '"', page)
+        self.assertIn('href="' + topic["image"] + '"', page)
+        self.assertIn('/assets/research.js?', page)
+        self.assertNotIn('/assets/research.js?', pages["index.html"])
+        self.assertNotIn('.pptx', page)
+        topic["alt"] = ""
+        with self.assertRaises(ValueError):
+            render(self.data)
+
     def test_degree_supervisor_precedes_distinction(self):
         rows = self.data["cv"]["education"]
         master = next(r for r in rows if r["title"].startswith("M.Sc."))

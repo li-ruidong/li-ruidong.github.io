@@ -1,14 +1,14 @@
-/* Text-only research overview. Keep the shared header and profile unchanged. */
+/* Research overview, using the shared page type and palette. */
 .page-section > .page-title { margin-bottom: 1.125rem; }
 .page-intro { max-width: none; margin: 0; font-size: 1.0625rem; }
-.research-list { margin-top: 2rem; gap: 1.875rem; }
+.research-list { margin-top: 2.25rem; gap: 2.25rem; }
 .research-project { scroll-margin-top: .5rem; }
 .research-project h2 {
   display: flex;
   gap: .875rem;
   align-items: baseline;
-  font-size: 1.6875rem;
-  letter-spacing: -.02em;
+  font-size: clamp(1.5rem, 2.2vw, 1.8125rem);
+  letter-spacing: -.012em;
   line-height: 1.2;
   margin-bottom: .625rem;
 }
@@ -28,5 +28,56 @@
   .research-project h2 { font-size: 1.4375rem; }
   .research-project h2::after { display: none; }
   .research-project .topic-number { font-size: 1.0625rem; }
-  .research-project p { font-size: .9375rem; line-height: 1.56; }
+  .research-project p { font-size: 1rem; line-height: 1.58; }
+}
+
+/* Keep the paired panels legible when the article is narrower than the page. */
+.research-figure {
+  margin: 1.125rem 0 0;
+  container-type: inline-size;
+}
+.figure-view {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--rule);
+  cursor: zoom-in;
+}
+.figure-view:hover { border-color: var(--blue); }
+.figure-view img { display: block; width: 100%; height: auto; }
+.figure-view .figure-detail { display: none; }
+.research-figure figcaption {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: .125rem;
+  color: var(--blue);
+  font-size: var(--text-meta);
+}
+.research-figure figcaption :is(a,button) {
+  display: inline-flex;
+  align-items: center;
+  gap: .25em;
+  min-height: 2.5rem;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  border: 0;
+}
+.research-figure button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.research-figure figcaption span { font-size: 1.05em; }
+@container (max-width: 44rem) {
+  /* Both panels use one image URL. Crop just inside the centre divider. */
+  .figure-view:has(.figure-detail) img {
+    aspect-ratio: 632 / 720;
+    object-fit: cover;
+    object-position: left;
+  }
+  .figure-view:has(.figure-detail) .figure-detail {
+    display: block;
+    object-position: right;
+    border-top: 1px solid var(--rule);
+  }
+  .research-figure figcaption :is(a,button) { min-height: 2.75rem; }
 }

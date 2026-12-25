@@ -237,7 +237,7 @@ Edit the biography and search description in `about.json`. Keep the first-person
 3. **High-Performance Computational Mechanics** covers GPU-accelerated and multiscale simulation.
 4. **Digital Twins, Robotics and Embodied Intelligence** describes the research questions without naming a software platform.
 
-Use “particles” consistently in research prose. Preserve published titles and abstracts verbatim. Keep the Research page text-only with its shared sidebar portrait. If an illustration is approved, put it under `assets/img/research/`, set both `image` and informative `alt`, and check its mobile width. Use icon keys from [_sitegen/icons.json](_sitegen/icons.json).
+Use “particles” consistently in research prose. Preserve published titles and abstracts verbatim. Keep the shared sidebar portrait and the four topic anchors. Place approved figures under `assets/img/research/` and set `image`, `still` and informative `alt` in the matching topic. Export the animation and still at 1920 × 1080 with the two panels split at the centre. Check the stacked panels at phone widths and test reduced motion. The editable PowerPoint file is versioned at `_sources/research/Research-01-03.pptx`. It is public in this repository and has no download link on the Research page. Use icon keys from [_sitegen/icons.json](_sitegen/icons.json).
 
 ### Activities
 

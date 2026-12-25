@@ -5,19 +5,28 @@
       "id": "in-situ-muct",
       "title": "In Situ Testing and Micromechanics",
       "icon": "experiment",
-      "description": "How do microscopic interactions between individual particles govern the mechanical behavior of granular materials? I investigate this question through in situ mechanical experiments and advanced imaging techniques. By observing the internal evolution of materials under loading, I seek to uncover the micromechanical origins of deformation, strain localization, and failure."
+      "description": "How do microscopic interactions between individual particles govern the mechanical behavior of granular materials? I investigate this question through in situ mechanical experiments and advanced imaging techniques. By observing the internal evolution of materials under loading, I seek to uncover the micromechanical origins of deformation, strain localization, and failure.",
+      "image": "/assets/img/research/in-situ-testing.webp",
+      "still": "/assets/img/research/in-situ-testing-still.webp",
+      "alt": "A miniature triaxial cell in an X-ray scanner and particle reconstructions at five confining pressures. Strain maps show where sand deforms under load."
     },
     {
       "id": "ai-reconstruction",
       "title": "AI for Science and Engineering",
       "icon": "ai",
-      "description": "My research explores how AI can advance scientific discovery and engineering analysis. I develop and adapt learning algorithms that integrate data with physical knowledge. One example is my work on 3D particle reconstruction and 4D particle tracking, where a particular challenge is identifying and tracing individual particles even after they break into fragments."
+      "description": "My research explores how AI can advance scientific discovery and engineering analysis. I develop and adapt learning algorithms that integrate data with physical knowledge. One example is my work on 3D particle reconstruction and 4D particle tracking, where a particular challenge is identifying and tracing individual particles even after they break into fragments.",
+      "image": "/assets/img/research/particle-tracking.webp",
+      "still": "/assets/img/research/particle-tracking-still.webp",
+      "alt": "X-ray slices and reconstructions show how particle tracking links fragments to their parent particles after chipping, splitting and fragmentation."
     },
     {
       "id": "computational-mechanics",
       "title": "High-Performance Computational Mechanics",
       "icon": "simulation",
-      "description": "A central challenge in computational mechanics is resolving fine-scale physical interactions while simulating systems at engineering scales. I develop GPU-accelerated numerical methods and computational frameworks to address this challenge. My work ranges from modeling contact mechanics between irregularly shaped particles to simulating the collective dynamics of millions of particles."
+      "description": "A central challenge in computational mechanics is resolving fine-scale physical interactions while simulating systems at engineering scales. I develop GPU-accelerated numerical methods and computational frameworks to address this challenge. My work ranges from modeling contact mechanics between irregularly shaped particles to simulating the collective dynamics of millions of particles.",
+      "image": "/assets/img/research/dem4geo.webp",
+      "still": "/assets/img/research/dem4geo-still.webp",
+      "alt": "The DEM4Geo interface and nine particle simulations, including granular flow, triaxial compression, shear and particle breakage."
     },
     {
       "id": "physics-ai",
