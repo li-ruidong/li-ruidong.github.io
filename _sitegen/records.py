@@ -171,7 +171,12 @@ def cv(data, profile):
 def _presentation(row, profile):
     body = f'<p class="entry-note">{_event(row, profile, "venue")}</p>'
     if row.get("links"):
-        links = [_external(label, link) for label, link in row["links"].items()]
+        links = []
+        for label, link in row["links"].items():
+            if link.startswith("/assets/") and link.lower().endswith(".pdf"):
+                links.append(f'<a href="{url(link)}" download="">{esc(label)}</a>')
+            else:
+                links.append(_external(label, link))
         body += '<div class="resource-links">' + "\n".join(links) + '</div>'
     return _entry(_date(row["date"], label=False), row["title"], body, row["location"], activity=True)
 

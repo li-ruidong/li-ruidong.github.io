@@ -64,6 +64,7 @@
 .resource-links { column-gap: 1.25rem; margin-top: .4375rem; }
 .resource-links a { gap: 4px; min-height: 30px; align-items: center; }
 .resource-links a::after { content: "↗"; font-size: .85em; }
+.resource-links a[download]::after { content: "↓"; }
 .resource-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .review-list {
