@@ -94,7 +94,22 @@ html:has(#computational-mechanics:target) { scroll-behavior: auto; }
   overflow: visible;
 }
 .instrument text { font-family: var(--font-body); user-select: text; }
-.research-figure .dem-logo { width: 42%; height: auto; margin: 3.2cqi auto 2.5cqi; }
+.dem-resources {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 3.2cqi 0 2.5cqi;
+}
+.research-figure .dem-logo { width: 42%; height: auto; }
+.dem-resources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(13px, 3.45cqi, 15px);
+  font-weight: 700;
+  min-height: 2.125rem;
+}
 .dem4geo .instrument { margin: 0 2cqi; }
 .specimens {
   width: 100%;

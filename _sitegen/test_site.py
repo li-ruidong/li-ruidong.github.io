@@ -70,7 +70,7 @@ class SiteTests(unittest.TestCase):
         profile.update(institution="Example University", role="Assistant Professor",
                        email="test@example.org", supervisor="", supervisor_url="")
         pages = render(self.data)
-        self.assertEqual(len(pages), 7)
+        self.assertEqual(len(pages), 8)
         for page in pages.values():
             self.assertIn("Example University", page)
             self.assertIn("mailto:test@example.org", page)
@@ -124,8 +124,30 @@ class SiteTests(unittest.TestCase):
         for panel in page.split('<figure class="research-figure ')[1:]:
             figure = panel.split('</figure>', 1)[0]
             self.assertNotIn("<button", figure)
-            if not figure.startswith('robotics"'):
+            if figure.startswith('dem4geo"'):
+                self.assertEqual(re.findall(r'<a href="([^"]+)"', figure), ["/resources/#dem4geo"])
+                self.assertNotIn('<a ', figure.split('<div class="example-grid">')[1])
+            elif not figure.startswith('robotics"'):
                 self.assertNotIn("<a ", figure)
+
+    def test_resources_has_static_screenshot_and_looping_examples(self):
+        pages = render(self.data)
+        validate(pages)
+        for page in pages.values():
+            self.assertIn('href="/resources/"', page)
+        page = pages["resources/index.html"]
+        self.assertIn('href="/resources/" class="active" aria-current="page"', page)
+        main = page.split('<main ', 1)[1].split('</main>', 1)[0]
+        self.assertIn('id="dem4geo"', main)
+        self.assertIn('href="/research/#computational-mechanics"', main)
+        self.assertIn('6-month trial', main)
+        self.assertIn('Trial coming soon', main)
+        self.assertEqual(main.count('<figure'), 5)
+        self.assertEqual(main.count('.gif"'), 4)
+        self.assertEqual(main.count('/dem4geo/compact/'), 4)
+        self.assertIn('/dem4geo/interface.png', main)
+        self.assertNotRegex(main, r'<button|<form|<dialog|onclick|tabindex|download=')
+        self.assertNotIn('<a ', main.split('<p class="related-research">')[0])
 
     def test_robotics_photographs_keep_their_credits(self):
         scenes = self.data["research"]["topics"][3]["figure"]["scenes"]

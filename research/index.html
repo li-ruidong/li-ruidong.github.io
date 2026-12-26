@@ -6,7 +6,7 @@
 <title>Research | Ruidong Li</title>
 <link rel="preload" href="/assets/css/academic-site.078846555c.css" as="style"/>
 <link href="/assets/css/academic-site.078846555c.css" rel="stylesheet"/>
-<link href="/assets/css/academic-layout.css?v=fb37c6e725" rel="stylesheet"/>
+<link href="/assets/css/academic-layout.css?v=c13c34631f" rel="stylesheet"/>
 <style>
 /* Research overview, using the shared page type and palette. */
 .page-section > .page-title { margin-bottom: 1.125rem; }
@@ -104,7 +104,22 @@ html:has(#computational-mechanics:target) { scroll-behavior: auto; }
   overflow: visible;
 }
 .instrument text { font-family: var(--font-body); user-select: text; }
-.research-figure .dem-logo { width: 42%; height: auto; margin: 3.2cqi auto 2.5cqi; }
+.dem-resources {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 3.2cqi 0 2.5cqi;
+}
+.research-figure .dem-logo { width: 42%; height: auto; }
+.dem-resources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(13px, 3.45cqi, 15px);
+  font-weight: 700;
+  min-height: 2.125rem;
+}
 .dem4geo .instrument { margin: 0 2cqi; }
 .specimens {
   width: 100%;
@@ -194,7 +209,8 @@ html:has(#computational-mechanics:target) { scroll-behavior: auto; }
 <a href="/research/" class="active" aria-current="page"><span aria-hidden="true" class="nav-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="2" width="16" x="4" y="4"></rect><rect height="6" width="6" x="9" y="9"></rect><line x1="9" x2="9" y1="1" y2="4"></line><line x1="15" x2="15" y1="1" y2="4"></line><line x1="9" x2="9" y1="20" y2="23"></line><line x1="15" x2="15" y1="20" y2="23"></line><line x1="20" x2="23" y1="9" y2="9"></line><line x1="20" x2="23" y1="14" y2="14"></line><line x1="1" x2="4" y1="9" y2="9"></line><line x1="1" x2="4" y1="14" y2="14"></line></svg></span>Research</a>
 <a href="/activities/"><span aria-hidden="true" class="nav-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>Activities</a>
 <a href="/publications/"><span aria-hidden="true" class="nav-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>Publications</a>
-<a href="/teaching/"><span aria-hidden="true" class="nav-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>Teaching</a></nav>
+<a href="/teaching/"><span aria-hidden="true" class="nav-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>Teaching</a>
+<a href="/resources/"><span aria-hidden="true" class="nav-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></svg></span>Resources</a></nav>
 </div>
 </header>
 <div class="site-container">
@@ -254,7 +270,9 @@ html:has(#computational-mechanics:target) { scroll-behavior: auto; }
 <div class="figure-layout"><div class="figure-half">
 <h3>How can we simulate more particles in less time?</h3>
 <div class="figure-summary">To speed up simulations with the discrete element method (DEM), we built DEM4Geo on NVIDIA Warp. A graphics processing unit (GPU) detects particle contacts and computes forces in parallel. Our goal is to build a multiscale, multiphysics framework for coupled simulations with tens of millions of particles.</div>
+<div class="dem-resources">
 <img class="dem-logo" src="/assets/img/research/dem4geo/logo.svg" alt="DEM4Geo"/>
+<a href="/resources/#dem4geo">View resources <span aria-hidden="true">↗</span></a></div>
 <div class="instrument"><picture><source type="image/webp" sizes="(max-width: 760px) 94vw, 460px" srcset="/assets/img/research/dem4geo/optimized/interface-1408.webp 1408w, /assets/img/research/dem4geo/optimized/interface-3840.webp 3840w"/><img src="/assets/img/research/dem4geo/interface.png" alt="DEM4Geo showing a hollow cylinder torsion test" loading="lazy" decoding="async"/></picture><svg viewBox="0 0 600 407" xmlns="http://www.w3.org/2000/svg" text-anchor="middle"><rect x="552" y="181" width="43" height="9" fill="#f2f7fb"/><text x="593" y="188" text-anchor="end" fill="#006d9f" font-size="4.6" font-weight="400">103,786 particles</text><line x1="69" x2="69" y1="28" y2="64.735" stroke="#607991"/><circle cx="69" cy="64.735" r="2.6" fill="#003afa"/><text x="69" y="19">Main toolbar</text><line x1="286.8" x2="286.8" y1="28" y2="100.463" stroke="#607991"/><circle cx="286.8" cy="100.463" r="2.6" fill="#003afa"/><text x="286.8" y="19">Playback controls</text><line x1="517.8" x2="517.8" y1="28" y2="88.979" stroke="#607991"/><circle cx="517.8" cy="88.979" r="2.6" fill="#003afa"/><text x="517.8" y="19">Display settings</text><line x1="61.8" x2="61.8" y1="379" y2="321.211" stroke="#607991"/><circle cx="61.8" cy="321.211" r="2.6" fill="#003afa"/><text x="61.8" y="402">Stage monitoring</text><line x1="276.6" x2="276.6" y1="379" y2="296.01" stroke="#607991"/><circle cx="276.6" cy="296.01" r="2.6" fill="#003afa"/><text x="276.6" y="402">Model view</text><line x1="394.8" x2="394.8" y1="379" y2="302.071" stroke="#607991"/><circle cx="394.8" cy="302.071" r="2.6" fill="#003afa"/><text x="394.8" y="402">Color bar</text></svg></div>
 </div><div class="figure-half">
 <div class="example-grid"><div><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/dem4geo/drum.webp"/><source media="(scripting: none)" srcset="/assets/img/research/dem4geo/drum.gif"/><img src="/assets/img/research/dem4geo/first/drum.webp" data-motion="/assets/img/research/dem4geo/compact/drum.webp" alt="" loading="lazy" decoding="async"/></picture><strong>Rotating drum</strong><small>Particle circulation</small></div><div><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/dem4geo/collapse.webp"/><source media="(scripting: none)" srcset="/assets/img/research/dem4geo/collapse.gif"/><img src="/assets/img/research/dem4geo/first/collapse.webp" data-motion="/assets/img/research/dem4geo/compact/collapse.webp" alt="" loading="lazy" decoding="async"/></picture><strong>Column collapse</strong><small>Runout after release</small></div><div><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/dem4geo/silo.webp"/><source media="(scripting: none)" srcset="/assets/img/research/dem4geo/silo.gif"/><img src="/assets/img/research/dem4geo/first/silo.webp" data-motion="/assets/img/research/dem4geo/compact/silo.webp" alt="" loading="lazy" decoding="async"/></picture><strong>Silo discharge</strong><small>Mass flow at the outlet</small></div><div><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/dem4geo/simple-shear.webp"/><source media="(scripting: none)" srcset="/assets/img/research/dem4geo/simple-shear.gif"/><img src="/assets/img/research/dem4geo/first/simple-shear.webp" data-motion="/assets/img/research/dem4geo/compact/simple-shear.webp" alt="" loading="lazy" decoding="async"/></picture><strong>Simple shear</strong><small>Shear from sliding rings</small></div><div><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/dem4geo/direct-shear.webp"/><source media="(scripting: none)" srcset="/assets/img/research/dem4geo/direct-shear.gif"/><img src="/assets/img/research/dem4geo/first/direct-shear.webp" data-motion="/assets/img/research/dem4geo/compact/direct-shear.webp" alt="" loading="lazy" decoding="async"/></picture><strong>Direct shear</strong><small>Slip along a fixed plane</small></div><div><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/dem4geo/true-triaxial.webp"/><source media="(scripting: none)" srcset="/assets/img/research/dem4geo/true-triaxial.gif"/><img src="/assets/img/research/dem4geo/first/true-triaxial.webp" data-motion="/assets/img/research/dem4geo/compact/true-triaxial.webp" alt="" loading="lazy" decoding="async"/></picture><strong>True triaxial loading</strong><small>Three-axis stress control</small></div><div><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/dem4geo/triaxial.webp"/><source media="(scripting: none)" srcset="/assets/img/research/dem4geo/triaxial.gif"/><img src="/assets/img/research/dem4geo/first/triaxial.webp" data-motion="/assets/img/research/dem4geo/compact/triaxial.webp" alt="" loading="lazy" decoding="async"/></picture><strong>Triaxial compression</strong><small>Membrane confinement</small></div><div><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/dem4geo/torsion.webp"/><source media="(scripting: none)" srcset="/assets/img/research/dem4geo/torsion.gif"/><img src="/assets/img/research/dem4geo/first/torsion.webp" data-motion="/assets/img/research/dem4geo/compact/torsion.webp" alt="" loading="lazy" decoding="async"/></picture><strong>Hollow cylinder torsion</strong><small>Axial load and torque</small></div><div><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/research/dem4geo/breakage.webp"/><source media="(scripting: none)" srcset="/assets/img/research/dem4geo/breakage.gif"/><img src="/assets/img/research/dem4geo/first/breakage.webp" data-motion="/assets/img/research/dem4geo/compact/breakage.webp" alt="" loading="lazy" decoding="async"/></picture><strong>Particle breakage</strong><small>Repeated particle splitting</small></div></div>
@@ -285,4 +303,3 @@ html:has(#computational-mechanics:target) { scroll-behavior: auto; }
 <script defer src="/assets/specimens.js?v=b44b9e16b6"></script>
 </body>
 </html>
-

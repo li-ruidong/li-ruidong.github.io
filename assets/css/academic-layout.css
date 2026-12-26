@@ -1,4 +1,7 @@
 /* Shared typography and profile layout. Use the original site fonts and palette. */
+@media (min-width: 901px) and (max-width: 960px) {
+  .primary-nav { gap: 12px; }
+}
 .page-section > .page-title, .publication-heading .page-title {
   font-size: var(--text-h1);
   line-height: 1.15;

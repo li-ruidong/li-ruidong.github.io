@@ -94,6 +94,7 @@ def update(output, check=False):
 def preview(output, port):
     """Only serve the rendered pages and public assets, never the repository root."""
     public = {"/" + p.removesuffix("index.html"): html.encode("utf-8") for p, html in output.items()}
+    public["/resources/dem4geo/"] = (ROOT / "resources/dem4geo/index.html").read_bytes()
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):

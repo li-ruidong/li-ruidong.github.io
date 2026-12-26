@@ -143,7 +143,9 @@ def figure(data):
         parts.append(robotics_scene(hero, hero=True))
         right = '<div class="tasks">' + "\n".join(map(robotics_scene, examples)) + '</div>'
     else:
-        parts += [f'<img class="dem-logo" src="{BASE}/dem4geo/logo.svg" alt="DEM4Geo"/>',
+        parts += ['<div class="dem-resources">',
+                  f'<img class="dem-logo" src="{BASE}/dem4geo/logo.svg" alt="DEM4Geo"/>',
+                  '<a href="/resources/#dem4geo">View resources <span aria-hidden="true">↗</span></a></div>',
                   annotated_image(kind)]
         right = gallery(data)
     parts += ['</div><div class="figure-half">', right, '</div></div></figure>']

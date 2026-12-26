@@ -1,0 +1,131 @@
+/* Resources shares the site's profile, navigation, type scale and palette. */
+[data-page="resources"] .section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 27px 0 20px;
+}
+[data-page="resources"] .section-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+.software-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 2.6vw, 33px);
+}
+.software-view, .software-info h3, .simulation-grid figure { margin: 0; min-width: 0; }
+.software-view img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(47, 98, 104, .2);
+  border-radius: 4px;
+}
+.software-view figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+.software-info { display: flex; flex-direction: column; align-items: flex-start; }
+.software-info h3 img { display: block; width: clamp(162px, 17vw, 190px); }
+.software-description { margin: 14px 0 0; line-height: 1.5; }
+.software-meta, .software-meta span, .software-status, .software-actions summary, .software-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.3;
+  font-size: .875rem;
+}
+.software-info svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.65;
+}
+.software-meta { gap: 14px; color: var(--blue-dark); margin: 14px 0 18px; }
+.software-meta span + span { border-left: 1px solid var(--rule); padding-left: 14px; }
+.software-status {
+  gap: 10px;
+  padding: 12px 21px;
+  border-radius: 5px;
+  color: #fff;
+  background: var(--blue);
+  font-size: .9375rem;
+  font-weight: 700;
+}
+.software-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  align-items: flex-start;
+  margin-top: 9px;
+}
+.software-actions summary, .software-feedback { min-height: 32px; }
+.software-actions summary { color: var(--blue); cursor: pointer; list-style: none; }
+.software-actions summary::-webkit-details-marker { display: none; }
+.software-actions summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.software-actions summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.software-actions details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.software-actions dl { margin: 0 0 8px; font-size: .875rem; line-height: 1.45; }
+.software-actions dt { margin-top: 8px; font-weight: 700; }
+.software-actions dd { margin: 2px 0 0; }
+.software-feedback { color: var(--muted); }
+.software-feedback small { margin-left: -3px; font-size: .8125rem; }
+[data-page="resources"] .software-examples .section-heading { margin-top: 36px; }
+.simulation-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(9px, 1vw, 18px);
+  text-align: center;
+  font-size: .875rem;
+}
+.simulation-grid img {
+  display: block;
+  width: 100%;
+  height: clamp(83px, 9.4vw, 118px);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin-bottom: 12px;
+}
+.related-research {
+  margin: 35px 0 0;
+  padding-top: 17px;
+  border-top: 1px solid var(--rule);
+  font-size: .9375rem;
+}
+.related-research span { margin: 0 4px; }
+[data-page="resources"] .site-footer { margin-top: 30px; }
+@media (max-width: 1000px) {
+  .software-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .software-actions { column-gap: 13px; }
+}
+@media (max-width: 760px) {
+  .software-hero { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .software-info { display: contents; }
+  .software-info h3 { order: -2; }
+  .software-info h3 img { width: 154px; }
+  .software-description { order: -1; margin: 12px 0 16px; }
+  .software-meta { margin: 16px 0; }
+  .software-status { align-self: flex-start; }
+  .simulation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .simulation-grid img { height: clamp(93px, 27vw, 135px); margin-bottom: 8px; }
+  [data-page="resources"] .section-heading,
+  [data-page="resources"] .software-examples .section-heading { margin: 22px 0 16px; }
+  .related-research { margin-top: 25px; }
+}

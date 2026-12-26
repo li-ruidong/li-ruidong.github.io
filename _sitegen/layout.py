@@ -1,4 +1,4 @@
-"""Assemble the seven static pages from a single navigation, profile and footer."""
+"""Assemble the static pages from a single navigation, profile and footer."""
 import hashlib
 import json
 import re
@@ -10,7 +10,7 @@ from .common import esc, require, url
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "_sitegen"
-SECTIONS = ("about", "news", "cv", "research", "activities", "publications", "teaching")
+SECTIONS = ("about", "news", "cv", "research", "activities", "publications", "teaching", "resources")
 PATHS = {key: ("/" if key == "about" else f"/{key}/") for key in SECTIONS}
 SOCIAL = {"linkedin": "LinkedIn", "researchgate": "ResearchGate",
           "google-scholar": "Google Scholar", "github": "GitHub"}
@@ -53,6 +53,8 @@ def styles(page):
         names.append('scholar-metrics')
     if page == 'activities':
         names.append('activities')
+    if page == 'resources':
+        names.append('resources')
     if page == 'about':
         names.append('visitor-map')
     links = []
@@ -134,6 +136,7 @@ def render(data):
         "activities": section("activities", records.activities, data["activities"], profile),
         "publications": publications,
         "teaching": section("teaching", records.teaching, data["teaching"], profile),
+        "resources": section("resources", pages.resources, data["resources"], data["research"], icons),
     }
     result = {}
     for key, content in main.items():
@@ -142,11 +145,14 @@ def render(data):
         if key == 'about':
             info = pages.rich(data["about"]["description"], profile, plain=True)
             description = f'<meta content="{info}" name="description"/>\n'
+        elif key == "resources":
+            info = esc(data["resources"]["dem4geo"]["description"])
+            description = f'<meta name="description" content="DEM4Geo. {info}"/>\n'
         filename = PATHS[key].lstrip('/') + "index.html"
         result[filename] = template.substitute(
             **common, title=name if key == "about" else f"{title} | {name}",
             contact_links="<br/>\n".join(contacts),
             page=key, description=description, styles=styles(key), navigation=navigation(key, icons),
             main=content, extra=bib if key == "publications" else "\n", scripts=scripts(key, data["about"].get("counter"))
-        ) + "\n"
+        ).rstrip() + "\n"
     return result

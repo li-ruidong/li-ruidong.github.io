@@ -12,7 +12,7 @@ Keep one published record per item. Look for the existing DOI, event, role or de
 
 | Section | Editorial rule | Also check |
 |---|---|---|
-| Shared profile | Use **Ruidong Li**, **Postdoctoral Fellow**, **Civil Engineering** and **The Hong Kong Polytechnic University**. Use **Prof.** in labels. Keep the preferred university address first. | Portrait, role, both contact links on all seven pages, About introduction, current job, public CV header. |
+| Shared profile | Use **Ruidong Li**, **Postdoctoral Fellow**, **Civil Engineering** and **The Hong Kong Polytechnic University**. Use **Prof.** in labels. Keep the preferred university address first. | Portrait, role, both contact links on all eight pages, About introduction, current job, public CV header. |
 | About | Keep a short first-person introduction. Reuse the profile, doctorate and research links. Keep the dot map below Research Interests. | Verify the doctorate link and each topic anchor on mobile. |
 | Research | Keep four distinct topics in their approved order. Describe the question and contribution. Keep examples illustrative. | About lists the same topics. Match the Research Interests table in Word when a topic changes. |
 | Publications | Include journal articles only. Sort by year, then number, newest first. Use plain numbers. Keep the original abstract, the author order, correspondence marks and DOI. | Update Word and PDF in the same release. Check filters, search, both sort directions, BibTeX and the first year boundary. |
@@ -20,6 +20,7 @@ Keep one published record per item. Look for the existing DOI, event, role or de
 | Web CV | Keep Work Experience before Education, then Awards & Honors and Grants & Funding. In Education, list the supervisor before graduation honors. | Match dates, roles, supervisors, awards and grant amounts in Word and PDF. Keep student supervision on Teaching. |
 | Activities | Group oral presentations, posters and journal reviewing separately. List journal titles only. | Update Academic Service and the reviewer count in Word for a new journal. |
 | Teaching | Show student groups and names first, then courses. Keep the navigation label Teaching. | Mirror confirmed supervision roles and dates in the public Word and PDF. |
+| Resources | Keep DEM4Geo linked to Research 03. Show its interface and four looping examples without zoom controls. | Keep the trial marked as coming soon until a release is ready. |
 | Downloadable CV | Maintain the editable Word tables privately. Export the public PDF to the existing path. | Check links, full page layout and public contact details. The HTML build cannot regenerate the PDF. |
 | Visitor map and citations | Preserve the live counters, fallback data and filters during content edits. | Use the [maintenance notes](#7-check-citations-and-troubleshoot) for changes to either service. |
 | Local previews | Keep unreleased software, test downloads, trial records, keys, feedback and administration tools outside the public repository. | A local preview never adds a navigation item or publishes a package. |
@@ -87,7 +88,7 @@ After GitHub Pages deploys the commit, open the [live site](https://li-ruidong.c
 
 | File | What to edit | Where it appears |
 |---|---|---|
-| [profile.json](_content/profile.json) | Name, role, field, institution, supervisor, email, portrait, profile links, CV path and shared names | All seven pages, including the About introduction and current CV position |
+| [profile.json](_content/profile.json) | Name, role, field, institution, supervisor, email, portrait, profile links, CV path and shared names | All eight pages, including the About introduction and current CV position |
 | [about.json](_content/about.json) | Biography and search description | About |
 | [research.json](_content/research.json) | Research topics, order, descriptions and optional images | Research and the linked list of topics on About |
 | [publications.json](_content/publications.json) | Papers, authors, abstracts, DOIs, PDFs and BibTeX metadata | Publications and journal names in linked news entries |
@@ -95,6 +96,7 @@ After GitHub Pages deploys the commit, open the [live site](https://li-ruidong.c
 | [cv.json](_content/cv.json) | Employment, education, awards and funding | Web CV and the doctorate sentence on About |
 | [activities.json](_content/activities.json) | Talks, posters and journals reviewed for | Activities |
 | [teaching.json](_content/teaching.json) | Courses, projects and students | Teaching |
+| [resources.json](_content/resources.json) | DEM4Geo description, trial status, interface guide, simulation examples and research link | Resources |
 
 The root `index.html` and the six section-level `index.html` files are generated. The next build can overwrite direct edits. **Keep existing IDs stable** when renaming entries so bookmarks and links continue to work.
 
@@ -184,7 +186,7 @@ The Publications page lists journal articles. For a separate conference announce
 
 ## 5. Update the current position
 
-Use **Postdoctoral** consistently. Distinguish **Postdoctoral Associate** at MIT from **Postdoctoral Fellow** at The Hong Kong Polytechnic University. Set the preferred address in `email` in `profile.json`. The optional `secondary_email` appears below the preferred address on all seven pages, including the web CV. Use only the preferred address in the downloadable CV. Update the Word file and export a new public PDF when that address changes.
+Use **Postdoctoral** consistently. Distinguish **Postdoctoral Associate** at MIT from **Postdoctoral Fellow** at The Hong Kong Polytechnic University. Set the preferred address in `email` in `profile.json`. The optional `secondary_email` appears below the preferred address on all eight pages, including the web CV. Use only the preferred address in the downloadable CV. Update the Word file and export a new public PDF when that address changes.
 
 For a correction to the current role, edit `profile.json` once. The CV entry with `"use_profile": true` reads the role, institution and supervisor from that file.
 
@@ -241,6 +243,12 @@ Edit the biography and search description in `about.json`. Keep the first-person
 
 Use “particles” consistently in research prose. Preserve published titles and abstracts verbatim. Keep the shared sidebar portrait and the four topic anchors. Keep live figure text in `_content/research.json`, with annotations and layout in `_sitegen/figures.py` and `_sitegen/research.css`. Keep each source GIF and its reduced-motion WebP poster in the original folder. In each section, `first/` holds lightweight first-frame previews and `motion/` holds lossless animated WebP copies. Preserve the lossless copies, transparency, dimensions, frame delays and looping. The nine DEM4Geo examples use smaller `dem4geo/compact/` playback copies. Their visible RGB channels differ by at most two levels out of 255 from the originals. Keep the pressure series synchronized and defer background downloads for DEM4Geo until the tracking examples have finished loading. Use responsive photo sizes from `optimized/` where supplied. `assets/specimens.js` starts the pressure columns together after loading. Check both phone and desktop layouts. For lentils, Fujian sand and coral sand, keep the original transparent files. The `-aligned` GIFs and WebP posters use the page background (#fcfbf7) and align the lower specimen edge for native playback. This alignment does not establish the motion of the loading platens. Keep each robotics image with its alt text, credit and source URL. The editable PowerPoint file is versioned at `_sources/research/Research-01-03.pptx`. It is public in this repository and has no download link on the Research page. Use icon keys from [_sitegen/icons.json](_sitegen/icons.json).
 
+### Resources
+
+Use `/resources/` for navigation. The static alias `resources/dem4geo/index.html` directs shared links to `/resources/#dem4geo`. Keep the target in sync with the link in Research 03. Choose examples by filename stem from `assets/img/research/dem4geo/`. Each uses a looping WebP in `compact/`, a GIF fallback and a still WebP for reduced motion. The screenshot and examples are display-only. Check that clicking or tapping them has no effect. Keep the Documentation disclosure usable on phones.
+
+The planned Windows trial lasts six months. Until release, show availability as text only. Keep test forms, installers, private registration records and license keys out of this public site. Only enable registration, downloads and feedback after those services are ready and approved for publication.
+
 ### Activities
 
 Add talks and posters at the top of their respective arrays in reverse chronological order. The generator preserves the supplied order. Include `date`, `location`, `title` and exactly one of `venue` or `event`. Use `event` for a conference shared with other pages. Add verified PDF or ResearchGate links in `links`. For `reviews`, add each journal title once, without the publisher or journal type. The build alphabetizes and checks duplicates.
@@ -267,12 +275,12 @@ The [Scholar workflow](.github/workflows/scholar.yml) is scheduled for 06:23 Hon
 
 ### Visitor map
 
-The map appears on About, immediately after Research Interests. The counter covers all seven pages on the canonical site. A visible page load counts once. Reloading counts again. Switching tabs, selecting a place or changing the reporting period does not add views. A page view does not identify an individual. Private network services and filtering can affect location and totals.
+The map appears on About, immediately after Research Interests. The counter covers all eight pages on the canonical site. A visible page load counts once. Reloading counts again. Switching tabs, selecting a place or changing the reporting period does not add views. A page view does not identify an individual. Private network services and filtering can affect location and totals.
 
 **All time** starts with the first recorded view. **Last 30 days** includes the current Hong Kong calendar day and the preceding 29 days. Unknown locations contribute to page views but not the number of countries and regions. The map uses representative points for regions, not precise visitor locations.
 
 - The Cloudflare Worker stores a date, a two-letter region code and a view count, plus the start date. It folds older counts into regional totals. The application does not store IP addresses, browser identifiers, referring URLs or cookies. The Worker skips common automated clients, Do Not Track and Global Privacy Control signals. The read-only [summary endpoint](https://stats.li-ruidong.com/stats) returns aggregates. The site includes a dated copy of the public totals and map so that a blocked request cannot hide the section. The browser keeps its latest successful aggregate without the viewer’s location. A successful count returns the approximate network region to that browser only. The label is not a claim about the device’s physical location.
-- For routine edits no login is needed. Set `counter` in [about.json](_content/about.json) to the approved public stats origin or remove it to disable counting and the map. Rebuild the seven pages with `python build.py`. The browser script and styles live in [visitor-map.js](assets/visitor-map.js) and [visitor-map.css](assets/css/visitor-map.css).
+- For routine edits no login is needed. Set `counter` in [about.json](_content/about.json) to the approved public stats origin or remove it to disable counting and the map. Rebuild the eight pages with `python build.py`. The browser script and styles live in [visitor-map.js](assets/visitor-map.js) and [visitor-map.css](assets/css/visitor-map.css).
 - Worker deployments are separate from GitHub Pages. To update the backend, use the existing Cloudflare account and run `npx wrangler deploy` from [_visitor](_visitor/). Keep the Worker, class, binding and object names unchanged to preserve totals. The [Pages entry point](_visitor/pages/) connects stats.li-ruidong.com to the same database through a Durable Object binding. Deploy it with `npx wrangler pages deploy --project-name li-ruidong-stats --branch main` from that directory after changing the HTTP handler. Test the read-only /stats and /ready endpoints. The frontend checks availability before sending a single view request and can switch to either Cloudflare address. Do not commit local configuration, authorization tokens or Wrangler state.
 - When updating the map snapshot, refresh [the fallback snapshot](_content/visitor-snapshot.json) from the public /stats response and set `asOf` to the time of retrieval in ISO 8601 using Hong Kong time (`+08:00`). Never use the personalized POST response for this file. Rebuild the site. Live counting does not depend on refreshing this file.
 - The dot map uses projected [Natural Earth](https://www.naturalearthdata.com/) boundaries from [world-atlas](https://github.com/topojson/world-atlas) and ISO codes and geographic reference points from [world-countries](https://github.com/mledoze/countries) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The derived [map data](assets/visitor-world.json) is available under the same license.

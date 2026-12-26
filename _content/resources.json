@@ -1,0 +1,21 @@
+{
+  "dem4geo": {
+    "description": "GPU-accelerated discrete element modeling of granular materials with NVIDIA Warp.",
+    "platform": "Windows",
+    "trial_months": 6,
+    "status": "Trial coming soon",
+    "screenshot_caption": "Hollow cylinder torsion test",
+    "related_topic": "computational-mechanics",
+    "examples": [
+      ["drum", "Rotating drum"],
+      ["collapse", "Column collapse"],
+      ["direct-shear", "Direct shear"],
+      ["triaxial", "Triaxial test"]
+    ],
+    "guide": [
+      ["Model view", "Rotate the model to inspect particle motion from different angles."],
+      ["Playback controls", "Replay a test or select a frame to see how deformation develops."],
+      ["Color bar", "Match each particle’s color to the scale beside the model. In the torsion test above, the scale shows displacement in meters."]
+    ]
+  }
+}

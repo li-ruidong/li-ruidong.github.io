@@ -1,4 +1,4 @@
-"""About, research and news. Keep content references separate from HTML."""
+"""About, research, resources and news. Keep content references separate from HTML."""
 import re
 from itertools import groupby
 
@@ -78,6 +78,61 @@ def about(data, profile, research_data, icons, education):
     if data.get("counter"):
         rows.append(visitor.render())
     return "\n".join(rows) + "\n</section>\n"
+
+
+def resources(data, research, icons):
+    software = data["dem4geo"]
+    base = f"{figures.BASE}/dem4geo"
+    target = slug(software["related_topic"])
+    topics = {item["id"]: item["title"] for item in research["topics"]}
+    require(target in topics, "Unknown research link for DEM4Geo")
+    months = software["trial_months"]
+    require(type(months) is int and months > 0, "Invalid trial duration")
+    screenshot = figures.photo("dem4geo", "interface.png", "DEM4Geo showing a hollow cylinder torsion test",
+                               (1408, 3840), "(max-width: 760px) 94vw, 460px")
+
+    def icon(path):
+        return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg>'
+
+    monitor = icon("M4 4h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V6q0-2 2-2zM12 18v3m-5 0h10")
+    calendar = icon("M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2zM7 2v6m10-6v6M3 10h18m-13 5h3")
+    clock = icon("M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM12 6v6l4 2")
+    book = icon("M2 4h6q4 0 4 4 0-4 4-4h6v15h-6q-4 0-4 3 0-3-4-3H2zM12 8v14")
+    message = icon("M5 3h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2zM8 9h8m-8 4h4")
+    rows = ['\n<section aria-labelledby="resources-title" class="page-section">',
+            heading("resources", icons),
+            '<section id="dem4geo" aria-labelledby="software-heading">',
+            '<h2 class="section-heading" id="software-heading">Software</h2>',
+            '<div class="software-hero">',
+            f'<figure class="software-view">{screenshot}',
+            f'<figcaption>{esc(software["screenshot_caption"])}</figcaption></figure>',
+            '<div class="software-info">',
+            f'<h3><img src="{base}/logo.svg" alt="DEM4Geo"/></h3>',
+            f'<p class="software-description">{esc(software["description"])}</p>',
+            f'<p class="software-meta"><span>{monitor}{esc(software["platform"])}</span>'
+            f'<span>{calendar}{months}-month trial</span></p>',
+            f'<span class="software-status">{esc(software["status"])}{clock}</span>',
+            '<div class="software-actions">',
+            f'<details><summary>{book}Documentation</summary><dl>']
+    for title, text in software["guide"]:
+        rows.append(f'<dt>{esc(title)}</dt><dd>{esc(text)}</dd>')
+    rows += ['</dl></details>',
+             f'<span class="software-feedback">{message}Feedback <small>(coming soon)</small></span>',
+             '</div></div></div></section>',
+             '<section class="software-examples" aria-labelledby="simulation-heading">',
+             '<h2 class="section-heading" id="simulation-heading">Simulation examples</h2>',
+             '<div class="simulation-grid">']
+    for name, caption in software["examples"]:
+        key = slug(name)
+        rows.append(f'<figure><picture><source media="(prefers-reduced-motion: reduce)" '
+                    f'srcset="{base}/{key}.webp"/>'
+                    f'<source type="image/webp" srcset="{base}/compact/{key}.webp"/>'
+                    f'<img src="{base}/{key}.gif" alt="" loading="lazy" decoding="async"/>'
+                    f'</picture><figcaption>{esc(caption)}</figcaption></figure>')
+    rows += ['</div></section>',
+             f'<p class="related-research"><a href="/research/#{target}">Related research '
+             f'<span aria-hidden="true">→</span> {esc(topics[target])}</a></p>', '</section>']
+    return "\n".join(rows)
 
 
 def research(data, icons):
