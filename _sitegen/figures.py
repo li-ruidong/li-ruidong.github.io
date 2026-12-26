@@ -41,7 +41,7 @@ def annotated_image(kind):
         file, title = "interface.png", "DEM4Geo showing a hollow cylinder torsion test"
         labels = [("Main toolbar", .115, .065), ("Playback controls", .478, .177),
                   ("Display settings", .863, .141), ("Stage monitoring", .103, .869),
-                  ("Model view", .461, .79), ("Displacement scale", .658, .809)]
+                  ("Model view", .461, .79), ("Color bar", .658, .809)]
     widths = (1296, 2023) if kind == "testing" else (1408, 3840)
     picture = photo(kind, file, title, widths, "(max-width: 760px) 94vw, 460px")
     parts = [f'<div class="instrument">{picture}',
